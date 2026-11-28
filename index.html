@@ -274,6 +274,7 @@ a.xref{color:var(--cyan); text-decoration:none; border-bottom:1px dotted var(--c
   <button data-m="conv"><span class="k">12</span>Dose Converter</button>
   <button data-m="deriv"><span class="k">13</span>Derived Values</button>
   <button data-m="vis"><span class="k">14</span>VIS Trend</button>
+  <button data-m="resp"><span class="k">15</span>Ventilation</button>
 </nav>
 <div class="wrap">
 
@@ -665,7 +666,7 @@ a.xref{color:var(--cyan); text-decoration:none; border-bottom:1px dotted var(--c
     <div class="note"><b>Recognise:</b> a high CVP with <span class="mono">CVP &gt; PAOP</span>, PAPi &lt;1.0, a dilated / poorly contracting RV, low RVSWI, an under-filled LV (which can itself develop SAM — Module 08 §6) and often Kussmaul's sign. Distinguish from tamponade (equalised pressures, blunted y) and from LV failure. Post-cardiotomy drivers: RV stun, coronary air / RCA embolus, protamine reaction, pulmonary hypertension, massive PE, inferior infarction.</div>
     <div class="grid g2">
       <div class="note"><b>Lever 1 · Preload — optimise, never maximise</b><br>The failing RV is usually over-filled, not under-filled. Give volume only with dynamic evidence of responsiveness; otherwise <b>offload</b> (diuresis or RRT). Over-filling distends the RV, shifts the septum and impairs the LV.</div>
-      <div class="note"><b>Lever 2 · Reduce RV afterload (PVR)</b><br>The central lever. Aggressively correct the PVR-raisers — hypoxia, hypercarbia, acidosis, atelectasis, pain. Lung-protective ventilation, avoid over-PEEP and high tidal volumes. Selective pulmonary vasodilators: <b>inhaled nitric oxide</b> or <b>inhaled prostacyclin</b> (iloprost / epoprostenol) — pulmonary effect without systemic hypotension.</div>
+      <div class="note"><b>Lever 2 · Reduce RV afterload (PVR)</b><br>The central lever. Aggressively correct the PVR-raisers — hypoxia, hypercarbia, acidosis, atelectasis, pain. Lung-protective ventilation, avoid over-PEEP and high tidal volumes — the RV-protective ventilator settings are in Module 15 §5. Selective pulmonary vasodilators: <b>inhaled nitric oxide</b> or <b>inhaled prostacyclin</b> (iloprost / epoprostenol) — pulmonary effect without systemic hypotension.</div>
       <div class="note"><b>Lever 3 · RV contractility</b><br>Dobutamine, milrinone (inodilator — augments while lowering PVR), adrenaline for the refractory RV. <b>Milrinone + vasopressin is the preferred pairing</b>: the inodilator supports the RV and drops PVR while vasopressin holds systemic pressure.</div>
       <div class="note"><b>Lever 4 · Systemic (coronary) perfusion pressure</b><br>The RV free wall is perfused across the aortic-to-RV gradient; when systemic pressure falls, the RV turns ischaemic and the spiral begins. <b>Vasopressin</b> is preferred — it raises SVR (and RV coronary perfusion) while relatively sparing the PVR, unlike phenylephrine or heavy α-agonism. Keep the MAP up to break the spiral.</div>
     </div>
@@ -2345,6 +2346,130 @@ a.xref{color:var(--cyan); text-decoration:none; border-bottom:1px dotted var(--c
     <div class="disc">Decision-support aid — VIS thresholds vary by population and study; SCAI staging is from the shared LCOS engine and depends on the inputs given. Verify every dose independently (Module 12).</div>
   </div>
 </section>
+<!-- ============ MODULE 15 : VENTILATION ============ -->
+<section class="module" id="m-resp">
+  <div class="eyebrow">Module 15 · the ventilator</div>
+  <h2>Mechanical ventilation — modes, PC-AC, and the ventilator in acute right heart failure</h2>
+  <p class="lead">On a cardiac unit the ventilator is a <b>haemodynamic drug</b> before it is a respiratory one. Every breath changes RV preload, RV afterload and LV afterload — in different directions — and the settings that are kind to a stiff lung are not always kind to a failing right ventricle. This module covers the modes in plain terms, pressure-controlled assist-control (PC-AC) in detail because it is the default on most cardiac units, and then the ventilator strategy for the acute right heart.</p>
+
+  <div class="note alarm"><b>The one principle:</b> positive pressure <b>helps the LV</b> (less preload, less afterload, less work of breathing) and <b>hurts the RV</b> (less venous return, more PVR at both extremes of lung volume). Decide which ventricle is the patient before you choose the settings — and when it is the RV, the ventilator is set for <b>PVR</b>, not for a textbook oxygenation target (Module 04 §3).</div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">1</span> Heart–lung interactions — the four effects of a positive-pressure breath</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Effect</th><th>Mechanism</th><th>LV</th><th>RV</th></tr>
+      <tr><td><b>↓ Venous return</b></td><td>Intrathoracic pressure rises → RA pressure rises → gradient from the periphery falls</td><td>Less preload — useful in pulmonary oedema</td><td><b>Less preload</b> — harmful in a preload-dependent failing RV, tamponade, hypovolaemia</td></tr>
+      <tr><td><b>↑ PVR at high lung volume</b></td><td>Over-distended alveoli compress alveolar capillaries</td><td>—</td><td><b>More afterload</b> — the main way the ventilator kills an RV: high plateau, high PEEP, large tidal volumes</td></tr>
+      <tr><td><b>↑ PVR at low lung volume</b></td><td>Atelectasis, hypoxic vasoconstriction, tortuous extra-alveolar vessels</td><td>—</td><td>More afterload the <i>other</i> way — PVR is U-shaped against lung volume; the nadir is FRC</td></tr>
+      <tr><td><b>↓ LV afterload</b></td><td>Positive pleural pressure lowers LV transmural pressure — the LV ejects “downhill”</td><td><b>Less afterload</b> — why CPAP works in cardiogenic oedema and why extubation can unmask LV failure (Module 10 §5)</td><td>Septal shift from an over-loaded RV cancels the benefit</td></tr>
+    </table></div>
+    <div class="note"><b>Also:</b> hypercapnia and acidosis raise PVR directly (PaCO₂ 8 kPa is a pulmonary vasoconstrictor as potent as hypoxia); hypoxia raises it; large negative swings in a spontaneously-breathing patient with a stiff lung raise both venous return and LV afterload together — the <b>spontaneous-breathing trial that fails for cardiac reasons</b>.</div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">2</span> The modes — what each one actually does</h3>
+    <p class="muted">Every mode is three choices: <b>what triggers</b> the breath (time, or patient effort), <b>what is set and what floats</b> (volume set → pressure floats, or pressure set → volume floats), and <b>what cycles</b> it off (time, volume, or flow). Manufacturer names differ; the physiology does not.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Mode</th><th>Set / floats</th><th>Trigger · cycle</th><th>Use on a cardiac unit</th><th>Watch</th></tr>
+      <tr><td><b>VC-AC</b> (volume control, assist-control)</td><td>Tidal volume &amp; flow set; <b>pressure floats</b></td><td>Time or patient · volume</td><td>Guaranteed minute ventilation — good for CO₂ control, paralysed patients, ARDS trials were done in it</td><td>Peak and plateau pressure as compliance changes; flow starvation (patient pulls against a fixed flow) → dyssynchrony</td></tr>
+      <tr><td><b>PC-AC</b> (pressure control, assist-control)</td><td>Inspiratory pressure &amp; Ti set; <b>volume floats</b></td><td>Time or patient · time</td><td><b>The cardiac-ICU default</b> — §3</td><td>Tidal volume as compliance changes: falls with oedema / atelectasis / pneumothorax, rises as the lung recovers</td></tr>
+      <tr><td><b>PRVC / VC+ / APV</b> (pressure-regulated volume control)</td><td>Target volume; ventilator adjusts pressure breath to breath</td><td>Time or patient · time</td><td>Guaranteed volume with a decelerating flow — reasonable compromise</td><td>Hides a falling compliance by raising pressure quietly — look at the pressure trend, not just the volume. With vigorous effort it <i>reduces</i> support (volume achieved by the patient) — wrong in a struggling patient</td></tr>
+      <tr><td><b>SIMV</b> (± PS)</td><td>Mandatory breaths (VC or PC) at a set rate; spontaneous breaths between, pressure-supported</td><td>Mixed</td><td>Largely historic — more work of breathing, slower weaning than PSV or AC. Still a default on some anaesthetic machines</td><td>Two kinds of breath with different sizes; asynchrony</td></tr>
+      <tr><td><b>PSV / CPAP + PS</b> (pressure support)</td><td>Pressure boost on each patient breath; <b>volume and rate float</b></td><td>Patient · flow (expiratory trigger, usually 25%)</td><td>The weaning mode; every spontaneous breath; the SBT (Module 10)</td><td>No backup if the drive fails (set apnoea ventilation); tidal volume and rate tell you the work of breathing; rapid shallow breathing index</td></tr>
+      <tr><td><b>APRV / BiLevel</b></td><td>Two pressure levels (P-high ~ 25–30, long T-high ~ 4–6 s; P-low 0, T-low 0.4–0.8 s); spontaneous breathing throughout</td><td>Time · time</td><td>Refractory hypoxaemia with recruitable lung; preserves spontaneous breathing</td><td><b>High mean airway pressure — hard on the RV</b> and on venous return; needs a well-filled patient and an RV that can take it. Not for the acute right heart</td></tr>
+      <tr><td><b>NAVA / PAV</b></td><td>Support proportional to diaphragm EMG / effort</td><td>Patient · patient</td><td>Difficult weans with asynchrony</td><td>Specialist; not first-line</td></tr>
+      <tr><td><b>NIV (CPAP / BiPAP)</b></td><td>CPAP 5–10; or IPAP 10–15 / EPAP 5</td><td>Patient</td><td><b>Cardiogenic pulmonary oedema</b> (CPAP: afterload and preload reduction, recruits); post-extubation support in high-risk patients; hypercapnic failure (BiPAP)</td><td>Hypotension in the preload-dependent (RV failure, tamponade, hypovolaemia); gastric distension; delayed intubation. Avoid on a fresh sternotomy with an air leak</td></tr>
+      <tr><td><b>HFNC</b> (high-flow nasal)</td><td>30–60 L/min, FiO₂ set; ~1 cmH₂O PEEP per 10 L/min with mouth closed</td><td>—</td><td>Post-extubation (comparable to NIV after cardiac surgery), hypoxaemic failure, pre-oxygenation</td><td>ROX index (SpO₂/FiO₂ ÷ RR) &lt; 3.85 at 12 h predicts failure — do not wait</td></tr>
+    </table></div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">3</span> PC-AC — pressure-controlled assist-control in detail</h3>
+    <p class="muted">The ventilator delivers a set inspiratory pressure above PEEP for a set inspiratory time, at a set minimum rate; a patient effort triggers an identical breath. <b>Volume is the output, not the input</b> — which is both the point and the hazard.</p>
+    <div class="grid g2">
+      <div class="note"><b>Why it is the cardiac default</b><br>• <b>Decelerating flow</b> — the whole inspiratory pressure is there from the first millisecond, so the lung fills early and the peak pressure <i>is</i> the alveolar pressure (no resistive component to subtract). Better distribution in a heterogeneous post-pump lung.<br>• <b>Pressure is capped by design</b> — plateau can never exceed PEEP + ΔP, whatever the compliance does; barotrauma on a fresh sternotomy is bounded.<br>• <b>Comfort</b> — a patient who pulls harder gets more flow, not a fixed flow that starves them (the VC-AC asynchrony).<br>• Easy to read <b>compliance at the bedside</b>: Vt ÷ ΔP, every breath.</div>
+      <div class="note warn"><b>The hazard — volume floats</b><br>• Compliance <b>falls</b> (oedema, atelectasis, pneumothorax, haemothorax, abdominal distension, bronchospasm, a kinked tube, biting) → the <b>tidal volume falls silently</b> at the same pressure → hypoventilation, hypercapnia, acidosis, a rising PVR. <b>Set a low-Vt / low-MV alarm and believe it.</b><br>• Compliance <b>rises</b> as the lung recovers → the same ΔP now delivers 10 mL/kg → volutrauma. Turn the pressure down as the patient gets better.<br>• A patient with a strong drive can pull <b>large volumes</b> on a modest ΔP (patient self-inflicted lung injury) — the pressure is capped, the volume is not.</div>
+    </div>
+    <div class="subhead">Settings — where to start and what each one does</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Setting</th><th>Start</th><th>What it does · how to adjust</th></tr>
+      <tr><td><b>Inspiratory pressure (ΔP above PEEP)</b></td><td>12–15 cmH₂O, then titrate to Vt</td><td>Target Vt <b>6–8 mL/kg predicted body weight</b>. ΔP <i>is</i> the driving pressure when the patient is passive — <b>keep it ≤ 15</b> (mortality in ARDS tracks driving pressure more than Vt or PEEP). If you need &gt; 15–18 to get 6 mL/kg, the lung is the problem: accept hypercapnia (unless the RV forbids it, §5), recruit, prone — do not keep raising ΔP</td></tr>
+      <tr><td><b>PEEP</b></td><td>5–8 post-cardiotomy; 8–12 if oxygenation is the issue</td><td>Recruits, holds alveoli open, offloads the LV. Raises RV afterload and lowers venous return — titrate to the RV in RV failure (§5), to the drains and the pressure in bleeding, to compliance (Vt at fixed ΔP) or driving pressure rather than to a table in ARDS. Any PEEP step: watch CVP, MAP, Vt and the RV on echo within minutes</td></tr>
+      <tr><td><b>Rate</b></td><td>14–18</td><td>The CO₂ lever once Vt is fixed. Above ~25–28 expiration shortens → auto-PEEP (air trapping) — an invisible rise in RV afterload and a fall in venous return. Check the expiratory flow returns to zero before the next breath</td></tr>
+      <tr><td><b>Inspiratory time / I:E</b></td><td>Ti 0.9–1.1 s (I:E ~1:2)</td><td>Longer Ti raises mean airway pressure (oxygenation) at the cost of expiratory time and venous return; a passive patient needs Ti long enough for flow to reach zero (otherwise ΔP is not fully delivered). Obstructed lungs need I:E 1:3–1:4</td></tr>
+      <tr><td><b>Rise time / pressurisation slope</b></td><td>Medium (~0.1–0.2 s)</td><td>Fast = more flow early, more comfortable in air hunger, but an overshoot spike on the pressure curve; slow = gentler but flow-starves a hungry patient</td></tr>
+      <tr><td><b>Trigger</b></td><td>Flow trigger 1–2 L/min (or pressure −1 to −2)</td><td>Too sensitive → auto-triggering from cardiac oscillations (common with a hyperdynamic heart or an IABP — the rate reads 30 and every breath is the heart) or a circuit leak. Too insensitive → missed efforts, work of breathing</td></tr>
+      <tr><td><b>FiO₂</b></td><td>Lowest for SpO₂ 92–96% (88–92% if hypercapnic chronic lung)</td><td>Hyperoxia after cardiac surgery is associated with worse outcome — do not run 1.0 for comfort. An rising FiO₂ requirement at the same PEEP is a new problem (oedema, atelectasis, effusion, PE, pneumonia, shunt through a PFO in RV failure)</td></tr>
+    </table></div>
+    <div class="subhead">Reading the screen — the five things a PC-AC patient tells you every breath</div>
+    <div class="grid g2">
+      <div class="note"><b>Tidal volume at a fixed ΔP = compliance.</b> 420 mL at ΔP 14 (C 30) falling to 300 mL (C 21) is an event — oedema, effusion, pneumothorax, abdominal pressure. Trend it like a haemodynamic variable.</div>
+      <div class="note"><b>Expiratory flow curve.</b> Does it return to zero before the next breath? If not, auto-PEEP: the RV is seeing more afterload than the PEEP dial says. Measure it with an expiratory hold.</div>
+      <div class="note"><b>Inspiratory flow curve.</b> Flow should decay to near zero by the end of Ti in a passive patient. If it is cut off while still high, Ti is too short and ΔP is not delivering what you think.</div>
+      <div class="note"><b>Pressure curve dips.</b> Scooping of the pressure curve during inspiration = the patient is pulling harder than the ventilator is giving (flow starvation despite PC — rise time too slow or ΔP too low, or a sedation/pain/acidosis problem). Double-triggering = Ti shorter than the patient's own neural Ti.</div>
+    </div>
+    <div class="note"><b>PC-AC and the IABP:</b> balloon augmentation produces chest-wall and airway oscillations that trigger breaths. If the respiratory rate equals the balloon rate, raise the flow trigger threshold or change to pressure trigger — before anyone sedates the patient for “tachypnoea”.</div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">4</span> Ventilating the failing LV — the ventilator as an inodilator</h3>
+    <div class="grid g2">
+      <div class="note"><b>Positive pressure is treatment.</b> PEEP 8–12 in cardiogenic pulmonary oedema lowers preload, lowers LV transmural (after)load, recruits flooded alveoli and removes the work of breathing (which can be 20–30% of a low cardiac output). CPAP alone resolves most cardiogenic oedema that is not in shock.</div>
+      <div class="note warn"><b>The trap is at the other end.</b> Removing positive pressure — a spontaneous breathing trial on a T-piece, extubation — restores LV afterload and preload abruptly. A borderline LV fails <i>at extubation</i>: rising PAOP, falling SvO₂, oedema within the hour. Wean the LV patient on PS/CPAP, not a T-piece; do the SBT with an echo or a PAOP if in doubt; extubate onto CPAP / NIV; have the diuretic and the GTN ready (Module 10 §5).</div>
+    </div>
+    <div class="note"><b>With an IABP or Impella:</b> both lower LV afterload — the ventilator's contribution matters less, and auto-triggering from the device is the main ventilator problem (§3). On VA-ECMO with a non-ejecting LV: “rest settings” (ΔP 10, PEEP 10, rate 10, FiO₂ 0.3) and the lung will fill with water from the distended LV whatever the ventilator does — that is a venting problem, not a ventilator problem (Module 05).</div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">5</span> Ventilation in acute right heart failure — the RV-protective ventilator</h3>
+    <p class="muted">The failing RV has one adjustable input the intensivist controls completely — its afterload — and the ventilator sets most of it. Acute cor pulmonale develops in 20–25% of moderate–severe ARDS and in a large share of post-cardiotomy RV failure the ventilator is making things worse. <b>Ventilate for PVR.</b></p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Lever</th><th>RV-protective target</th><th>Why</th></tr>
+      <tr><td><b>Plateau pressure</b></td><td><b>&lt; 27 cmH₂O</b></td><td>Above this the incidence of acute cor pulmonale climbs steeply — alveolar over-distension compresses the alveolar capillaries. In PC-AC, plateau = PEEP + ΔP in a passive patient</td></tr>
+      <tr><td><b>Driving pressure (ΔP)</b></td><td><b>&lt; 17 cmH₂O</b> (ideally ≤ 15)</td><td>The strongest ventilator predictor of ACP and of mortality. Reduce Vt (to 4–6 mL/kg if needed) before accepting a higher ΔP</td></tr>
+      <tr><td><b>PaCO₂</b></td><td><b>&lt; 8 kPa (60 mmHg)</b>, pH &gt; 7.25</td><td>Hypercapnia and acidosis are potent pulmonary vasoconstrictors. “Permissive hypercapnia” is <i>not</i> permitted by a failing RV — raise the rate (watching auto-PEEP), reduce dead space (shorten the circuit, HME → heated humidifier), consider extracorporeal CO₂ removal before accepting it</td></tr>
+      <tr><td><b>PEEP</b></td><td><b>The lowest that keeps the lung at FRC</b> — usually 6–10; titrate to the RV, not to a table</td><td>PVR is U-shaped: atelectasis and over-distension both raise it. Too little PEEP = collapse, hypoxic vasoconstriction, shunt; too much = capillary compression, venous return falls. Titrate in 2 cm steps with the echo on the RV (size, septal position, TAPSE, TR velocity) or the CVP / PAPi / SvO₂ — go back a step the moment the RV dilates or MAP falls</td></tr>
+      <tr><td><b>PaO₂ / SpO₂</b></td><td>SpO₂ ≥ 92%, PaO₂ ≥ 8–9 kPa</td><td>Hypoxia is the classic pulmonary vasoconstrictor. Accept a higher FiO₂ rather than a higher PEEP or plateau to achieve it in the RV patient — the usual oxygen-toxicity trade is reversed here</td></tr>
+      <tr><td><b>Tidal volume</b></td><td>6 mL/kg PBW; 4–5 if that is what plateau &lt; 27 and ΔP &lt; 15 require</td><td>Volume is the over-distension; the CO₂ cost is managed with rate and dead space</td></tr>
+      <tr><td><b>Auto-PEEP</b></td><td>Zero</td><td>Invisible on the PEEP dial, very visible to the RV. Expiratory hold on every rate increase; I:E long enough for flow to reach zero</td></tr>
+      <tr><td><b>Prone position</b></td><td>Early, if ARDS with ACP and the chest allows</td><td>Proning recruits dorsal lung, lowers plateau for the same Vt, improves oxygenation and CO₂ — and <b>unloads the RV</b>; it is the single most effective RV-protective manoeuvre in ARDS. After sternotomy: feasible with care from ~day 2–3 if the sternum is stable; discuss with the surgeon; not with an open chest, fresh grafts under tension or an IABP</td></tr>
+      <tr><td><b>Spontaneous breathing</b></td><td>Allow it early, within limits</td><td>Spontaneous effort lowers intrathoracic pressure → more venous return and a lower PVR; useful in a preload-dependent RV. But vigorous effort with a stiff lung means huge transpulmonary swings (self-inflicted injury) and a swinging septum — if Vt &gt; 8 mL/kg on PS or the P0.1 is high, sedate and control</td></tr>
+    </table></div>
+    <div class="subhead">The sequence when the RV is failing on the ventilator</div>
+    <div class="grid g2">
+      <div class="note"><b>1 · Measure what the RV sees.</b> Plateau (inspiratory hold), driving pressure, auto-PEEP (expiratory hold), PaCO₂, pH, SpO₂. Echo: RV:LV ratio, septal flattening (systolic = pressure, diastolic = volume), TAPSE, TR velocity for PASP. PAPi &lt; 1 and a CVP climbing with each PEEP increase is the ventilator talking.</div>
+      <div class="note"><b>2 · Take the afterload off.</b> Drop Vt to bring plateau &lt; 27 and ΔP &lt; 15; raise the rate for CO₂ until auto-PEEP appears; PEEP back to FRC; FiO₂ up to keep SpO₂ ≥ 92; correct the pH (ventilation first, then consider THAM rather than bicarbonate, which makes CO₂). Treat shivering, pain and fever — they make CO₂.</div>
+      <div class="note"><b>3 · Add the pulmonary vasodilator — inhaled.</b> iNO 10–20 ppm or nebulised prostacyclin / iloprost: selective, delivered to the ventilated alveoli, improves V/Q <i>and</i> PVR. Not IV milrinone or sildenafil as the first move in a sick lung — they abolish hypoxic vasoconstriction and worsen shunt (Module 04 §11). IV milrinone + vasopressin when the RV needs inotropy as well.</div>
+      <div class="note"><b>4 · Prone, then escalate.</b> If ARDS and plateau is still high or PaCO₂ climbing: prone. If the gas exchange cannot be achieved within RV-safe settings: this is the indication for <b>VV-ECMO or ECCO₂R</b> — the RV is dying of the ventilator, and the circuit lets you rest the lung at settings the RV can tolerate. If the RV is already failing haemodynamically despite all this: RVAD / ProtekDuo or VA-ECMO (Module 04 §8, Module 05).</div>
+    </div>
+    <div class="note alarm"><b>Three things that look like RV failure and are the ventilator:</b> (1) <b>auto-PEEP</b> after a rate increase — CVP up, MAP down, Vt falling; disconnect for ten seconds and the pressure comes back; (2) a <b>PEEP step</b> that dilated the RV — go back; (3) <b>hypercapnic acidosis</b> accepted “permissively” on a protocol written for the LV. Check all three before reaching for an inotrope.</div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">6</span> Special situations on the cardiac unit</h3>
+    <div class="grid g2">
+      <div class="note"><b>Tamponade / hypovolaemia / bleeding.</b> Positive pressure drops venous return into a chamber that already cannot fill. Lowest PEEP and Vt compatible with gas exchange; spontaneous breathing if safe; a patient who arrests on intubation or on a PEEP increase had this physiology. Re-opening the chest fixes it; the ventilator can only avoid making it worse (Module 09).</div>
+      <div class="note"><b>Fresh sternotomy with an air leak / pleural drains.</b> Limit plateau and PEEP; a persistent large leak needs the drain on suction checked, not a higher PEEP. Avoid NIV in the first days if there is a leak.</div>
+      <div class="note"><b>Phrenic nerve injury</b> (ice slush, IMA harvest). Paradoxical breathing, low Vt on PS, failed weans with a normal heart. Sniff test on fluoroscopy / ultrasound of the diaphragm. Wean slowly; NIV at night; most recover over months.</div>
+      <div class="note"><b>Post-transplant and post-LVAD.</b> Both are RV-first problems: RV-protective settings from the start, iNO available at induction, lowest PEEP that keeps the lung open, early extubation if the RV allows (removing positive pressure helps the RV — the reverse of the LV patient).</div>
+      <div class="note"><b>Obesity / high abdominal pressure.</b> A stiff chest wall means a high plateau that is <i>not</i> transpulmonary — oesophageal manometry or simply accept a higher plateau (chest-wall component) rather than under-ventilating. Reverse Trendelenburg; drain the abdomen.</div>
+      <div class="note"><b>Fast-track extubation (&lt; 6 h).</b> Criteria: awake, warm (&gt; 36 °C), drains &lt; 100 mL/h, no escalating support, lactate falling, PaO₂/FiO₂ &gt; 200 on PEEP ≤ 8, Vt &gt; 5 mL/kg on PS ≤ 10. The LV patient needs CPAP afterwards; the RV patient usually does better off the ventilator than on it.</div>
+    </div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">7</span> Bedside settings card</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Patient</th><th>Mode</th><th>ΔP / Vt</th><th>PEEP</th><th>Rate · CO₂</th><th>FiO₂ · SpO₂</th><th>Extubation</th></tr>
+      <tr><td><b>Routine post-cardiotomy</b></td><td>PC-AC → PS</td><td>ΔP 12–15 → Vt 6–8 mL/kg</td><td>5–8</td><td>14–16 · normal PaCO₂</td><td>SpO₂ 92–96, avoid hyperoxia</td><td>Fast-track criteria (§6)</td></tr>
+      <tr><td><b>Failing LV / pulmonary oedema</b></td><td>PC-AC → PS/CPAP</td><td>ΔP ≤ 15 → Vt 6–8</td><td><b>8–12</b> (treatment)</td><td>Normal PaCO₂</td><td>SpO₂ 92–96</td><td>Wean on PS, not T-piece; extubate to CPAP/NIV</td></tr>
+      <tr><td><b>Failing RV / acute cor pulmonale</b></td><td>PC-AC (allow spontaneous effort if gentle)</td><td><b>ΔP &lt; 15, plateau &lt; 27</b> → Vt 4–6</td><td><b>Lowest at FRC</b>, 6–10, titrated to the RV on echo</td><td>Rate up to <b>PaCO₂ &lt; 8 kPa</b>, pH &gt; 7.25; zero auto-PEEP</td><td><b>SpO₂ ≥ 92 — FiO₂ before PEEP</b></td><td>Early if the RV allows; iNO available</td></tr>
+      <tr><td><b>Tamponade / bleeding / hypovolaemia</b></td><td>PC-AC, minimal</td><td>Smallest Vt that ventilates</td><td>≤ 5</td><td>Avoid breath-stacking</td><td>As needed</td><td>Not the question — fix the cause</td></tr>
+      <tr><td><b>ARDS (normal RV)</b></td><td>VC-AC or PC-AC</td><td>Vt 6, ΔP ≤ 15, plateau ≤ 30</td><td>Higher-PEEP strategy if recruitable</td><td>Permissive hypercapnia acceptable</td><td>SpO₂ 88–92 acceptable</td><td>Prone &gt; 16 h/day; VV-ECMO if P/F &lt; 80</td></tr>
+    </table></div>
+  </div>
+</section>
+
 
 
 
@@ -2938,7 +3063,7 @@ function computeRecs(s,d,sc,ph,st,L){
     }
     if(ph.name==='RV FAILURE'){
       recs.push({c:'info',t:'Protect the RV',w:'RV afterload is PVR, not SVR. Drop PVR while defending aortic root pressure for RV coronary perfusion.'+(!isNaN(d.pvr)?' PVR '+d.pvr.toFixed(0)+(!isNaN(d.dpg)?', DPG '+d.dpg.toFixed(0)+' (>7 = precapillary component)':'')+'.':''),
-        i:['Avoid over-filling (offload if CVP high / septal shift)','Reduce PVR: iNO / inhaled prostacyclin / milrinone; optimise oxygenation, avoid hypercarbia & acidosis','Inotrope: dobutamine or milrinone'+(!isNaN(d.rvswi)?' (RVSWI '+d.rvswi.toFixed(1)+')':''),'If the LV is small and hyperdynamic on echo, the failing RV can be CAUSING SAM (under-filled LV, septal shift) \u2014 look for it before adding catecholamine; milrinone + vasopressin serves both sides (Module 08 \u00a76)']});
+        i:['Avoid over-filling (offload if CVP high / septal shift)','Reduce PVR: iNO / inhaled prostacyclin / milrinone; optimise oxygenation, avoid hypercarbia & acidosis','Inotrope: dobutamine or milrinone'+(!isNaN(d.rvswi)?' (RVSWI '+d.rvswi.toFixed(1)+')':''),'RV-protective ventilation: plateau < 27, driving pressure < 15, PaCO\u2082 < 8 kPa, lowest PEEP that holds FRC, zero auto-PEEP \u2014 check the three ventilator traps before adding inotrope (Module 15 \u00a75)','If the LV is small and hyperdynamic on echo, the failing RV can be CAUSING SAM (under-filled LV, septal shift) \u2014 look for it before adding catecholamine; milrinone + vasopressin serves both sides (Module 08 \u00a76)']});
       if(hypo&&!s.inf.vaso.on) recs.push({c:'go',t:'Add vasopressin to defend SVR',w:'Raises SVR (RV coronary perfusion) without raising PVR — the preferred pressor in RV failure.',i:['Vasopressin ~0.03 U/min']});
       if(!isNaN(d.papi)&&d.papi<1.0) recs.push({c:'warn',t:'Low PAPi',w:'PAPi '+d.papi.toFixed(1)+' — marker of RV failure and higher likelihood of needing RV mechanical support. Escalate the RV plan early.',i:[]});
     }
