@@ -42,6 +42,7 @@ fully offline. Flashcard progress is stored in that browser's local storage.
 15. Dose Converter — rate ⇄ dose, noradrenaline equivalents, VIS
 16. Derived Values — SVR/SVRI, PVR, indices, stroke work, oxygen delivery
 17. VIS Trend — support load over time
+18. Drugs — adult doses, each row with its source
 
 Search covers every module. Each module opens with a section index.
 

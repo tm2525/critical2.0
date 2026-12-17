@@ -351,6 +351,30 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
 .fig{margin:16px 0; padding:0}
 .fig svg{display:block; width:100%; max-width:560px; height:auto}
 .fig figcaption{font-size:13px; color:var(--muted); margin-top:6px; max-width:560px; line-height:1.45}
+.src{color:var(--cyan); text-decoration:underline; text-underline-offset:2px}
+/*LCOS5*/.light .field label{font-family:var(--sans); font-size:12.5px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--ink); margin-bottom:5px}
+.field .unit{font-family:var(--sans); font-size:11.5px; font-weight:400; color:var(--dim)}
+.light .field input,.light .field select{background:#fff; font-size:16px; padding:10px 11px; border-radius:9px}
+.light .inf{background:#fff}
+.inf .nm{font-size:14.5px}
+.inf .nm small{display:none}
+.light .inf .rt input{background:#fff; font-size:16px; width:78px}
+.inf .rt span{font-family:var(--sans); font-size:11.5px; width:auto; min-width:58px}
+.scores{grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:8px}
+.score{padding:11px 6px}
+.score .v{font-size:24px}
+.score .l{font-family:var(--sans); font-size:11.5px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--ink)}
+.score .s{font-size:11px}
+.light .score,.light .pheno{background:#fff}
+.pheno .badge{font-family:var(--sans); font-size:19px; letter-spacing:0}
+.rung{font-family:var(--sans); font-size:12.5px; padding:6px 11px; border-radius:16px}
+.sumbar{position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:45; display:flex; align-items:center; gap:10px; max-width:560px; margin:0 auto; padding:12px 14px; border:0; border-radius:14px; background:var(--ink); color:#fff; font-family:var(--sans); font-size:14px; text-align:left; box-shadow:0 6px 20px rgba(16,30,50,.25); cursor:pointer}
+.sumbar[hidden]{display:none}
+.sumbar b{font-weight:700; white-space:nowrap}
+.sumbar span{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; opacity:.85}
+.sumbar i{font-style:normal; opacity:.7}
+@media print{.sumbar{display:none!important}}
+/*/LCOS5*/
 /*FIGCSS*/.fig text{font-family:var(--sans); font-size:11px; fill:#4a5a70}
 .fig .ti{fill:#17263c; font-weight:650}
 .fig .sm{font-size:10.5px}
@@ -389,7 +413,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
   <button data-m="abg"><span class="k">14</span>ABG / Acid–Base</button>
   <button data-m="conv"><span class="k">15</span>Dose Converter</button>
   <button data-m="deriv"><span class="k">16</span>Derived Values</button>
-  <button data-m="vis"><span class="k">17</span>VIS Trend</button>
+  <button data-m="vis"><span class="k">17</span>VIS Trend</button><button data-m="drugs"><span class="k">18</span>Drugs</button>
 </nav>
 <div class="wrap" data-static="1">
 
@@ -410,9 +434,9 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <li>No output within a minute → <b>external compressions</b>, aiming for a systolic of 60 on the arterial line.</li>
       <li><b>Airway:</b> FiO₂ 1.0, PEEP off, check the tube and both sides of the chest — decompress a tension pneumothorax.</li>
       <li><b>Amiodarone 300 mg</b> after the third failed shock. Stop vasodilator and sedative infusions. IABP to pressure trigger.</li>
-      <li><b>Re-open the chest within 5 minutes</b> if there is no return of circulation.</li>
+      <li><b>Re-open the chest within 5 minutes</b> if there is no return of circulation — up to day 10 after surgery.</li>
     </ol>
-    <div class="note alarm"><b>Do not</b> give 1 mg of adrenaline by reflex — the pressure surge on return of circulation can tear suture lines. Small doses only, on senior instruction.</div>
+    <div class="note alarm"><b>Do not</b> give 1 mg of adrenaline by reflex — the pressure surge on return of circulation can tear suture lines. Small doses only (50–100 µg), on senior instruction.</div>
     <p class="more">Full text: Module 11 §3 · rhythm detail Module 09 §4 · pacing Module 08</p>
   </div>
 
@@ -638,7 +662,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
   </div>
 
 
-  <p class="disc">Decision aid only — not a substitute for bedside judgement, direct examination, or unit protocol. Verify every dose independently. Evidence anchors: VANCS (vasopressin in post-cardiotomy vasoplegia); LEVO-CTS / CHEETAH / LICORN (levosimendan as rescue adjunct, no survival benefit); 2020 EACTS/ELSO/STS/AATS post-cardiotomy ECLS consensus; SCAI shock stages A–E.</p>
+  <p class="disc">Decision aid only — not a substitute for bedside judgement, direct examination, or unit protocol. Verify every dose independently. Evidence anchors: VANCS (vasopressin in post-cardiotomy vasoplegia); LEVO-CTS / CHEETAH / LICORN (levosimendan as rescue adjunct, no survival benefit); 2020 EACTS/ELSO/STS/AATS post-cardiotomy ECLS consensus; 2025 EACTS/STS/AATS guideline on temporary mechanical support in adult cardiac surgery; 2025 EACTS consensus on protected cardiac surgery; 2026 ESC heart failure guideline (Shock Team, no routine balloon pump); ERC 2025 (arrest after cardiac surgery); SCAI shock stages A–E.</p>
 </section>
 
 <!-- ============ MODULE 02 : ALGORITHM ============ -->
@@ -707,7 +731,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <p class="muted">Consider levosimendan or MCS only once a conventional ladder is exhausted — <b>vasopressin + adrenaline + (dobutamine or milrinone)</b> all running with persistent hypoperfusion. Name and fill the missing rung first.</p>
     <div class="tbl-wrap"><table>
       <tr><th>Failure</th><th>Device</th><th>Adds</th></tr>
-      <tr><td>LV</td><td>IABP → Impella</td><td>Afterload reduction / direct LV unloading &amp; flow</td></tr>
+      <tr><td>LV</td><td>Full-support microaxial pump (Impella) or VA-ECMO · IABP in selected patients</td><td>Direct LV unloading &amp; flow / afterload reduction</td></tr>
       <tr><td>RV</td><td>RVAD / ProtekDuo</td><td>RV bypass ± oxygenator</td></tr>
       <tr><td>Mixed / refractory / peri-arrest</td><td>VA-ECMO</td><td>Full CP support; watch LV distension → vent</td></tr>
     </table></div>
@@ -815,7 +839,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <div class="note"><b>Mean PA &amp; the threshold</b> — mPAP ≈ ⅓·PASP + ⅔·PADP. Pulmonary hypertension at mPAP ≥ 20 mmHg (≥ 25 by the older definition). A "normal" PA pressure over a high CVP and low output is <i>not</i> reassuring — it can be an RV that can no longer generate PA pressure (see PAPi).</div>
       <div class="note"><b>Pre- vs post-capillary</b> — the <b>wedge</b> splits them. PCWP &gt; 15 → post-capillary (LV failure / back-pressure). PCWP ≤ 15 with a high PVR → pre-capillary (pulmonary vascular). Combined disease raises both.</div>
       <div class="note"><b>The gradients localise it</b> — TPG = mPAP − PCWP (&gt; 12 abnormal); <b>DPG = PADP − PCWP</b> (&gt; 7 flags a pre-capillary component and is relatively flow- and filling-independent); PVR &gt; 3 Wood units (&gt; 240 dyn·s·cm⁻⁵). A widening PADP−PCWP gap is the pulmonary vasculature, not the left heart.</div>
-      <div class="note warn"><b>PAPi &amp; the failing RV</b> — PAPi = (PASP − PADP) / CVP; &lt; 1.0 flags RV failure — the RV cannot mount a PA pulse pressure against its load. Low PA pressures + high CVP + low output is the RV failing to transmit pressure forward, not a benign PA.</div>
+      <div class="note warn"><b>PAPi &amp; the failing RV</b> — PAPi = (PASP − PADP) / CVP; &lt; 1.0 flags severe RV failure (&lt; 1.85 is already abnormal after cardiac surgery) — the RV cannot mount a PA pulse pressure against its load. Low PA pressures + high CVP + low output is the RV failing to transmit pressure forward, not a benign PA.</div>
     </div>
     <div class="subhead">Wedge pitfalls</div>
     <div class="note"><b>Trust the wedge only where it can be a LAP surrogate:</b> the tip must sit in West <b>zone 3</b> (below the left atrium, continuous blood column) — in zones 1–2, or under high PEEP, it reads alveolar pressure, not LAP. Read at <b>end-expiration</b>; tall <b>v waves</b> (MR) overestimate mean LAP; use <b>PADP</b> as the surrogate when the wedge is unreliable (DPG normally keeps PADP within a few mmHg of PCWP). Over-wedging risks <b>PA rupture</b> — especially with pulmonary hypertension or anticoagulation — wedge briefly and deflate.</div>
@@ -932,7 +956,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><td>Pump character</td><td>Pressure generator — afterload-sensitive</td><td>Volume pump — PVR-sensitive, poor at pressure work</td></tr>
       <tr><td>Filling pressures</td><td>High PAOP / LAP</td><td>High CVP, <span class="mono">CVP &gt; PAOP</span></td></tr>
       <tr><td>The enemy</td><td>SVR / systemic afterload</td><td>PVR / pulmonary afterload</td></tr>
-      <tr><td>Bedside signal</td><td>Low CPO, high PAOP, pulmonary oedema, low LVSWI</td><td>Low PAPi (&lt;1.0), dilated RV, low RVSWI, under-filled LV, Kussmaul</td></tr>
+      <tr><td>Bedside signal</td><td>Low CPO, high PAOP, pulmonary oedema, low LVSWI</td><td>Low PAPi (&lt;1.0; &lt;1.85 already abnormal after surgery), dilated RV, low RVSWI, under-filled LV, Kussmaul</td></tr>
       <tr><td>Preferred pressor</td><td>Noradrenaline (balance MAP vs afterload)</td><td><b>Vasopressin</b> — raises SVR while relatively PVR-sparing</td></tr>
       <tr><td>Preferred inotrope</td><td>Dobutamine / milrinone ± noradrenaline</td><td><b>Milrinone + vasopressin</b> (inodilator lowers PVR)</td></tr>
       <tr><td>Afterload move</td><td>Reduce SVR — vasodilator, IABP, Impella</td><td>Reduce PVR — iNO / inhaled prostacyclin; avoid hypoxia · hypercarbia · acidosis</td></tr>
@@ -954,14 +978,14 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <div class="note"><b>4 · Preload, rhythm &amp; demand</b><br>Optimise (don't maximise) PAOP; restore AV synchrony and rate — the stiff or diastolic-failure LV depends on the atrial kick. Cut demand: sedation/analgesia, treat tachycardia, correct anaemia and temperature.</div>
     </div>
     <div class="subhead">Escalation to mechanical support</div>
-    <div class="note"><b>IABP → Impella → VA-ECMO → durable LVAD / bridge</b>, driven by trajectory and CPO. <b>VA-ECMO raises LV afterload</b> — the retrograde arterial flow can distend a failing LV that cannot eject against it, causing pulmonary oedema, stasis and thrombus. Whenever VA-ECMO is used for LV failure, plan an unloading / venting strategy in parallel (IABP, Impella, atrial septostomy, or surgical vent).</div>
+    <div class="note"><b>Full-support microaxial pump or VA-ECMO → durable LVAD / bridge</b>, driven by trajectory and CPO. Escalate early — the 2025 EACTS/STS/AATS guideline recommends temporary support for post-cardiotomy low output and warns against delay; a balloon pump is for selected patients, no longer the routine first device. <b>VA-ECMO raises LV afterload</b> — the retrograde arterial flow can distend a failing LV that cannot eject against it, causing pulmonary oedema, stasis and thrombus. Whenever VA-ECMO is used for LV failure, plan an unloading / venting strategy in parallel (IABP, Impella, atrial septostomy, or surgical vent).</div>
     <div class="note alarm"><b>Traps:</b> over-vasoconstriction to "fix" the number worsens the failing LV; the unvented LV on VA-ECMO distends silently; and calling low output "LV failure" without excluding tamponade / SAM sends you down an inverted, harmful path.</div>
   </div>
 
   <div class="panel sec">
     <h3><span class="secnum">3</span> RV failure management — the four levers</h3>
     <!--FIG:septum--><figure class="fig"><svg viewBox="0 0 360 198" role="img" aria-label="Short-axis schematic comparing a normal heart with right ventricular overload, where the septum is flattened into the left ventricle"><path d="M98 56 Q32 40 36 92 Q32 144 98 128 Z" class="fb ln k th"/><circle cx="116" cy="92" r="40" class="fg ln k th"/><circle cx="116" cy="92" r="26" fill="#fff" class="ln k th"/><text x="116.0" y="96.0" class="ti" text-anchor="middle">LV</text><text x="56.0" y="96.0" class="ti" text-anchor="middle">RV</text><path d="M290 46 Q182 22 188 92 Q182 162 290 138 Z" class="fr ln k th"/><path d="M278 59 L278 125 A40 40 0 1 0 278 59 Z" class="fg ln k th"/><path d="M291 70 L291 114 A27 27 0 1 0 291 70 Z" fill="#fff" class="ln k th"/><text x="312.0" y="96.0" class="ti" text-anchor="middle">LV</text><text x="228.0" y="96.0" class="ti" text-anchor="middle">RV</text><line x1="254.0" y1="92.0" x2="274.0" y2="92.0" class="ln r"/><path d="M269.5 94.2 L274.0 92.0 L269.5 89.8" class="ln r"/><text x="96.0" y="16.0" class="ti" text-anchor="middle">Normal</text><text x="262.0" y="16.0" class="ti" text-anchor="middle">RV overload</text><text x="96.0" y="178.0" class="sm" text-anchor="middle">Round LV, crescent RV</text><text x="262.0" y="178.0" class="sm" text-anchor="middle">Septum pushed over: D-shaped,</text><text x="262.0" y="190.0" class="sm" text-anchor="middle">under-filled LV</text></svg><figcaption>Ventricular interdependence. A dilated RV shares the pericardium and the septum with the LV: every extra millilitre in the RV is taken from LV filling. This is why volume makes a failing RV — and the output — worse.</figcaption></figure><!--/FIG:septum-->
-    <div class="note"><b>Recognise:</b> a high CVP with <span class="mono">CVP &gt; PAOP</span>, PAPi &lt;1.0, a dilated / poorly contracting RV, low RVSWI, an under-filled LV (which can itself develop SAM — Module 10 §6) and often Kussmaul's sign. Distinguish from tamponade (equalised pressures, blunted y) and from LV failure. Post-cardiotomy drivers: RV stun, coronary air / RCA embolus, protamine reaction, pulmonary hypertension, massive PE, inferior infarction.</div>
+    <div class="note"><b>Recognise:</b> a high CVP with <span class="mono">CVP &gt; PAOP</span>, PAPi &lt;1.0 (&lt;1.85 is already abnormal after cardiac surgery), a dilated / poorly contracting RV, low RVSWI, an under-filled LV (which can itself develop SAM — Module 10 §6) and often Kussmaul's sign. Distinguish from tamponade (equalised pressures, blunted y) and from LV failure. Post-cardiotomy drivers: RV stun, coronary air / RCA embolus, protamine reaction, pulmonary hypertension, massive PE, inferior infarction.</div>
     <div class="grid g2">
       <div class="note"><b>Lever 1 · Preload — optimise, never maximise</b><br>The failing RV is usually over-filled, not under-filled. Give volume only with dynamic evidence of responsiveness; otherwise <b>offload</b> (diuresis or RRT). Over-filling distends the RV, shifts the septum and impairs the LV.</div>
       <div class="note"><b>Lever 2 · Reduce RV afterload (PVR)</b><br>The central lever. Aggressively correct the PVR-raisers — hypoxia, hypercarbia, acidosis, atelectasis, pain. Lung-protective ventilation, avoid over-PEEP and high tidal volumes — the RV-protective ventilator settings are in Module 13 §5. Selective pulmonary vasodilators: <b>inhaled nitric oxide</b> or <b>inhaled prostacyclin</b> (iloprost / epoprostenol) — pulmonary effect without systemic hypotension.</div>
@@ -984,7 +1008,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><td><b>VA-ECMO</b></td><td>Bypasses both ventricles and the lungs</td><td><b>Biventricular failure</b>, arrest, or RV failure with LV failure or profound hypoxaemia</td><td>Raises LV afterload — an RV-only problem supported with VA-ECMO can create an LV problem (distension, Module 06 §10); differential hypoxia</td></tr>
     </table></div>
     <div class="note alarm"><b>The decision tree:</b> LV good + lungs good → <b>Impella RP</b>. LV good + lungs bad → <b>ProtekDuo with an oxygenator</b>. LV bad (or arrest) → <b>VA-ECMO</b> (± a vent). <b>Getting this wrong in either direction is expensive</b>: RV-only support with a failing LV floods the lungs; VA-ECMO for an isolated RV problem loads an LV that was fine.</div>
-    <div class="note"><b>Before any RV device:</b> confirm the diagnosis on echo (RV dilated and poorly contracting, septal shift, TAPSE &lt; 12–14 mm, PAPi &lt; 1), exclude tamponade and a pericardial constraint, optimise the four levers once more (preload to a CVP of 8–12 not 20, PVR with inhaled NO / prostacyclin, contractility with milrinone, rhythm with AV-sequential pacing), and have a plan for weaning (RV recovery is common at 5–10 days — the RV is the ventricle most likely to recover) and for the endpoint if it does not.</div>
+    <div class="note"><b>Before any RV device:</b> confirm the diagnosis on echo (RV dilated and poorly contracting, septal shift, TAPSE &lt; 14 mm (&lt; 16–17 is abnormal), PAPi &lt; 1 (&lt; 1.85 abnormal)), exclude tamponade and a pericardial constraint, optimise the four levers once more (preload to a CVP of 8–12 not 20, PVR with inhaled NO / prostacyclin, contractility with milrinone, rhythm with AV-sequential pacing), and have a plan for weaning (RV recovery is common at 5–10 days — the RV is the ventricle most likely to recover) and for the endpoint if it does not.</div>
   </div>
 
   <div class="panel sec">
@@ -1035,7 +1059,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <p class="muted">Both present as high CVP-ish, low output, low pulse pressure and a right heart that “looks wrong”. Every row below moves in the <b>opposite direction</b>, which is why the inotrope decision is opposite.</p>
     <div class="tbl-wrap"><table>
       <tr><th>&nbsp;</th><th>Dynamic RVOT obstruction (“suicide RV”)</th><th>True RV pump failure</th></tr>
-      <tr><td>RV on echo</td><td><b>Small</b>, hypertrophied, vigorously contracting; cavity obliterates in systole; infundibulum visibly narrows</td><td><b>Dilated</b>, sluggish; RV:LV ratio &gt; 1; TAPSE &lt; 16 mm, S′ &lt; 10 cm/s, FAC &lt; 35%</td></tr>
+      <tr><td>RV on echo</td><td><b>Small</b>, hypertrophied, vigorously contracting; cavity obliterates in systole; infundibulum visibly narrows</td><td><b>Dilated</b>, sluggish; RV:LV ratio &gt; 1; TAPSE &lt; 16–17 mm (&lt; 14 supports RV failure), S′ &lt; 10 cm/s, FAC &lt; 35%</td></tr>
       <tr><td>Septum</td><td>Normal or bowing <i>toward</i> the RV</td><td>Flattened / D-shaped, pushed into the LV in systole and diastole</td></tr>
       <tr><td>Doppler</td><td><b>Late-peaking dagger</b> gradient in the RVOT, sub-valvar; velocity &gt; 2.5–3 m/s that changes beat to beat</td><td>Low RVOT VTI, no significant gradient; TR jet reflects PASP, often with a short acceleration time (high PVR)</td></tr>
       <tr><td>CVP / RA</td><td>Low-normal (the patient is usually <b>empty</b>); rises only late</td><td><b>High and rising</b>; v-waves from functional TR</td></tr>
@@ -1279,6 +1303,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><th>Distension signals</th><th>Vent options (least → most invasive)</th></tr>
       <tr><td>Loss of arterial pulsatility (PP &lt;10–15), no aortic-valve opening on echo, rising PADP/PAOP, pulmonary oedema, LV smoke/stasis, worsening oxygenation</td><td>Reduce ECMO flow if tolerated · <b>IABP</b> · <b>Impella</b> (ECPELLA) · percutaneous <b>atrial septostomy</b> / trans-septal or pigtail LV vent · surgical LV/LA vent</td></tr>
     </table></div>
+    <div class="note warn"><b>Unload early, not late.</b> The 2025 EACTS/STS/AATS guideline advises that timely active LV unloading should be considered on VA-ECLS (Class IIa) — the benefit falls the longer the ventricle sits distended. Aim for at least intermittent aortic-valve opening; do not wait for pulmonary oedema to make the decision.</div>
   </div>
 
   <div class="panel sec">
@@ -1827,7 +1852,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <div class="tbl-wrap"><table>
       <tr><th>Situation</th><th>Strategy</th><th>Agent</th><th>Caution</th></tr>
       <tr><td>Preserved LV, haemodynamically fine</td><td>Rate control first</td><td><b>β-blocker</b> (metoprolol 2.5–5 mg IV increments, or esmolol if you may need to stop it)</td><td>The evidence-based first line for post-op AF; stop at hypotension or bradycardia</td></tr>
-      <tr><td><b>Low-output heart / on inotropes</b></td><td>Rhythm control</td><td><b>Amiodarone</b> 300 mg over 30–60 min then 900 mg / 24 h; via a central line</td><td>The agent for the heart that cannot afford a negative inotrope. Hypotension with the bolus — give it slowly; thyroid / liver / lung effects are later problems</td></tr>
+      <tr><td><b>Low-output heart / on inotropes</b></td><td>Rhythm control</td><td><b>Amiodarone</b> 300 mg over 20–60 min then 900 mg / 24 h; via a central line</td><td>The agent for the heart that cannot afford a negative inotrope. Hypotension with the bolus — give it slowly; thyroid / liver / lung effects are later problems</td></tr>
       <tr><td>Rate &gt; 130 and the above too slow</td><td>Rate control, bridge</td><td><b>Digoxin</b> 500 µg IV then 250–500 µg, or <b>esmolol</b></td><td>Digoxin is slow (hours) and weak in high-catecholamine states; esmolol is titratable but negatively inotropic</td></tr>
       <tr><td>Rate control failing, no compromise</td><td>Chemical cardioversion</td><td>Amiodarone (above); vernakalant where available</td><td>Flecainide and other class Ic drugs are <b>contraindicated</b> with structural heart disease / recent ischaemia</td></tr>
       <tr><td>Pre-excited AF (WPW)</td><td>Electricity or procainamide</td><td>DC cardioversion</td><td><b>No AV-nodal blockers</b> — digoxin, verapamil, adenosine, β-blockers can accelerate conduction down the accessory pathway into VF</td></tr>
@@ -2063,7 +2088,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <div class="subhead">Re-opening on the unit vs returning to theatre</div>
     <div class="tbl-wrap"><table>
       <tr><th>Situation</th><th>Where</th><th>Note</th></tr>
-      <tr><td><b>Arrest, peri-arrest, or deteriorating faster than theatre can be reached</b></td><td class="mono">OPEN ON THE UNIT</td><td>Sternotomy re-opening is part of the post-cardiac-surgery arrest algorithm (CALS): within 5 min of arrest if the three shocks / pacing / drug steps fail. Every unit should have a re-opening set and a trained team</td></tr>
+      <tr><td><b>Arrest, peri-arrest, or deteriorating faster than theatre can be reached</b></td><td class="mono">OPEN ON THE UNIT</td><td>Sternotomy re-opening is part of the post-cardiac-surgery arrest algorithm (CALS): within 5 min of arrest if the three shocks / pacing / drug steps fail, up to day 10 after surgery; adrenaline only in reduced doses of 50–100 µg (ERC 2025). Every unit should have a re-opening set and a trained team</td></tr>
       <tr><td>Tamponade with time — stable enough to move</td><td class="mono">THEATRE</td><td>Better light, suction, cell salvage, bypass available, and a proper search for the bleeding point</td></tr>
       <tr><td>Surgical bleeding — brisk, not improving with correction</td><td class="mono">THEATRE</td><td>Sooner is better — re-exploration within hours has better outcomes than re-exploration after a massive transfusion</td></tr>
     </table></div>
@@ -2527,7 +2552,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
   <div class="panel sec">
     <h3>Formulas &amp; normal ranges</h3>
     <div class="tbl-wrap"><table id="dv-table"><tbody><tr><th>Value</th><th>Formula</th><th>Normal</th></tr><tr><td><b>BSA</b></td><td class="mono">0.007184 × wt^0.425 × ht^0.725 (DuBois)</td><td class="mono">1.6–2.2 m²</td></tr><tr><td><b>Cardiac output</b></td><td class="mono">CI × BSA (or measured)</td><td class="mono">4–8 L/min</td></tr><tr><td><b>Cardiac index</b></td><td class="mono">CO ÷ BSA</td><td class="mono">2.5–4 L/min/m²</td></tr><tr><td><b>Stroke volume</b></td><td class="mono">CO ÷ HR × 1000</td><td class="mono">≥ 60 mL</td></tr><tr><td><b>Stroke volume index</b></td><td class="mono">SV ÷ BSA</td><td class="mono">33–47 mL/m²</td></tr><tr><td><b>SVR</b></td><td class="mono">(MAP − CVP) × 80 ÷ CO</td><td class="mono">≥ 800 dyn·s·cm⁻⁵</td></tr><tr><td><b>SVRI</b></td><td class="mono">(MAP − CVP) × 80 ÷ CI</td><td class="mono">≥ 1970 dyn·s·cm⁻⁵·m²</td></tr><tr><td><b>PVR</b></td><td class="mono">(mPAP − PAOP) × 80 ÷ CO</td><td class="mono">≥ 20 dyn·s·cm⁻⁵</td></tr><tr><td><b>PVR (Wood units)</b></td><td class="mono">(mPAP − PAOP) ÷ CO</td><td class="mono">0.25–1.6 WU</td></tr><tr><td><b>PVRI</b></td><td class="mono">(mPAP − PAOP) × 80 ÷ CI</td><td class="mono">≥ 255 dyn·s·cm⁻⁵·m²</td></tr><tr><td><b>Mean PAP</b></td><td class="mono">PADP + (PASP − PADP) ÷ 3</td><td class="mono">10–20 mmHg</td></tr><tr><td><b>TPG</b></td><td class="mono">mPAP − PAOP</td><td class="mono">0–12 mmHg</td></tr><tr><td><b>DPG</b></td><td class="mono">PADP − PAOP</td><td class="mono">-5–7 mmHg</td></tr><tr><td><b>PAPi</b></td><td class="mono">(PASP − PADP) ÷ CVP</td><td class="mono">≥ 1 </td></tr><tr><td><b>Cardiac power output</b></td><td class="mono">MAP × CO ÷ 451</td><td class="mono">≥ 0.6 W</td></tr><tr><td><b>Cardiac power index</b></td><td class="mono">MAP × CI ÷ 451</td><td class="mono">≥ 0.4 W/m²</td></tr><tr><td><b>LVSWI</b></td><td class="mono">SVI × (MAP − PAOP) × 0.0136</td><td class="mono">50–62 g·m/m²</td></tr><tr><td><b>RVSWI</b></td><td class="mono">SVI × (mPAP − CVP) × 0.0136</td><td class="mono">5–10 g·m/m²</td></tr><tr><td><b>Coronary perfusion pressure</b></td><td class="mono">DBP − PAOP</td><td class="mono">≥ 60 mmHg</td></tr><tr><td><b>CaO₂</b></td><td class="mono">1.34 × Hb × SaO₂ (+ 0.003 × PaO₂)</td><td class="mono">16–22 mL/dL</td></tr><tr><td><b>DO₂I</b></td><td class="mono">CI × CaO₂ × 10</td><td class="mono">≥ 520 mL/min/m²</td></tr><tr><td><b>VO₂I</b></td><td class="mono">CI × (CaO₂ − CvO₂) × 10</td><td class="mono">≥ 110 mL/min/m²</td></tr><tr><td><b>O₂ extraction ratio</b></td><td class="mono">(SaO₂ − SvO₂) ÷ SaO₂</td><td class="mono">22–30 %</td></tr></tbody></table></div>
-    <div class="note"><b>Interpretation cheat-sheet:</b> <b>SVRI</b> &lt; 1600 = vasoplegia (low tone) · &gt; 2400 = vasoconstricted / cardiogenic. <b>PVR</b> &gt; 240 dyn·s·cm⁻⁵ (&gt; 3 WU) = raised. <b>TPG</b> &gt; 12 / <b>DPG</b> &gt; 7 = pre-capillary component; PAOP &gt; 15 = post-capillary. <b>PAPi</b> &lt; 1.0 = RV failure. <b>CPO</b> &lt; 0.6 W = the strongest single predictor of mortality in cardiogenic shock. <b>O₂ER</b> &gt; 30% = delivery not meeting demand.</div>
+    <div class="note"><b>Interpretation cheat-sheet:</b> <b>SVRI</b> &lt; 1600 = vasoplegia (low tone) · &gt; 2400 = vasoconstricted / cardiogenic. <b>PVR</b> &gt; 240 dyn·s·cm⁻⁵ (&gt; 3 WU) = raised. <b>TPG</b> &gt; 12 / <b>DPG</b> &gt; 7 = pre-capillary component; PAOP &gt; 15 = post-capillary. <b>PAPi</b> &lt; 1.0 = severe RV failure (&lt; 1.85 abnormal after cardiac surgery). <b>CPO</b> &lt; 0.6 W = the strongest single predictor of mortality in cardiogenic shock. <b>O₂ER</b> &gt; 30% = delivery not meeting demand.</div>
     <div class="disc">Bedside aid — verify inputs (units!) and cross-check any value that will change management. Formulas match those used by the LCOS tool (Module 01).</div>
   </div>
 </section>
@@ -2638,9 +2663,113 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><td><b>Low VIS, hypotensive, hypoperfused</b></td><td>Under-supported, or a mechanical problem that drugs cannot fix</td><td>Volume status, tamponade, rhythm, obstruction — then escalate deliberately</td></tr>
     </table></div>
     <div class="note warn"><b>The thresholds are population averages.</b> Peak VIS ≥ 20 in the first 24 h after cardiac surgery is the figure most consistently tied to mortality and morbidity in adults; above ~30–45 the outlook is poor without mechanical support. But a VIS of 25 falling fast is a better place than a VIS of 15 rising — the slope beats the level. SCAI staging is a snapshot; re-stage with every change.</div>
+    <div class="note"><b>Guideline bands (EACTS 2025 protected-surgery consensus):</b> VIS 20–30 with other signs of instability = watch closely and plan the next step; VIS above 30 = a strong indication to start temporary mechanical support early, not to add another agent.</div>
     <div class="disc">Decision-support aid — VIS thresholds vary by population and study; SCAI staging is from the shared LCOS engine and depends on the inputs given. Verify every dose independently (Module 15).</div>
   </div>
 </section>
+
+<section class="module" id="m-drugs">
+  <div class="eyebrow">Module 18 · drug reference</div>
+  <h2>Drug reference — adult doses, each with its source</h2>
+  <p class="lead">One row per drug: the dose as the named source states it, the cautions that matter on a cardiac unit, and a link to the page. UK licensed doses come from the SmPC; intensive-care infusion ranges that the licence does not give come from guideline tables. Many of these uses are off-label.</p>
+  <div class="note alarm"><b>How far to trust this table.</b> Every figure was taken from the linked source on 17 December 2026, but through an automated reader, not line by line by a clinician, and the BNF could not be opened. Confirm against the linked page, the current BNF and your unit protocol before prescribing. Where the suite's own practice differs from the licence, the row says so.</div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">1</span> Vasopressors</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Drug</th><th>Dose</th><th>Cautions</th><th>Source</th></tr>
+      <tr><td><b>Noradrenaline</b></td><td>0.05–1 µg/kg/min (base), titrated in steps of 0.05–0.1. Typical start for 70 kg: 0.4–0.8 mg/h. No maximum stated. 1 mg base = 2 mg tartrate.</td><td>Central line. Only with adequate volume. Extravasation necrosis. Wean gradually. Guideline tables give 0.05–0.4 (AHA) and 0.05–1 (ACC).</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/4115/smpc" target="_blank" rel="noopener">UK SmPC</a> · AHA 2017 cardiogenic shock statement (Circulation 2017;136:e232) · <a class="src" href="https://www.acc.org/guidelines/guidelines/2025/03/17/19/42/cardiogenic-shock-concise-clinical-guidance" target="_blank" rel="noopener">ACC 2025 cardiogenic shock guidance</a></td></tr>
+      <tr><td><b>Adrenaline (infusion)</b></td><td>0.01–0.5 µg/kg/min. The UK licence gives no infusion rate.</td><td>Tachyarrhythmia, myocardial ischaemia, severe hypertension; raises glucose (and lactate — Module 05 §2). After cardiac arrest in the surgical patient: 50–100 µg boluses only.</td><td>AHA 2017 cardiogenic shock statement (Circulation 2017;136:e232) · <a class="src" href="https://www.acc.org/guidelines/guidelines/2025/03/17/19/42/cardiogenic-shock-concise-clinical-guidance" target="_blank" rel="noopener">ACC 2025 cardiogenic shock guidance</a> · <a class="src" href="https://www.medicines.org.uk/emc/product/3675/smpc" target="_blank" rel="noopener">UK SmPC</a> · ERC Guidelines 2025, special circumstances</td></tr>
+      <tr><td><b>Vasopressin (argipressin)</b></td><td>0.01–0.04 U/min (ACC); 0.02–0.04 (AHA); sepsis guidance uses a fixed 0.03 U/min, with up to 0.06 in trials. Off-label: the UK licence has no shock dose.</td><td>No inotropy. Digital, splanchnic and coronary ischaemia at higher doses. The SmPC lists coronary disease as a contraindication. Hyponatraemia.</td><td><a class="src" href="https://www.acc.org/guidelines/guidelines/2025/03/17/19/42/cardiogenic-shock-concise-clinical-guidance" target="_blank" rel="noopener">ACC 2025 cardiogenic shock guidance</a> · AHA 2017 cardiogenic shock statement (Circulation 2017;136:e232) · <a class="src" href="https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-guidelines-2021" target="_blank" rel="noopener">Surviving Sepsis Campaign 2021</a> · <a class="src" href="https://www.medicines.org.uk/emc/product/10362/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+      <tr><td><b>Phenylephrine</b></td><td>Bolus 50–100 µg, repeated to effect. Infusion: start 25–50 µg/min; 25–100 µg/min effective. Change agent if more than 50 µg/min is needed or reflex bradycardia occurs.</td><td>Can lower cardiac output and worsen heart failure. Not within 2 weeks of a non-selective MAOI. The first-choice pressor in SAM (Module 10 §4).</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/10818/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+      <tr><td><b>Metaraminol</b></td><td>0.5–5 mg IV bolus in an emergency, then an infusion of 15–100 mg in 500 mL titrated to pressure. No rate-based dose in the licence.</td><td>Variable response; cumulative effect. Abrupt hypertension can cause pulmonary oedema or arrhythmia.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/7111/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+    </table></div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">2</span> Inotropes and inodilators</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Drug</th><th>Dose</th><th>Cautions</th><th>Source</th></tr>
+      <tr><td><b>Dobutamine</b></td><td>2.5–10 µg/kg/min for most patients; the licence allows up to 40 in individual cases. Guideline tables: 2.5–20 (AHA), 2–10 (ACC).</td><td>Contraindicated in mechanical obstruction to filling or outflow — tamponade, HOCM/SAM, severe AS. Arrhythmia, hypokalaemia. Tolerance after about 72 h.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/100017/smpc" target="_blank" rel="noopener">UK SmPC</a> · AHA 2017 cardiogenic shock statement (Circulation 2017;136:e232) · <a class="src" href="https://www.acc.org/guidelines/guidelines/2025/03/17/19/42/cardiogenic-shock-concise-clinical-guidance" target="_blank" rel="noopener">ACC 2025 cardiogenic shock guidance</a></td></tr>
+      <tr><td><b>Milrinone</b></td><td>Licence: 50 µg/kg over 10 min, then 0.375–0.75 µg/kg/min; maximum 1.13 mg/kg/day. Guideline tables: 0.125–0.75 (AHA), 0.125–0.5 (ACC), neither listing a loading dose. Reduce in renal impairment (0.43 µg/kg/min at CrCl 50, 0.20 at CrCl 5).</td><td>Hypotension and arrhythmia. Not in severe hypovolaemia. Monitor platelets. The suite omits the loading dose after cardiac surgery — unit practice, not stated in the licence.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/2625/smpc" target="_blank" rel="noopener">UK SmPC</a> · AHA 2017 cardiogenic shock statement (Circulation 2017;136:e232) · <a class="src" href="https://www.acc.org/guidelines/guidelines/2025/03/17/19/42/cardiogenic-shock-concise-clinical-guidance" target="_blank" rel="noopener">ACC 2025 cardiogenic shock guidance</a></td></tr>
+      <tr><td><b>Enoximone</b></td><td>0.5–1 mg/kg at no more than 12.5 mg/min (further 0.5 mg/kg every 30 min to 3 mg/kg), then 5–20 µg/kg/min. Up to 48 h.</td><td>Contraindicated in severe hepatic or renal impairment per the licence read (Dutch SmPC; no UK SmPC found). Dilute only in saline or water, in plastic. Hypotension.</td><td><a class="src" href="https://www.geneesmiddeleninformatiebank.nl/smpc/h13343_smpc.pdf" target="_blank" rel="noopener">Perfan SmPC (Netherlands)</a> · AHA 2017 cardiogenic shock statement (Circulation 2017;136:e232)</td></tr>
+      <tr><td><b>Levosimendan</b></td><td>Loading 6–12 µg/kg over 10 min (6 if already on vasodilators or inotropes), then 0.1 µg/kg/min, adjusted to 0.05–0.2, for 24 h.</td><td>Contraindicated in severe hypotension or tachycardia, CrCl under 30, severe hepatic impairment, prior torsades. Effects last 7–10 days. The suite omits the loading dose when the pressure is borderline — unit practice, not found in the sources read.</td><td><a class="src" href="https://assets.hpra.ie/products/Human/37797/Licence_PA2165-015-001_07092022140655.pdf" target="_blank" rel="noopener">SmPC (Ireland, HPRA)</a> · AHA 2017 cardiogenic shock statement (Circulation 2017;136:e232) · <a class="src" href="https://www.acc.org/guidelines/guidelines/2025/03/17/19/42/cardiogenic-shock-concise-clinical-guidance" target="_blank" rel="noopener">ACC 2025 cardiogenic shock guidance</a></td></tr>
+      <tr><td><b>Dopamine</b></td><td>Start 2–5 µg/kg/min; steps of 5–10. Licence allows up to 50; guideline tables cap at 20.</td><td>Tachyarrhythmia. Large vein. Not for renal protection. One-tenth dose after an MAOI.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/6619/smpc" target="_blank" rel="noopener">UK SmPC</a> · AHA 2017 cardiogenic shock statement (Circulation 2017;136:e232) · <a class="src" href="https://www.acc.org/guidelines/guidelines/2025/03/17/19/42/cardiogenic-shock-concise-clinical-guidance" target="_blank" rel="noopener">ACC 2025 cardiogenic shock guidance</a></td></tr>
+      <tr><td><b>Isoprenaline</b></td><td>Start 0.01 µg/kg/min; steps of 0.01; maximum 0.15 µg/kg/min. Titrate to heart rate.</td><td>Not with adrenaline. Not in tachyarrhythmia, ventricular arrhythmia, MI or angina. The chronotrope for the denervated transplanted heart.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/101455/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+    </table></div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">3</span> Vasodilators</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Drug</th><th>Dose</th><th>Cautions</th><th>Source</th></tr>
+      <tr><td><b>Glyceryl trinitrate</b></td><td>10–200 µg/min (up to 400 in some surgery). Heart failure: start 20–25 µg/min, steps of 20–25 every 15–30 min. Blood-pressure control: start 25 µg/min, steps of 25 every 5 min.</td><td>Contraindicated with sildenafil and other PDE-5 inhibitors or riociguat, and in hypovolaemia, tamponade and obstructive lesions. Adsorbs to PVC sets. Worsens SAM.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/6296/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+      <tr><td><b>Sodium nitroprusside</b></td><td>Start 0.2 µg/kg/min, doubling every 3–5 min; range 0.2–10 µg/kg/min.</td><td>Cyanide and thiocyanate toxicity — risk rises with dose, duration, and hepatic or renal impairment. Contraindicated in metabolic acidosis. PDE-5 inhibitor interaction.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/100870/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+    </table></div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">4</span> Rate and rhythm</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Drug</th><th>Dose</th><th>Cautions</th><th>Source</th></tr>
+      <tr><td><b>Amiodarone</b></td><td>Unstable tachyarrhythmia: 300 mg over 10–20 min (10–60 min for stable VT), then 900 mg over 24 h. Arrest: 300 mg after three shocks, 150 mg after five. Licence: 5 mg/kg over 20 min–2 h, up to 1200 mg in 24 h.</td><td>Hypotension with rapid injection. Central line for infusions; glucose 5% only. Avoid in polymorphic VT with a long QT. Halve digoxin, reduce warfarin.</td><td><a class="src" href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines" target="_blank" rel="noopener">Resuscitation Council UK 2025, adult ALS</a> · <a class="src" href="https://www.resus.org.uk/sites/default/files/2025-10/Adult%20tachyarrhythmia%20algorithm%202025.pdf" target="_blank" rel="noopener">RCUK 2025 tachyarrhythmia algorithm</a> · <a class="src" href="https://www.medicines.org.uk/emc/product/3940/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+      <tr><td><b>Lidocaine</b></td><td>50–100 mg at 25–50 mg/min, repeatable once after 5 min; infusion 1–4 mg/min; no more than 200–300 mg in an hour. Arrest (alternative to amiodarone): 100 mg, then 50 mg.</td><td>Lower doses in heart failure, after cardiac surgery and in liver disease. Not in AV block or severe myocardial depression.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/6277/smpc" target="_blank" rel="noopener">UK SmPC</a> · <a class="src" href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines" target="_blank" rel="noopener">Resuscitation Council UK 2025, adult ALS</a></td></tr>
+      <tr><td><b>Magnesium sulfate</b></td><td>Polymorphic VT with a long QT: 8 mmol (2 g) over 10 min. Hypomagnesaemia: 32–48 mmol in 24 h, no faster than 8 mmol/h.</td><td>Caution in renal impairment and heart block. Potentiates neuromuscular blockers. Keep calcium gluconate available.</td><td><a class="src" href="https://www.resus.org.uk/sites/default/files/2025-10/Adult%20tachyarrhythmia%20algorithm%202025.pdf" target="_blank" rel="noopener">RCUK 2025 tachyarrhythmia algorithm</a> · <a class="src" href="https://www.medicines.org.uk/emc/product/1990/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+      <tr><td><b>Esmolol</b></td><td>Loading 500 µg/kg/min for one minute before each step; maintenance 50–200 µg/kg/min in steps of 25–50 (up to 300 perioperatively). Intraoperative: 80 mg over 15–30 s, then 150 µg/kg/min.</td><td>Dose-related hypotension. Licence contraindicates it in cardiogenic shock, decompensated failure and high-grade AV block. Not with verapamil.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/1892/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+      <tr><td><b>Landiolol</b></td><td>10–40 µg/kg/min, optional loading 100 µg/kg/min for one minute; up to 80 for a limited time. Impaired LV: start at 1 µg/kg/min and step up to 10.</td><td>Hypotension, quickly reversible. Not with a heart rate under 50, high-grade block without pacing, or cardiogenic shock.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/13830/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+      <tr><td><b>Metoprolol IV</b></td><td>Up to 5 mg at 1–2 mg/min, repeated at 5-minute intervals; 10–15 mg in total is usually enough.</td><td>Not on a β-agonist inotrope, with hypotension, high-grade block or unstable failure. Care if systolic pressure is under 100.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/866/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+      <tr><td><b>Digoxin IV</b></td><td>Loading 500–1000 µg in divided doses (about half first, the rest in fractions every 4–8 h), each over 10–20 min. Lower in the elderly and in renal impairment.</td><td>Sensitivity rises with low potassium or magnesium and with hypoxia. Amiodarone raises levels. Not in accessory-pathway SVT or HOCM.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/5462/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+      <tr><td><b>Adenosine</b></td><td>6 mg rapid bolus, then 12 mg, then 18 mg (RCUK). The licence starts at 3 mg and stops at 12 mg.</td><td>Increased sensitivity in recent heart transplant recipients. Not in high-grade block without pacing, or bronchospasm. Avoid or greatly reduce with dipyridamole.</td><td><a class="src" href="https://www.resus.org.uk/sites/default/files/2025-10/Adult%20tachyarrhythmia%20algorithm%202025.pdf" target="_blank" rel="noopener">RCUK 2025 tachyarrhythmia algorithm</a> · <a class="src" href="https://www.medicines.org.uk/emc/product/4766/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+      <tr><td><b>Atropine</b></td><td>500 µg IV every 3–5 min to a total of 3 mg.</td><td>No reliable effect on a transplanted heart and paradoxical block is reported — pace or use isoprenaline. May worsen ischaemia.</td><td><a class="src" href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines" target="_blank" rel="noopener">Resuscitation Council UK 2025, adult ALS</a> · <a class="src" href="https://www.medicines.org.uk/emc/product/6282/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+    </table></div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">5</span> Vasoplegia rescue and crisis drugs</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Drug</th><th>Dose</th><th>Cautions</th><th>Source</th></tr>
+      <tr><td><b>Methylene blue</b></td><td>1–2 mg/kg IV — 2 mg/kg over 5 min, or as an infusion over 20–60 min. Doses above 2 mg/kg were linked to arrhythmia, coronary vasoconstriction and lower output. Off-label. The licence (methaemoglobinaemia) caps the course at 7 mg/kg and lowers it in renal impairment.</td><td>Potent MAO inhibitor: serotonin syndrome with SSRIs, SNRIs, MAOIs and some opioids (fentanyl, pethidine, tramadol). Contraindicated in G6PD deficiency. Pulse oximetry misreads. Dilute in glucose 5%.</td><td><a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7001322" target="_blank" rel="noopener">Busse et al., Critical Care 2020;24:36 (vasoplegia review)</a> · <a class="src" href="https://www.medicines.org.uk/emc/product/6898/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+      <tr><td><b>Hydroxocobalamin</b></td><td>5 g IV over 15 min, repeated once or twice if needed. Off-label.</td><td>Red urine for weeks; false blood-leak alarms on dialysis machines; possible oxalate nephropathy.</td><td><a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7001322" target="_blank" rel="noopener">Busse et al., Critical Care 2020;24:36 (vasoplegia review)</a></td></tr>
+      <tr><td><b>Hydrocortisone</b></td><td>50 mg IV every 6 h (200 mg/day), or as a continuous infusion — once noradrenaline or adrenaline has been at 0.25 µg/kg/min or more for at least 4 h.</td><td>Evidence is from septic shock, not post-cardiotomy shock. Hyperglycaemia; wound healing.</td><td><a class="src" href="https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-guidelines-2021" target="_blank" rel="noopener">Surviving Sepsis Campaign 2021</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7001322" target="_blank" rel="noopener">Busse et al., Critical Care 2020;24:36 (vasoplegia review)</a></td></tr>
+      <tr><td><b>Dantrolene</b></td><td>Malignant hyperthermia: 2–3 mg/kg IV at once, then 1 mg/kg every 5 min until ETCO₂ is under 6 kPa and temperature under 38.5 °C. About 10 mg/kg may be exceeded if needed.</td><td>Not with verapamil or diltiazem. Alkaline — avoid extravasation. Each 20 mg vial needs 60 mL water.</td><td><a class="src" href="https://wuth.nhs.uk/media/21631/qrh-mh.pdf" target="_blank" rel="noopener">Association of Anaesthetists QRH 3-8</a> · <a class="src" href="https://www.medicines.org.uk/emc/product/1097/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+    </table></div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">6</span> Pulmonary vasodilators</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Drug</th><th>Dose</th><th>Cautions</th><th>Source</th></tr>
+      <tr><td><b>Inhaled nitric oxide</b></td><td>Start 20 ppm; up to 40 ppm if needed; lowest effective dose. Expect a response in 5–20 min; reconsider if none after 30 min. Wean when stable: down to 5 ppm, then 1 ppm for 30 min, then off; try at least every 12 h.</td><td>Rebound pulmonary hypertension if stopped abruptly. Can precipitate pulmonary oedema with a failing LV or high wedge pressure. Check methaemoglobin within an hour; NO₂ under 0.5 ppm.</td><td><a class="src" href="https://ema.europa.eu/en/documents/product-information/inomax-epar-product-information_en.pdf" target="_blank" rel="noopener">INOmax product information (EMA)</a></td></tr>
+      <tr><td><b>Sildenafil</b></td><td>20 mg orally three times a day. IV 10 mg three times a day is licensed only as a substitute in stable patients already on oral treatment.</td><td>Contraindicated with nitrates in any form and with riociguat. Not if blood pressure is under 90/50. IV form not recommended in unstable patients. The suite quotes up to 50 mg — above the licensed dose.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/181/smpc" target="_blank" rel="noopener">UK SmPC</a> · <a class="src" href="https://www.medicines.org.uk/emc/product/458/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+      <tr><td><b>Inhaled iloprost</b></td><td>2.5 µg per session, increased to 5 µg if tolerated; 6–9 sessions a day. Licensed for pulmonary arterial hypertension, not ventilated post-operative use.</td><td>Not if systolic pressure is under 85. Bleeding risk with anticoagulants. Bronchospasm.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/23/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+    </table></div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">7</span> Haemostasis and anticoagulation</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Drug</th><th>Dose</th><th>Cautions</th><th>Source</th></tr>
+      <tr><td><b>Protamine</b></td><td>1 mg neutralises about 100 IU heparin; slow injection over about 10 min; no more than 50 mg in one dose. Less is needed with time since heparin. After bypass the guidelines advise a ratio below 1:1 of the initial heparin dose; recheck ACT 5–15 min later.</td><td>Hypotension, anaphylactoid reaction, acute pulmonary vasoconstriction. Higher risk after previous exposure, protamine insulin, fish allergy, vasectomy. Excess protamine is itself an anticoagulant; heparin rebound up to 18 h.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/8/smpc" target="_blank" rel="noopener">UK SmPC</a> · <a class="src" href="https://scts.org/_userfiles/pages/files/cardiac/patient_blood_management_for_adult_cardiac_surgery_2017.pdf" target="_blank" rel="noopener">EACTS/EACTA 2017 patient blood management guideline</a> · <a class="src" href="https://academic.oup.com/ejcts/article/7815985" target="_blank" rel="noopener">EACTS/EACTAIC 2024 patient blood management guideline</a></td></tr>
+      <tr><td><b>Tranexamic acid</b></td><td>Licensed: 1 g IV every 6–8 h (15 mg/kg), no faster than 100 mg/min. In cardiac surgery the guidelines cite 50–100 mg/kg and say the best dose is not defined. Reduce in renal impairment (10 mg/kg 12-hourly at creatinine 120–249 µmol/L; 24-hourly at 250–500).</td><td>Seizures, mostly after high doses in cardiac surgery. Contraindicated with a history of convulsions.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/1077/smpc" target="_blank" rel="noopener">UK SmPC</a> · <a class="src" href="https://academic.oup.com/ejcts/article/7815985" target="_blank" rel="noopener">EACTS/EACTAIC 2024 patient blood management guideline</a> · <a class="src" href="https://ora.ox.ac.uk/objects/uuid:30b5c35f-f0d8-4200-a7a8-9ac501bb62c0/files/rsf2686551" target="_blank" rel="noopener">Association of Anaesthetists 2024, blood components</a></td></tr>
+      <tr><td><b>Fibrinogen concentrate / cryoprecipitate</b></td><td>Consider when fibrinogen is under 1.5 g/L with persistent microvascular bleeding. Concentrate: 1–2 g initially per the licence, 3–4 g in the trauma guideline, 4 g in the cardiac trial. Cryoprecipitate: 2 pools (10 units).</td><td>Thrombosis with high or repeated doses. Not prophylactically. No added benefit above about 2.9 g/L. In DIC the BSH threshold is lower: under 1 g/L despite plasma.</td><td><a class="src" href="https://academic.oup.com/ejcts/article/7815985" target="_blank" rel="noopener">EACTS/EACTAIC 2024 patient blood management guideline</a> · <a class="src" href="https://www.medicines.org.uk/emc/product/10315/smpc" target="_blank" rel="noopener">UK SmPC</a> · <a class="src" href="https://ccforum.biomedcentral.com/counter/pdf/10.1186/s13054-023-04327-7" target="_blank" rel="noopener">European trauma bleeding guideline, 6th edition</a> · <a class="src" href="https://b-s-h.org.uk/media/l14pp1dv/bjh18275-sup-0001-supplement-june-8th-final.pdf?cf=639083961660600000" target="_blank" rel="noopener">BSH major haemorrhage, supplement</a> · <a class="src" href="https://b-s-h.org.uk/guidelines/guidelines/guidelines-for-the-diagnosis-and-management-of-disseminated-intravascular-coagulation" target="_blank" rel="noopener">BSH guideline on DIC</a></td></tr>
+      <tr><td><b>Prothrombin complex concentrate</b></td><td>Bleeding after cardiac surgery (off-label): 15–25 IU/kg cited. Licensed warfarin reversal: 25, 35 or 50 IU/kg by INR.</td><td>Thrombosis and DIC risk. Beriplex contains heparin — not with a history of HIT.</td><td><a class="src" href="https://academic.oup.com/ejcts/article/7815985" target="_blank" rel="noopener">EACTS/EACTAIC 2024 patient blood management guideline</a> · <a class="src" href="https://www.medicines.org.uk/emc/product/3031/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+      <tr><td><b>Fresh frozen plasma</b></td><td>15–20 mL/kg as the first order in major haemorrhage; 10–15 mL/kg in the cardiac trials. Not prophylactically.</td><td>Volume load on a failing ventricle. The cardiac guideline prefers PCC for factor-deficiency bleeding.</td><td><a class="src" href="https://b-s-h.org.uk/media/l14pp1dv/bjh18275-sup-0001-supplement-june-8th-final.pdf?cf=639083961660600000" target="_blank" rel="noopener">BSH major haemorrhage, supplement</a> · <a class="src" href="https://academic.oup.com/ejcts/article/7815985" target="_blank" rel="noopener">EACTS/EACTAIC 2024 patient blood management guideline</a></td></tr>
+      <tr><td><b>Platelets</b></td><td>Transfuse in a bleeding patient with a count under 50 × 10⁹/L, or bleeding on antiplatelet therapy. On ECMO with bleeding, ELSO aims for at least 100.</td><td>No study has established a true threshold. Not prophylactically.</td><td><a class="src" href="https://academic.oup.com/ejcts/article/7815985" target="_blank" rel="noopener">EACTS/EACTAIC 2024 patient blood management guideline</a> · <a class="src" href="https://scts.org/_userfiles/pages/files/cardiac/patient_blood_management_for_adult_cardiac_surgery_2017.pdf" target="_blank" rel="noopener">EACTS/EACTA 2017 patient blood management guideline</a> · <a class="src" href="https://www.elso.org/Portals/0/files/pdf/2021_ELSO_Adult_and_Pediatric_Anticoagulation.1.pdf" target="_blank" rel="noopener">ELSO 2021 anticoagulation guideline</a></td></tr>
+      <tr><td><b>Heparin on VA-ECMO</b></td><td>Anti-Xa 0.3–0.7 IU/mL (goal bands 0.3–0.5, 0.4–0.6 or 0.5–0.7); aPTT 60–90 s as the reference range; adjust the rate by 10–20%. No fixed ACT target, bolus or starting rate was found in the guideline.</td><td>Anti-Xa reads falsely low with free haemoglobin above 50 mg/dL, high triglycerides or bilirubin. Check antithrombin if targets are unmet at high dose.</td><td><a class="src" href="https://www.elso.org/Portals/0/files/pdf/2021_ELSO_Adult_and_Pediatric_Anticoagulation.1.pdf" target="_blank" rel="noopener">ELSO 2021 anticoagulation guideline</a></td></tr>
+    </table></div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">8</span> Electrolytes and diuretics</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Drug</th><th>Dose</th><th>Cautions</th><th>Source</th></tr>
+      <tr><td><b>Calcium chloride / gluconate</b></td><td>Keep ionised calcium 1.1–1.3 mmol/L. Calcium chloride 10 mmol (10 mL of 10%) at no more than 1 mmol/min; calcium gluconate 10% 10 mL (2.25 mmol) at no more than 2 mL/min, repeated to the level. Chloride gives three times the calcium per millilitre.</td><td>Extravasation necrosis — central line for chloride. Caution with digoxin. Never with ceftriaxone.</td><td><a class="src" href="https://ccforum.biomedcentral.com/counter/pdf/10.1186/s13054-023-04327-7" target="_blank" rel="noopener">European trauma bleeding guideline, 6th edition</a> · <a class="src" href="https://www.medicines.org.uk/emc/product/3585/smpc" target="_blank" rel="noopener">UK SmPC</a> · <a class="src" href="https://www.medicines.org.uk/emc/product/15226/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+      <tr><td><b>Potassium chloride</b></td><td>Up to 10 mmol/h for moderate deficiency; up to 20 mmol/h under 2.5 mmol/L; up to 40 mmol/h under 2 mmol/L with continuous ECG. Usually no more than 40 mmol/L; 2–3 mmol/kg/day. No central-line-specific limit was found.</td><td>Rapid infusion causes arrhythmia. Extravasation necrosis. Unit protocols for concentrated central potassium differ — follow yours.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/15218/smpc" target="_blank" rel="noopener">UK SmPC</a> · <a class="src" href="https://www.sps.nhs.uk/?p=98057" target="_blank" rel="noopener">NHS Specialist Pharmacy Service, acute hypokalaemia</a></td></tr>
+      <tr><td><b>Furosemide</b></td><td>20–40 mg IV, repeated at double the dose after 30–60 min in pulmonary oedema; no faster than 4 mg/min; maximum 1500 mg/day. Continuous infusion is preferred to repeated boluses but no mg/h range is given — the suite's 5–20 mg/h is unit practice.</td><td>Hypotension. Ototoxicity with rapid injection, renal impairment or aminoglycosides. Correct hypovolaemia and potassium first.</td><td><a class="src" href="https://www.medicines.org.uk/emc/product/101893/smpc" target="_blank" rel="noopener">UK SmPC</a></td></tr>
+    </table></div>
+  </div>
+</section>
+
 <!-- ============ MODULE 15 : VENTILATION ============ -->
 <section class="module" id="m-resp">
   <div class="eyebrow">Module 13 · the ventilator</div>
@@ -2724,11 +2853,11 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <div class="tbl-wrap"><table>
       <tr><th>Lever</th><th>RV-protective target</th><th>Why</th></tr>
       <tr><td><b>Plateau pressure</b></td><td><b>&lt; 27 cmH₂O</b></td><td>Above this the incidence of acute cor pulmonale climbs steeply — alveolar over-distension compresses the alveolar capillaries. In PC-AC, plateau = PEEP + ΔP in a passive patient</td></tr>
-      <tr><td><b>Driving pressure (ΔP)</b></td><td><b>&lt; 17 cmH₂O</b> (ideally ≤ 15)</td><td>The strongest ventilator predictor of ACP and of mortality. Reduce Vt (to 4–6 mL/kg if needed) before accepting a higher ΔP</td></tr>
+      <tr><td><b>Driving pressure (ΔP)</b></td><td><b>≤ 15 cmH₂O</b> (the risk of cor pulmonale rises from 18)</td><td>The strongest ventilator predictor of ACP and of mortality. Reduce Vt (to 4–6 mL/kg if needed) before accepting a higher ΔP</td></tr>
       <tr><td><b>PaCO₂</b></td><td><b>&lt; 8 kPa (60 mmHg)</b>, pH &gt; 7.25</td><td>Hypercapnia and acidosis are potent pulmonary vasoconstrictors. “Permissive hypercapnia” is <i>not</i> permitted by a failing RV — raise the rate (watching auto-PEEP), reduce dead space (shorten the circuit, HME → heated humidifier), consider extracorporeal CO₂ removal before accepting it</td></tr>
       <tr><td><b>PEEP</b></td><td><b>The lowest that keeps the lung at FRC</b> — usually 6–10; titrate to the RV, not to a table</td><td>PVR is U-shaped: atelectasis and over-distension both raise it. Too little PEEP = collapse, hypoxic vasoconstriction, shunt; too much = capillary compression, venous return falls. Titrate in 2 cm steps with the echo on the RV (size, septal position, TAPSE, TR velocity) or the CVP / PAPi / SvO₂ — go back a step the moment the RV dilates or MAP falls</td></tr>
       <tr><td><b>PaO₂ / SpO₂</b></td><td>SpO₂ ≥ 92%, PaO₂ ≥ 8–9 kPa</td><td>Hypoxia is the classic pulmonary vasoconstrictor. Accept a higher FiO₂ rather than a higher PEEP or plateau to achieve it in the RV patient — the usual oxygen-toxicity trade is reversed here</td></tr>
-      <tr><td><b>Tidal volume</b></td><td>6 mL/kg PBW; 4–5 if that is what plateau &lt; 27 and ΔP &lt; 15 require</td><td>Volume is the over-distension; the CO₂ cost is managed with rate and dead space</td></tr>
+      <tr><td><b>Tidal volume</b></td><td>6 mL/kg PBW; 4–5 if that is what plateau &lt; 27 and ΔP ≤ 15 require</td><td>Volume is the over-distension; the CO₂ cost is managed with rate and dead space</td></tr>
       <tr><td><b>Auto-PEEP</b></td><td>Zero</td><td>Invisible on the PEEP dial, very visible to the RV. Expiratory hold on every rate increase; I:E long enough for flow to reach zero</td></tr>
       <tr><td><b>Prone position</b></td><td>Early, if ARDS with ACP and the chest allows</td><td>Proning recruits dorsal lung, lowers plateau for the same Vt, improves oxygenation and CO₂ — and <b>unloads the RV</b>; it is the single most effective RV-protective manoeuvre in ARDS. After sternotomy: feasible with care from ~day 2–3 if the sternum is stable; discuss with the surgeon; not with an open chest, fresh grafts under tension or an IABP</td></tr>
       <tr><td><b>Spontaneous breathing</b></td><td>Allow it early, within limits</td><td>Spontaneous effort lowers intrathoracic pressure → more venous return and a lower PVR; useful in a preload-dependent RV. But vigorous effort with a stiff lung means huge transpulmonary swings (self-inflicted injury) and a swinging septum — if Vt &gt; 8 mL/kg on PS or the P0.1 is high, sedate and control</td></tr>
@@ -2736,7 +2865,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <div class="subhead">The sequence when the RV is failing on the ventilator</div>
     <div class="grid g2">
       <div class="note"><b>1 · Measure what the RV sees.</b> Plateau (inspiratory hold), driving pressure, auto-PEEP (expiratory hold), PaCO₂, pH, SpO₂. Echo: RV:LV ratio, septal flattening (systolic = pressure, diastolic = volume), TAPSE, TR velocity for PASP. PAPi &lt; 1 and a CVP climbing with each PEEP increase is the ventilator talking.</div>
-      <div class="note"><b>2 · Take the afterload off.</b> Drop Vt to bring plateau &lt; 27 and ΔP &lt; 15; raise the rate for CO₂ until auto-PEEP appears; PEEP back to FRC; FiO₂ up to keep SpO₂ ≥ 92; correct the pH (ventilation first, then consider THAM rather than bicarbonate, which makes CO₂). Treat shivering, pain and fever — they make CO₂.</div>
+      <div class="note"><b>2 · Take the afterload off.</b> Drop Vt to bring plateau &lt; 27 and ΔP ≤ 15; raise the rate for CO₂ until auto-PEEP appears; PEEP back to FRC; FiO₂ up to keep SpO₂ ≥ 92; correct the pH (ventilation first, then consider THAM rather than bicarbonate, which makes CO₂). Treat shivering, pain and fever — they make CO₂.</div>
       <div class="note"><b>3 · Add the pulmonary vasodilator — inhaled.</b> iNO 10–20 ppm or nebulised prostacyclin / iloprost: selective, delivered to the ventilated alveoli, improves V/Q <i>and</i> PVR. Not IV milrinone or sildenafil as the first move in a sick lung — they abolish hypoxic vasoconstriction and worsen shunt (Module 13 §8). IV milrinone + vasopressin when the RV needs inotropy as well.</div>
       <div class="note"><b>4 · Prone, then escalate.</b> If ARDS and plateau is still high or PaCO₂ climbing: prone. If the gas exchange cannot be achieved within RV-safe settings: this is the indication for <b>VV-ECMO or ECCO₂R</b> — the RV is dying of the ventilator, and the circuit lets you rest the lung at settings the RV can tolerate. If the RV is already failing haemodynamically despite all this: RVAD / ProtekDuo or VA-ECMO (Module 04 §4, Module 06).</div>
     </div>
@@ -2761,7 +2890,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><th>Patient</th><th>Mode</th><th>ΔP / Vt</th><th>PEEP</th><th>Rate · CO₂</th><th>FiO₂ · SpO₂</th><th>Extubation</th></tr>
       <tr><td><b>Routine post-cardiotomy</b></td><td>PC-AC → PS</td><td>ΔP 12–15 → Vt 6–8 mL/kg</td><td>5–8</td><td>14–16 · normal PaCO₂</td><td>SpO₂ 92–96, avoid hyperoxia</td><td>Fast-track criteria (§6)</td></tr>
       <tr><td><b>Failing LV / pulmonary oedema</b></td><td>PC-AC → PS/CPAP</td><td>ΔP ≤ 15 → Vt 6–8</td><td><b>8–12</b> (treatment)</td><td>Normal PaCO₂</td><td>SpO₂ 92–96</td><td>Wean on PS, not T-piece; extubate to CPAP/NIV</td></tr>
-      <tr><td><b>Failing RV / acute cor pulmonale</b></td><td>PC-AC (allow spontaneous effort if gentle)</td><td><b>ΔP &lt; 15, plateau &lt; 27</b> → Vt 4–6</td><td><b>Lowest at FRC</b>, 6–10, titrated to the RV on echo</td><td>Rate up to <b>PaCO₂ &lt; 8 kPa</b>, pH &gt; 7.25; zero auto-PEEP</td><td><b>SpO₂ ≥ 92 — FiO₂ before PEEP</b></td><td>Early if the RV allows; iNO available</td></tr>
+      <tr><td><b>Failing RV / acute cor pulmonale</b></td><td>PC-AC (allow spontaneous effort if gentle)</td><td><b>ΔP ≤ 15, plateau &lt; 27</b> → Vt 4–6</td><td><b>Lowest at FRC</b>, 6–10, titrated to the RV on echo</td><td>Rate up to <b>PaCO₂ &lt; 8 kPa</b>, pH &gt; 7.25; zero auto-PEEP</td><td><b>SpO₂ ≥ 92 — FiO₂ before PEEP</b></td><td>Early if the RV allows; iNO available</td></tr>
       <tr><td><b>Tamponade / bleeding / hypovolaemia</b></td><td>PC-AC, minimal</td><td>Smallest Vt that ventilates</td><td>≤ 5</td><td>Avoid breath-stacking</td><td>As needed</td><td>Not the question — fix the cause</td></tr>
       <tr><td><b>ARDS (normal RV)</b></td><td>VC-AC or PC-AC</td><td>Vt 6, ΔP ≤ 15, plateau ≤ 30</td><td>Higher-PEEP strategy if recruitable</td><td>Permissive hypercapnia acceptable</td><td>SpO₂ 88–92 acceptable</td><td>Prone &gt; 16 h/day; VV-ECMO if P/F &lt; 80</td></tr>
     </table></div>
@@ -2784,7 +2913,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <div class="grid g2">
       <div class="note"><b>1 · Cardiogenic pulmonary oedema (LV failure, PAOP high).</b> Milrinone or enoximone <i>improve</i> oxygenation — they drop PAOP and lung water by unloading the LV. First-line inodilator once MAP is secured (vasopressin / noradrenaline) (Module 04 §2). Sildenafil adds little (group-2 PH data are mixed) and is unsafe if GTN is running.</div>
       <div class="note alarm"><b>2 · Hypoxaemic lung failure, normal RV (ARDS, pneumonia, post-pump lung).</b> <b>None of them.</b> IV milrinone / enoximone and sildenafil all worsen shunt; sildenafil in ARDS lowered PAP but <i>worsened</i> oxygenation in the one trial that looked (Cornet 2010). If PVR must come down it is an <b>inhaled</b> agent — iNO, nebulised prostacyclin / iloprost, or inhaled milrinone — delivered only to ventilated alveoli, so V/Q improves.</div>
-      <div class="note"><b>3 · ARDS with acute cor pulmonale / RV failure</b> (20–25% of moderate–severe ARDS). RV-protective ventilation first — plateau &lt; 27, driving pressure &lt; 17, PaCO₂ &lt; 8 kPa, prone. Then iNO / inhaled prostacyclin (selective). IV milrinone (with vasopressin) if the RV needs inotropy as well — accept the oxygenation cost and measure it; enoximone if renal failure. Sildenafil to wean the iNO once stable (Module 04 §3).</div>
+      <div class="note"><b>3 · ARDS with acute cor pulmonale / RV failure</b> (20–25% of moderate–severe ARDS). RV-protective ventilation first — plateau &lt; 27, driving pressure ≤ 15, PaCO₂ &lt; 8 kPa, prone. Then iNO / inhaled prostacyclin (selective). IV milrinone (with vasopressin) if the RV needs inotropy as well — accept the oxygenation cost and measure it; enoximone if renal failure. Sildenafil to wean the iNO once stable (Module 04 §3).</div>
       <div class="note"><b>4 · Post-cardiotomy pulmonary hypertensive crisis</b> (mitral, transplant, protamine). Milrinone is the standard inodilator; iNO alongside; sildenafil the oral bridge and the way off iNO. <b>Synergy:</b> PDE-3 (cAMP) and NO / PDE-5 (cGMP) act on different pathways and add.</div>
     </div>
     <div class="note alarm"><b>Three rules.</b> Systemic pulmonary vasodilator + sick lung = worse PaO₂ — use the inhaled route when the lung is the problem. Sildenafil and nitrates never together. Pick the PDE-3 inhibitor by the organ that clears it: milrinone unless the kidneys have failed, enoximone then.</div>
@@ -2961,6 +3090,7 @@ function openSearch(){
 function initSearch(getDocs,go){
   UI2.docs=getDocs; UI2.go=go;
   if(UI2.bound)return; UI2.bound=true;
+  window.addEventListener('scroll',sumSync,{passive:true}); window.addEventListener('resize',sumSync);
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'){closeSearch(); return;}
     if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!/^(INPUT|SELECT|TEXTAREA)$/.test((e.target&&e.target.tagName)||'')){e.preventDefault(); openSearch();}
@@ -2970,6 +3100,23 @@ function patText(t,restored){
   const d=new Date(t), p=function(n){return (n<10?'0':'')+n;}, M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const s=d.getDate()+' '+M[d.getMonth()]+', '+p(d.getHours())+':'+p(d.getMinutes());
   return (restored&&Date.now()-t>216e5)?'Restored inputs last changed '+s+' \u2014 check they are for the current patient':'Inputs saved on this device \u00b7 last changed '+s;
+}
+function sumSync(){
+  let bar=document.getElementById('sumbar');
+  const on=document.querySelector('section.module.on'), ph=on&&on.querySelector('.pheno'), badge=ph&&ph.querySelector('.badge');
+  const show=badge&&!/INDETERMINATE/.test(badge.textContent)&&ph.getBoundingClientRect().top>window.innerHeight-40;
+  if(!show){if(bar)bar.hidden=true; return;}
+  if(!bar){
+    bar=document.createElement('button'); bar.type='button'; bar.id='sumbar'; bar.className='sumbar'; bar.innerHTML='<b></b><span></span><i>\u2193</i>';
+    document.body.appendChild(bar);
+    bar.addEventListener('click',function(){const p=document.querySelector('section.module.on .pheno'); if(p)(p.closest('.panel')||p).scrollIntoView({behavior:'smooth',block:'start'});});
+  }
+  const sc=ph.querySelector('.scai b'), nx=on.querySelector('.rung.next');
+  let n='';
+  if(nx){const c=nx.cloneNode(true), o=c.querySelector('.ord'); if(o)o.parentNode.removeChild(o); n=c.textContent.replace(/^[^A-Za-z]+/,'').trim();}
+  bar.children[0].textContent=badge.textContent.trim()+(sc?' \u00b7 '+sc.textContent.trim():'');
+  bar.children[1].textContent=n?'Next: '+n:'See the assessment';
+  bar.hidden=false;
 }
 /*UI2-END*/
 /* ---------- nav helpers ---------- */
@@ -2991,6 +3138,7 @@ function showModule(m){
   const jump=document.getElementById('jump'); if(jump)jump.value=m;
   window.scrollTo({top:0,behavior:'smooth'});
   setTimeout(navState,350);
+  sumSync();
 }
 (function(){
   const jump=document.getElementById('jump');
@@ -3274,7 +3422,7 @@ function startOrder(s,d,ph,L){
   } else if(n==='LV FAILURE'){
     order=hypo?['dobut','adr','milrin','vaso']:['milrin','dobut','adr','vaso'];
     why=hypo?{dobut:'\u03b2\u2081 inotropy without the vasodilation of milrinone while MAP is low', adr:'potent inotrope + pressor for the refractory low-output LV', milrin:'once MAP is secured \u2014 adds afterload reduction', vaso:'to defend MAP against inodilator vasodilation'}:{milrin:'inodilator \u2014 augments while unloading the afterload-sensitive LV', dobut:'\u03b2\u2081 inotropy alternative', adr:'for the refractory LV', vaso:'to hold MAP if the inodilator drops it'};
-    note='Reduce afterload / consider IABP before piling on inotrope (Module 04). Noradrenaline assumed first-line for perfusion pressure.';
+    note='Reduce afterload / consider mechanical unloading before piling on inotrope (Module 04). Noradrenaline assumed first-line for perfusion pressure.';
   } else if(n==='ADEQUATE CO'){
     order=['vaso','adr','dobut','milrin'];
     return {order, next:null, nextState:'off', deferred:true, note:'Output is adequate \u2014 no inotrope escalation indicated. Treat the patient, not the number.', why:{}};
@@ -3307,7 +3455,7 @@ const AGENTINFO={
   vaso:{nm:'Vasopressin',cls:'V₁ agonist — non-catecholamine pressor',
     pro:['Restores tone through a receptor catecholamines do not use — works in acidosis and catecholamine-refractory states','Catecholamine-sparing: lets you cut noradrenaline / adrenaline and their arrhythmia and demand cost (VANCS)','Relatively PVR-sparing — raises systemic and RV-coronary pressure without loading the RV'],
     con:['No inotropy at all — does nothing for output; can lower it in a borderline heart by raising afterload','Digital, splanchnic and coronary vasoconstriction above ~0.04 U/min','Hyponatraemia; rebound hypotension if stopped abruptly'],
-    start:'0.02 U/min fixed or titrated in 0.01 steps to 0.03–0.04; 0.06 is the ceiling. Wean in 0.01 steps.',
+    start:'0.02 U/min fixed or titrated in 0.01 steps to 0.03–0.04, the usual ceiling; 0.06 is the absolute maximum. Wean in 0.01 steps.',
     watch:'Peripheries and lactate (ischaemic cost), cardiac output (it can fall), sodium.'}
 };
 function versus(chosen,alt,ph,hypo){
@@ -3511,9 +3659,9 @@ function computeRecs(s,d,sc,ph,st,L){
 
     if(ph.name==='VASOPLEGIA'){
       if(hypo&&!s.inf.norad.on) recs.push({c:'warn',t:'Start noradrenaline',w:'First-line vasopressor for perfusion pressure.',i:['Titrate to MAP ≥ 65']});
-      if(s.inf.norad.on&&!s.inf.vaso.on) recs.push({c:'go',t:'Add vasopressin',w:'VANCS — vasopressin preferred over noradrenaline in post-cardiotomy vasoplegic shock (less morbidity).',i:['Add ~0.03 U/min, ceiling ~0.04 U/min']});
-      if(s.inf.vaso.on&&!isNaN(s.inf.vaso.dose)&&s.inf.vaso.dose>0.04) recs.push({c:'warn',t:'Vasopressin above ceiling',w:'Running >0.04 U/min — little added benefit, digital/splanchnic ischaemia risk.',i:['Hold rate; escalate by a different mechanism']});
-      if(s.inf.norad.on&&s.inf.vaso.on&&hypo) recs.push({c:'warn',t:'Refractory vasoplegia',w:'On two vasopressors and still hypotensive — broaden the mechanism and re-hunt for a cause.',i:['Hydrocortisone 50 mg qds (relative adrenal insufficiency)','Methylene blue 1–2 mg/kg (guanylate cyclase / NO pathway)','Angiotensin II','Re-exclude bleeding / sepsis / missed mechanical cause']});
+      if(s.inf.norad.on&&!s.inf.vaso.on) recs.push({c:'go',t:'Add vasopressin',w:'VANCS — vasopressin preferred over noradrenaline in post-cardiotomy vasoplegic shock (less morbidity).',i:['Add ~0.03 U/min; usual ceiling 0.04, absolute maximum 0.06 U/min']});
+      if(s.inf.vaso.on&&!isNaN(s.inf.vaso.dose)&&s.inf.vaso.dose>0.04) recs.push({c:'warn',t:'Vasopressin above the usual ceiling',w:'Running >0.04 U/min — little added benefit, digital/splanchnic ischaemia risk; 0.06 U/min is the absolute maximum.',i:['Hold rate; escalate by a different mechanism']});
+      if(s.inf.norad.on&&s.inf.vaso.on&&hypo) recs.push({c:'warn',t:'Refractory vasoplegia',w:'On two vasopressors and still hypotensive — broaden the mechanism and re-hunt for a cause.',i:['Hydrocortisone 50 mg qds (relative adrenal insufficiency)','Methylene blue 1.5–2 mg/kg (guanylate cyclase / NO pathway)','Angiotensin II','Re-exclude bleeding / sepsis / missed mechanical cause']});
     }
     if(ph.name==='LV FAILURE'){
       if(hypo&&!s.inf.norad.on) recs.push({c:'warn',t:'Restore perfusion pressure',w:'Defend MAP before/with inotropy — protect coronary perfusion (CPP = DBP − PAOP'+(!isNaN(d.cpp)?' = '+d.cpp.toFixed(0)+' mmHg':'')+').',i:['Noradrenaline to MAP ≥ 65']});
@@ -3521,7 +3669,7 @@ function computeRecs(s,d,sc,ph,st,L){
     }
     if(ph.name==='RV FAILURE'){
       recs.push({c:'info',t:'Protect the RV',w:'RV afterload is PVR, not SVR. Drop PVR while defending aortic root pressure for RV coronary perfusion.'+(!isNaN(d.pvr)?' PVR '+d.pvr.toFixed(0)+(!isNaN(d.dpg)?', DPG '+d.dpg.toFixed(0)+' (>7 = precapillary component)':'')+'.':''),
-        i:['Avoid over-filling (offload if CVP high / septal shift)','Reduce PVR: iNO / inhaled prostacyclin / milrinone; optimise oxygenation, avoid hypercarbia & acidosis','Inotrope: dobutamine or milrinone'+(!isNaN(d.rvswi)?' (RVSWI '+d.rvswi.toFixed(1)+')':''),'RV-protective ventilation: plateau < 27, driving pressure < 15, PaCO\u2082 < 8 kPa, lowest PEEP that holds FRC, zero auto-PEEP \u2014 check the three ventilator traps before adding inotrope (Module 13 \u00a75)','If the LV is small and hyperdynamic on echo, the failing RV can be CAUSING SAM (under-filled LV, septal shift) \u2014 look for it before adding catecholamine; milrinone + vasopressin serves both sides (Module 10 \u00a76)']});
+        i:['Avoid over-filling (offload if CVP high / septal shift)','Reduce PVR: iNO / inhaled prostacyclin / milrinone; optimise oxygenation, avoid hypercarbia & acidosis','Inotrope: dobutamine or milrinone'+(!isNaN(d.rvswi)?' (RVSWI '+d.rvswi.toFixed(1)+')':''),'RV-protective ventilation: plateau < 27, driving pressure \u2264 15, PaCO\u2082 < 8 kPa, lowest PEEP that holds FRC, zero auto-PEEP \u2014 check the three ventilator traps before adding inotrope (Module 13 \u00a75)','If the LV is small and hyperdynamic on echo, the failing RV can be CAUSING SAM (under-filled LV, septal shift) \u2014 look for it before adding catecholamine; milrinone + vasopressin serves both sides (Module 10 \u00a76)']});
       if(hypo&&!s.inf.vaso.on) recs.push({c:'go',t:'Add vasopressin to defend SVR',w:'Raises SVR (RV coronary perfusion) without raising PVR — the preferred pressor in RV failure.',i:['Vasopressin ~0.03 U/min']});
       if(!isNaN(d.papi)&&d.papi<1.0) recs.push({c:'warn',t:'Low PAPi',w:'PAPi '+d.papi.toFixed(1)+' — marker of RV failure and higher likelihood of needing RV mechanical support. Escalate the RV plan early.',i:[]});
     }
@@ -3564,7 +3712,7 @@ function computeRecs(s,d,sc,ph,st,L){
       if(L.complete){
         let dev, ecmo=false;
         if(ph.name==='RV FAILURE'||(!isNaN(d.papi)&&d.papi<1.0)){dev='RVAD / ProtekDuo (± oxygenator); VA-ECMO if biventricular'; if(ph.name==='MIXED / BIVENT')ecmo=true;}
-        else if(ph.name==='LV FAILURE') dev=((!isNaN(d.cpo)&&d.cpo<0.6)?'Impella (active LV unloading) or IABP':'IABP → Impella')+' \u2014 echo for SAM / a dynamic gradient FIRST: a balloon pump makes obstruction worse (Module 10 \u00a76)';
+        else if(ph.name==='LV FAILURE') dev=((!isNaN(d.cpo)&&d.cpo<0.6)?'Full-support microaxial pump (Impella) or VA-ECMO \u2014 escalate early':'Microaxial pump (Impella); IABP only in selected patients')+' \u2014 echo for SAM / a dynamic gradient FIRST: a balloon pump or an Impella makes obstruction worse (Module 10 \u00a76)';
         else {dev='VA-ECMO (± LV vent)'; ecmo=true;}
         recs.push({c:'alarm',t:'Four-agent ladder complete — escalate',
           w:'Vasopressin + adrenaline + dobutamine + milrinone all at therapeutic dose with persistent hypoperfusion.'+(ctx.length?' '+ctx.join(' · ')+'.':''),
@@ -3643,6 +3791,7 @@ function engine(){
   const L=ladderState(s);
   const recs=computeRecs(s,d,sc,ph,st,L);
   render(s,d,sc,ph,st,L,recs);
+  sumSync();
 }
 
 let THEME_LIGHT=false;
