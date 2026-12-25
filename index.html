@@ -197,7 +197,7 @@ tr:last-child td{border-bottom:none}
 .cv-range{font-family:var(--mono); font-size:12px}
 .cv-range.ok{color:var(--go)} .cv-range.warn{color:var(--warn)} .cv-range.alarm{color:var(--alarm)}
 #m-conv .unit{text-transform:none}
-#dgs-out .note{margin-top:14px} #m-deriv .panel{scroll-margin-top:112px} #m-nop .unit{text-transform:none} #nop-out .note{margin-top:12px} .dv-need{margin:14px 0 0; padding:0; list-style:none; font-size:14.5px} .dv-need li{padding:9px 0; border-top:1px solid var(--line)} .dv-need span{color:var(--muted)} .dv-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:10px; margin-top:12px}
+#dgs-out .note,#csk-out .note{margin-top:14px} #m-deriv .panel{scroll-margin-top:112px} #m-nop .unit{text-transform:none} #nop-out .note{margin-top:12px} .dv-need{margin:14px 0 0; padding:0; list-style:none; font-size:14.5px} .dv-need li{padding:9px 0; border-top:1px solid var(--line)} .dv-need span{color:var(--muted)} .dv-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:10px; margin-top:12px}
 .dv-card{background:var(--panel-2,var(--panel)); border:1px solid var(--line); border-radius:10px; padding:10px 12px}
 .dv-card .k{font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
 .dv-card .v{font-family:var(--mono); font-size:22px; font-weight:600; margin-top:2px}
@@ -3165,6 +3165,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><td><b>ENCOURAGE</b></td><td>VA-ECMO after myocardial infarction</td><td>Did less well than REMEMBER in the original CABG cohort</td></tr>
       <tr><td><b>J-PVAD</b></td><td>Impella for cardiogenic shock</td><td>AUC 0.76, from a Japanese registry</td></tr>
       <tr><td><b>DanGer-based, 0–4</b></td><td>Death after ST-elevation infarct</td><td>One Japanese cohort, no outside check found (§17)</td></tr>
+      <tr><td><b>CardShock, 0–9</b></td><td>Death in hospital, cardiogenic shock not caused by surgery</td><td>AUC 0.85 where it was made; 0.74 for coronary patients in an outside group (§18)</td></tr>
       <tr><td><b>MIRACLE₂</b></td><td>Brain outcome after out-of-hospital arrest</td><td>Applies whichever device is used (Module 20)</td></tr>
     </table></div>
     <p>Do not set a SAVE result against a J-PVAD result to choose between devices. They were built in different patients.</p>
@@ -3206,6 +3207,39 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <p><b>Expect worse outside a trial.</b> Among registry patients who fitted the criteria, 180-day mortality was 62.5% in one series and 71.8% in another.</p>
     <p class="muted">The score came from one Japanese group of about 1,200 patients. Only its abstract and extracts could be read, and no outside validation was found. The trial paper itself could not be opened: criteria and results are from its later analyses, the abstract and published summaries.</p>
     <p class="more">Sources: <a class="src" href="https://link.springer.com/article/10.1007/s00380-026-02754-4" target="_blank" rel="noopener">The 0–4 score, Heart and Vessels 2026</a> · <a class="src" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa2312572" target="_blank" rel="noopener">DanGer Shock, NEJM 2024</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12398770/" target="_blank" rel="noopener">Blood pressure analysis</a> · <a class="src" href="https://www.jacc.org/doi/full/10.1016/j.jacc.2024.11.003" target="_blank" rel="noopener">Age analysis, JACC</a> · <a class="src" href="https://www.jcvaonline.com/article/S1053-0770(25)00787-6/fulltext" target="_blank" rel="noopener">Complications summary, JCVA</a> · <a class="src" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12287854/" target="_blank" rel="noopener">Registry 1</a> · <a class="src" href="https://onlinelibrary.wiley.com/doi/10.1002/ccd.70239" target="_blank" rel="noopener">Registry 2</a></p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">18</span> CardShock — risk of death in hospital</h3>
+    <p>Seven facts, scored 0 to 9. Unlike the DanGer-based score (§17), it covers cardiogenic shock of any medical cause, not only ST-elevation infarcts.</p>
+    <div class="note alarm"><b>Not for shock after surgery.</b> The study excluded shock that followed cardiac or non-cardiac surgery. It estimates risk; it does not choose a device or justify withholding one.</div>
+    <div class="fieldgrid"><div class="field"><label for="csk-age">Age <span class="unit">years</span></label><input id="csk-age" data-csk="age" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="csk-ef">LVEF <span class="unit">%</span></label><input id="csk-ef" data-csk="ef" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="csk-lac">Lactate <span class="unit">mmol/L</span></label><input id="csk-lac" data-csk="lac" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="csk-gfr">eGFR <span class="unit">mL/min/1.73 m²</span></label><input id="csk-gfr" data-csk="gfr" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="csk-acs">Acute coronary syndrome the cause?</label><select id="csk-acs" data-csk="acs"><option value="">Not known</option><option value="no">No</option><option value="yes">Yes</option></select></div><div class="field"><label for="csk-prev">Previous MI or CABG?</label><select id="csk-prev" data-csk="prev"><option value="">Not known</option><option value="no">No</option><option value="yes">Yes</option></select></div><div class="field"><label for="csk-conf">Confused at presentation?</label><select id="csk-conf" data-csk="conf"><option value="">Not known</option><option value="no">No</option><option value="yes">Yes</option></select></div></div>
+    <div id="csk-out" role="status" aria-live="polite"><p class="muted">Results appear here as you type.</p></div>
+    <p><button type="button" class="btn" data-csk-clear="1">Clear for next patient</button></p>
+    <div class="subhead">The points</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Item</th><th>Points</th></tr>
+      <tr><td>Age over 75</td><td>1</td></tr>
+      <tr><td>Confusion at presentation</td><td>1</td></tr>
+      <tr><td>Previous MI or CABG</td><td>1</td></tr>
+      <tr><td>Acute coronary syndrome as the cause</td><td>1</td></tr>
+      <tr><td>LVEF under 40%</td><td>1</td></tr>
+      <tr><td>Lactate: under 2 scores 0; 2 to 4 scores 1; over 4 scores 2</td><td>0, 1 or 2</td></tr>
+      <tr><td>eGFR: over 60 scores 0; 30 to 60 scores 1; under 30 scores 2</td><td>0, 1 or 2</td></tr>
+    </table></div>
+    <div class="subhead">Deaths in hospital, original study</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Score</th><th>Risk</th><th>Died</th></tr>
+      <tr><td>0–3</td><td>Low</td><td>8.7%</td></tr>
+      <tr><td>4–5</td><td>Intermediate</td><td>36%</td></tr>
+      <tr><td>6–9</td><td>High</td><td>77%</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Small study:</b> 219 patients, 2010 to 2012. AUC 0.85 where it was made; 0.74 for coronary patients in an outside group of 696.</li>
+      <li><b>After a cardiac arrest:</b> 28% of the study patients had been resuscitated, so arrest does not rule it out. It says nothing about the brain: use MIRACLE₂ for that (Module 20).</li>
+      <li><b>Sedated or comatose:</b> leave confusion as not known and read the range. How the study scored these patients was not found.</li>
+    </ul>
+    <p class="more">Sources: <a class="src" href="https://iris.uniroma1.it/bitstream/11573/910722/1/Harjola_Clinical-picture_2015.pdf" target="_blank" rel="noopener">CardShock, Eur J Heart Fail 2015</a> · <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/32004078/" target="_blank" rel="noopener">Outside check, Red-Shock (abstract)</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8006692" target="_blank" rel="noopener">CardShock in older patients</a></p>
   </div>
 </section>
 
@@ -3293,6 +3327,33 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     </ul>
     <p><b>From 72 hours</b>, if still unconscious and with sedation and other confounders excluded, use the ERC/ESICM 2025 approach: examination, EEG, evoked potentials, neuron-specific enolase and imaging. A poor outcome is likely only when <b>two or more</b> unfavourable predictors agree. MIRACLE₂ is not one of them.</p>
     <p class="more">Sources: <a class="src" href="https://academic.oup.com/eurheartj/article/41/47/4508/5878044" target="_blank" rel="noopener">Pareek, Eur Heart J 2020</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11931903/" target="_blank" rel="noopener">District hospital validation 2025</a> · <a class="src" href="https://ncbi.nlm.nih.gov/pmc/articles/PMC10782425" target="_blank" rel="noopener">Validation 2023</a> · <a class="src" href="https://kclpure.kcl.ac.uk/portal/en/publications/miraclesub2sub-score-and-scai-grade-to-identify-patients-with-out/" target="_blank" rel="noopener">MIRACLE₂ with SCAI (abstract only)</a> · <a class="src" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9817342/" target="_blank" rel="noopener">Early waking, THAW</a> · <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/41271466/" target="_blank" rel="noopener">French coronary cohort 2025 (abstract only)</a> · <a class="src" href="https://www.resuscitationjournal.com/article/S0300-9572(25)00321-1/fulltext" target="_blank" rel="noopener">ERC/ESICM 2025</a> · <a class="src" href="https://www.jacc.org/doi/10.1016/j.jcin.2023.08.010" target="_blank" rel="noopener">MIRACLE₂ v down-time (abstract only)</a> · <a class="src" href="https://academic.oup.com/eurheartj/article/45/31/2808/7686352" target="_blank" rel="noopener">DanGer Shock summary</a> · <a class="src" href="https://cpr.heart.org/-/media/CPR-Files/2025-documents-for-cpr-heart-edits-posting/Resuscitation-Science/252500_Hghlghts_2025ECCGuidelines.pdf?sc_lang=en" target="_blank" rel="noopener">AHA 2025 highlights</a></p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">6</span> Shock after ROSC — when the lactate keeps rising</h3>
+    <div class="note alarm"><b>Lactate should fall once the circulation is back.</b> If it rises, look for ongoing low output or a missed cause. A normal or high MAP does not exclude low output (Module 05 §3).</div>
+    <div class="subhead">Find the cause</div>
+    <ol class="steps">
+      <li><b>12-lead ECG, repeated.</b> Clear ST elevation, or a strong suspicion of coronary occlusion such as haemodynamic or electrical instability: immediate angiography.</li>
+      <li><b>Echo.</b> LV and RV function, effusion, valves, aortic root. A dilated RV raises pulmonary embolism.</li>
+      <li><b>CT head to pelvis</b> if the cause is unclear, without delaying angiography that is already indicated. Look for bleeding, dissection, embolism and injury from chest compressions.</li>
+      <li><b>Lactate from elsewhere:</b> gut or limb ischaemia, liver injury, seizures, and adrenaline itself (Module 05 §2). Do not settle on adrenaline until the others are excluded.</li>
+      <li><b>Measure flow.</b> SvO₂ or echo output (Module 21). An acceptable SvO₂ with a climbing lactate does not clear the gut. Sedation and cooling lower oxygen use, so the true output is lower than the gases suggest.</li>
+    </ol>
+    <div class="subhead">Targets</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Item</th><th>UK and European guidance, 2025</th></tr>
+      <tr><td><b>Pressure</b></td><td>MAP above 60–65 mmHg, or systolic above 100. Consider higher in chronic hypertension, or if urine output is poor or lactate is raised at that pressure</td></tr>
+      <tr><td><b>Oxygen</b></td><td>SpO₂ 94–98%: turn the FiO₂ down once it reads reliably</td></tr>
+      <tr><td><b>CO₂</b></td><td>Normal, about 4.7–6.0 kPa</td></tr>
+      <tr><td><b>Temperature</b></td><td>Prevent fever: 37.5 °C or less while comatose</td></tr>
+    </table></div>
+    <div class="subhead">Already on adrenaline</div>
+    <p>In 766 patients with shock after an out-of-hospital arrest, an adrenaline infusion was linked to more hospital deaths than noradrenaline (odds ratio 2.6, 95% confidence interval 1.4–4.7). The adrenaline group was sicker and this was not a trial, so it shows a link, not proof. The authors favour noradrenaline until better data arrive.</p>
+    <div class="note warn"><b>Step it down, do not stop it suddenly.</b> If MAP is well above target with low output, there is room to lower afterload. Protect contractility first, for example with dobutamine, and add noradrenaline only if MAP falls.</div>
+    <p><b>Not improving?</b> Call the shock team early. Score the brain (§1) and the circulation (Module 19 §18), check the trial criteria (Module 19 §17), then decide on support (§4).</p>
+    <p class="muted">The targets and the angiography step are from the guidelines. The order of the search and the drug changes are clinical reasoning, not a published pathway.</p>
+    <p class="more">Sources: <a class="src" href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/post-resuscitation-care-guidelines" target="_blank" rel="noopener">Resuscitation Council UK 2025</a> · <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/41123621/" target="_blank" rel="noopener">ERC/ESICM 2025</a> · <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/35129643/" target="_blank" rel="noopener">Adrenaline v noradrenaline after arrest, 2022 (abstract)</a></p>
   </div>
 </section>
 
@@ -4001,6 +4062,32 @@ function dgsSync(){
 }
 ['input','change'].forEach(function(n){document.addEventListener(n,function(e){if(e.target&&e.target.getAttribute&&e.target.getAttribute('data-dgs'))dgsSync();});});
 document.addEventListener('click',function(e){if(!e.target||!e.target.closest||!e.target.closest('[data-dgs-clear]'))return; [].forEach.call(document.querySelectorAll('[data-dgs]'),function(x){x.value='';}); dgsSync();});
+/* Module 19 s18: CardShock score (0-9), Harjola 2015 */
+function cskCalc(v){
+  const bad=[], num=function(k,a,b,t){const s=String(v[k]==null?'':v[k]).trim().replace(',','.'); if(s==='')return NaN; const n=Number(s); if(isNaN(n)||n<a||n>b){bad.push(t); return NaN;} return n;};
+  const age=num('age',18,110,'age (adults only)'), ef=num('ef',5,80,'LVEF'), lac=num('lac',0,35,'lactate'), gfr=num('gfr',0,200,'eGFR');
+  let lo=0, hi=0; const miss=[];
+  const pt=function(p,max,t){if(p===null){hi+=max; miss.push(t);} else {lo+=p; hi+=p;}}, yn=function(k){return v[k]==='yes'?1:v[k]==='no'?0:null;};
+  pt(isNaN(age)?null:age>75?1:0,1,'age'); pt(isNaN(ef)?null:ef<40?1:0,1,'LVEF');
+  pt(isNaN(lac)?null:lac>4?2:lac>=2?1:0,2,'lactate'); pt(isNaN(gfr)?null:gfr<30?2:gfr<=60?1:0,2,'eGFR');
+  pt(yn('acs'),1,'coronary cause'); pt(yn('prev'),1,'previous MI or CABG'); pt(yn('conf'),1,'confusion');
+  return {lo:lo,hi:hi,miss:miss,bad:bad};
+}
+function cskHTML(r){
+  const B=[['Low','8.7%'],['Intermediate','36%'],['High','77%']], band=function(n){return n<=3?0:n<=5?1:2;}, a=band(r.lo), b=band(r.hi); let t='';
+  if(r.bad.length)t+='<div class="note alarm"><b>Not used, check:</b> '+r.bad.join('; ')+'.</div>';
+  t+='<div class="note '+(a===2?'alarm':b>=1?'warn':'')+'"><b style="font-size:26px;line-height:1.2">'+(r.lo===r.hi?r.lo:r.lo+'\u2013'+r.hi)+'</b> <span class="muted">out of 9</span><br>';
+  if(r.miss.length===7)t+='Enter what you know for the score.';
+  else t+='<b>'+(a===b?B[a][0]+' risk. Deaths in hospital in the study: '+B[a][1]:B[a][0]+' to '+B[b][0].toLowerCase()+' risk. Deaths in hospital in the study: '+B[a][1]+' to '+B[b][1])+'.</b>'+(r.miss.length?'<br>Missing: '+r.miss.join(', ')+'.':'');
+  return t+'</div>';
+}
+function cskSync(){
+  const o=document.getElementById('csk-out'); if(!o)return; const v={}; let any=false;
+  [].forEach.call(document.querySelectorAll('[data-csk]'),function(e){v[e.getAttribute('data-csk')]=e.value; if(e.value!=='')any=true;});
+  o.innerHTML=any?cskHTML(cskCalc(v)):'<p class="muted">Results appear here as you type.</p>';
+}
+['input','change'].forEach(function(n){document.addEventListener(n,function(e){if(e.target&&e.target.getAttribute&&e.target.getAttribute('data-csk'))cskSync();});});
+document.addEventListener('click',function(e){if(!e.target||!e.target.closest||!e.target.closest('[data-csk-clear]'))return; [].forEach.call(document.querySelectorAll('[data-csk]'),function(x){x.value='';}); cskSync();});
 /*UI2-END*/
 function lcosVal(k){const e=document.getElementById(k); return e?e.value:'';}
 /* ---------- nav helpers ---------- */
