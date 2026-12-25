@@ -1,6 +1,6 @@
 # Cardiac Critical Care Suite
 
-The suite is **`index.html`** — one self-contained file. The flashcards are now a **separate** self-contained file, **`flashcards.html`** (85 cards, SM-2 spaced repetition), reachable at `/flashcards.html` once published. No build step, no
+The suite is **`index.html`** — one self-contained file. The flashcards are now a **separate** self-contained file, **`flashcards.html`** (105 cards, SM-2 spaced repetition), reachable at `/flashcards.html` once published. No build step, no
 dependencies, no internet connection needed.
 
 ## Publish on GitHub Pages
@@ -24,7 +24,7 @@ fully offline. Flashcard progress is stored in that browser's local storage.
 
 ## Modules
 
-0. Crash cards — one screen per emergency (arrest, tamponade, SAM, worse on the balloon, RV crisis, bleeding, vasoplegia, VT storm, pacing failure, ECMO circuit, desaturation)
+0. Crash cards — one screen per emergency (arrest, tamponade, SAM, worse on the balloon, RV crisis, bleeding, vasoplegia, VT storm, pacing failure, ECMO circuit, desaturation, arrest on a device, shock after a STEMI)
 1. LCOS Tool — interactive phenotype and escalation engine (VIS/NEE, SCAI, dose-aware ladder); inputs are saved on the device until cleared
 2. Algorithm — post-cardiotomy low output pathway
 3. Haemodynamics — pressures, waveforms, PA catheter, shock states, acid–base, SvO₂
@@ -47,6 +47,7 @@ fully offline. Flashcard progress is stored in that browser's local storage.
 20. MIRACLE₂ — neurological risk after out-of-hospital arrest: calculator, limits, use with SCAI, shock after ROSC with a rising lactate
 21. Shock, no PA line — cardiac output, SVR, CPO and right-heart indices from ABG, central VBG and echo; Impella or VA-ECMO lean
 22. STEMI shock — SCAI D pathway, SvO₂ and lactate trend calculator, shunt calculators without and with a PA catheter, rupture signs, levosimendan or device
+23. VSD after STEMI — bedside tick-list, refractory shock signs, lactate patterns, finding an apical VSD, VSD or MR, X-ray drawings, devices and timing of repair, evidence, teaching case
 
 Search covers every module. Each module opens with a section index.
 

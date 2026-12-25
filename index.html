@@ -197,7 +197,7 @@ tr:last-child td{border-bottom:none}
 .cv-range{font-family:var(--mono); font-size:12px}
 .cv-range.ok{color:var(--go)} .cv-range.warn{color:var(--warn)} .cv-range.alarm{color:var(--alarm)}
 #m-conv .unit{text-transform:none}
-#eshunt-out .note,#shunt-out .note,#trend-out .note,#dgs-out .note,#csk-out .note{margin-top:14px} #m-deriv .panel{scroll-margin-top:112px} #m-nop .unit,#m-stemi .unit{text-transform:none} #nop-out .note{margin-top:12px} .dv-need{margin:14px 0 0; padding:0; list-style:none; font-size:14.5px} .dv-need li{padding:9px 0; border-top:1px solid var(--line)} .dv-need span{color:var(--muted)} .dv-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:10px; margin-top:12px}
+#eshunt-out .note,#shunt-out .note,#trend-out .note,#dgs-out .note,#csk-out .note{margin-top:14px} #m-deriv .panel{scroll-margin-top:112px} #m-nop .unit,#m-stemi .unit{text-transform:none} .tks{border:0;margin:20px 0 0;padding:0;min-width:0} .tks legend{padding:0} .tk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4;cursor:pointer} .tk input{flex:0 0 auto;width:21px;height:21px;margin:0;accent-color:#2f6db0} #vsd-out .note{margin-top:12px} .qa{border-top:1px solid var(--line);padding:0} .qa summary{padding:12px 0;font-weight:600;font-size:15px;line-height:1.4;cursor:pointer} .qa p{margin:0 0 14px} #nop-out .note{margin-top:12px} .dv-need{margin:14px 0 0; padding:0; list-style:none; font-size:14.5px} .dv-need li{padding:9px 0; border-top:1px solid var(--line)} .dv-need span{color:var(--muted)} .dv-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:10px; margin-top:12px}
 .dv-card{background:var(--panel-2,var(--panel)); border:1px solid var(--line); border-radius:10px; padding:10px 12px}
 .dv-card .k{font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
 .dv-card .v{font-family:var(--mono); font-size:22px; font-weight:600; margin-top:2px}
@@ -413,7 +413,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
   <button data-m="abg"><span class="k">14</span>ABG / Acid–Base</button>
   <button data-m="conv"><span class="k">15</span>Dose Converter</button>
   <button data-m="deriv"><span class="k">16</span>Derived Values</button>
-  <button data-m="vis"><span class="k">17</span>VIS Trend</button><button data-m="drugs"><span class="k">18</span>Drugs</button><button data-m="mcs"><span class="k">19</span>MCS / Impella</button><button data-m="mir"><span class="k">20</span>MIRACLE₂</button><button data-m="nop"><span class="k">21</span>Shock, no PA line</button><button data-m="stemi"><span class="k">22</span>STEMI shock</button>
+  <button data-m="vis"><span class="k">17</span>VIS Trend</button><button data-m="drugs"><span class="k">18</span>Drugs</button><button data-m="mcs"><span class="k">19</span>MCS / Impella</button><button data-m="mir"><span class="k">20</span>MIRACLE₂</button><button data-m="nop"><span class="k">21</span>Shock, no PA line</button><button data-m="stemi"><span class="k">22</span>STEMI shock</button><button data-m="vsd"><span class="k">23</span>VSD after STEMI</button>
 </nav>
 <div class="wrap" data-static="1">
 
@@ -610,6 +610,23 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     </ol>
     <div class="note alarm"><b>Do not</b> run an Impella at a high level during compressions — the inlet can be driven through the ventricular wall or out of position.</div>
     <p class="more">Full text: Module 19 §11 · circuit emergencies Module 06 §5</p>
+  </div>
+
+  <div class="panel sec crash">
+    <h3><span class="secnum">13</span> Sudden shock after a STEMI</h3>
+    <p class="muted"><b>Recognise:</b> a drop hours to days after the infarct, or lactate rising while SvO₂ rises. No murmur does not exclude a rupture.</p>
+    <ol class="steps">
+      <li><b>Call</b> senior help, the shock team and the cardiac surgeon.</li>
+      <li><b>Echo now:</b> pericardium, whole septum with colour including the apex, mitral valve, both ventricles, LV clot.</li>
+      <li><b>12-lead ECG:</b> has the artery shut again?</li>
+      <li><b>Pressure:</b> noradrenaline to perfuse the organs, no higher than needed if a rupture is likely.</li>
+      <li><b>Bleeding?</b> Groin, flanks, abdomen, haemoglobin. Crossmatch.</li>
+      <li><b>Gases:</b> arterial and venous together. RA and PA saturations if a catheter is in.</li>
+      <li><b>Tender abdomen or no cause found:</b> CT angiogram.</li>
+      <li><b>Lactate still rising on two drugs:</b> decide on mechanical support now.</li>
+    </ol>
+    <div class="note alarm"><b>Do not</b> read a rising SvO₂ as recovery while lactate climbs, or place an Impella before looking for a rupture and LV clot.</div>
+    <p class="more">Full text: Module 23 §1 · pathway Module 22 §1 · rupture Module 22 §4</p>
   </div>
 </section>
 
@@ -3657,6 +3674,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
   <h2>Cardiogenic shock after a STEMI</h2>
   <p class="lead">The next move when shock is getting worse after an ST-elevation infarct: SCAI D, a rising SvO₂ with a rising lactate, a rupture, and whether to try levosimendan before a device.</p>
   <div class="note alarm"><b>After an infarct, not after surgery.</b> For low output after a cardiac operation use Modules 01 and 02.</div>
+  <p><b>Rupture suspected?</b> Bedside check, apical VSD and a teaching case: Module 23.</p>
   <p><b>Calculators.</b> Here: SvO₂ and lactate trend (§2), shunt size without or with a PA catheter (§3). Elsewhere: output without a PA catheter, Module 21. SVR and cardiac power, Module 16. Drug support trend, Module 17. Infusion rates, Module 15. DanGer Shock and CardShock scores, Module 19 §17 and Module 19 §18. Brain risk after arrest, Module 20.</p>
 
   <div class="panel sec">
@@ -3704,7 +3722,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     </table></div>
     <div class="note warn"><b>The sample site matters.</b> The shunt enters at the RV, so it raises a <b>PA</b> sample. A neck-line ScvO₂ can stay normal or low, and that does not exclude a rupture. With a shunt, do not use thermodilution output: it overstates what the body gets.</div>
     <ol>
-      <li><b>Echo with colour across the septum.</b> Check the papillary muscles and pericardium too.</li>
+      <li><b>Echo with colour across the septum,</b> apex included (Module 23 §4). Check the papillary muscles and pericardium too.</li>
       <li>Repeat both gases from confirmed lines. With a PA catheter, compare RA and PA saturations.</li>
       <li><b>CO₂ gap.</b> Over 0.8 kPa means flow is still too low, whatever the SvO₂ (Module 14).</li>
       <li>Repeat the ECG and discuss angiography if ischaemia is ongoing.</li>
@@ -3766,7 +3784,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><td><b>Papillary muscle</b></td><td>Lower the afterload; balloon pump</td><td>Caution: the inlet can injure the mitral apparatus</td><td>Salvage, with a vent</td><td>Emergency, within 24 hours</td></tr>
       <tr><td><b>Free wall</b></td><td>None replaces surgery. Drain tamponade only as a holding step</td><td>Contraindicated</td><td>Salvage while theatre is arranged</td><td>Immediate</td></tr>
     </table></div>
-    <div class="note"><b>Why the balloon pump here,</b> when it is not routine in infarct shock? A lower afterload sends less blood through the hole or back across the mitral valve.</div>
+    <div class="note"><b>Why the balloon pump here,</b> when it is not routine in infarct shock? A lower afterload sends less blood through the hole or back across the mitral valve. <b>At SCAI D or E do not rely on it alone:</b> in a 2026 review it lowered deaths only at stages A and B (Module 23 §6).</div>
     <p><b>Pressure:</b> use the least vasopressor that keeps the organs perfused. Driving MAP up pushes more blood the wrong way. Dobutamine needs care too.</p>
     <p>In a review of 68 patients with a septal rupture on an Impella, the shunt reversed in 2. That is uncommon, but watch arterial oxygen closely if one is used. The evidence is mostly small observational series.</p>
     <p class="more">Sources: <a class="src" href="https://academic.oup.com/eurheartj/article/44/38/3720/7243210" target="_blank" rel="noopener">ESC acute coronary syndromes 2023</a> · <a class="src" href="https://www.uniklinik-ulm.de/fileadmin/default/09_Sonstige/Klinische-Chemie/Downloads/ehad191_supplementary_data_ESC_Guideline_ACS_2023.pdf" target="_blank" rel="noopener">ESC supplement, Table S14</a> · <a class="src" href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000001309" target="_blank" rel="noopener">ACC/AHA acute coronary syndromes 2025</a> · <a class="src" href="https://www.nejm.org/doi/abs/10.1056/NEJMra020228" target="_blank" rel="noopener">Septal rupture review, NEJM 2002</a> · <a class="src" href="https://www.sciencedirect.com/science/article/abs/pii/S1553838918305323" target="_blank" rel="noopener">Septal rupture review 2018 (abstract)</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9307369/" target="_blank" rel="noopener">ECG in 85 septal ruptures</a></p>
@@ -3804,6 +3822,183 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <p>ESC 2026: a microaxial pump should be considered in <i>selected</i> STEMI shock with LV failure and no risk of hypoxic brain injury (Class IIa). Routine support in unselected patients is Class III, harm.</p>
     <p class="muted">The trial paper itself could not be opened. Figures come from peer-reviewed later analyses. Score and full criteria: Module 19 §17.</p>
     <p class="more">Sources: <a class="src" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11188205/" target="_blank" rel="noopener">DanGer Shock commentary (deaths)</a> · <a class="src" href="https://www.thebottomline.org.uk/summaries/danger-shock-microaxial-flow-pump-in-infarct-related-cardiogenic-shock/" target="_blank" rel="noopener">Trial summary (not peer reviewed)</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12398770/" target="_blank" rel="noopener">DanGer Shock pressure analysis (targets)</a> · <a class="src" href="https://doi.org/10.1093/eurheartj/ehag100" target="_blank" rel="noopener">ESC heart failure 2026</a> · <a class="src" href="https://www.sts.org/sites/default/files/Expert%20Consensus/SCAI%20SHOCK.pdf" target="_blank" rel="noopener">SCAI stages 2022</a> · <a class="src" href="https://cbsmd.cn/CBS2017CMS/uploads/image/20210309/1615287351.pdf" target="_blank" rel="noopener">SCAI 2019 (30 minutes)</a> · <a class="src" href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000000985" target="_blank" rel="noopener">AHA mechanical complications</a> · <a class="src" href="https://recintervcardiol.org/en/review-articles/role-of-mechanical-circulatory-support-in-mechanical-complications-of-acute-myocardial-infarction" target="_blank" rel="noopener">Devices in ruptures, review</a> · <a class="src" href="https://academic.oup.com/icvts/article/40/1/ivae212/7924157" target="_blank" rel="noopener">Impella in septal rupture, 68 patients</a> · <a class="src" href="https://journals.sagepub.com/doi/10.1177/23247096241262514" target="_blank" rel="noopener">Septal rupture timing</a> · <a class="src" href="https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/486665" target="_blank" rel="noopener">Inflammation in the SHOCK trial</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12670262/" target="_blank" rel="noopener">LEVOECMO</a> · <a class="src" href="https://www.sfcardio.fr/wp-content/uploads/2026/04/USIC-ACVD-2603.pdf" target="_blank" rel="noopener">French shock guidance 2026</a></p>
+  </div>
+</section>
+
+<section class="module" id="m-vsd">
+  <div class="eyebrow">Module 23 · rupture and refractory shock</div>
+  <h2>VSD and refractory shock after a STEMI</h2>
+  <p class="lead">For the next patient who gets worse after an ST-elevation infarct. Start with the bedside check (§1). The rest explains each step, with a teaching case at the end (§8).</p>
+  <div class="note alarm"><b>After an infarct, not after surgery.</b> This supports the team at the bedside. It does not replace a formal echo report or senior review.</div>
+  <p><b>Calculators.</b> SvO₂ and lactate trend: Module 22 §2. Shunt size without or with a PA catheter: Module 22 §3. Output without a PA catheter: Module 21.</p>
+
+  <div class="panel sec">
+    <h3><span class="secnum">1</span> Bedside check — tick what you find</h3>
+    <p class="muted">Do not enter names or numbers that identify a patient. Nothing here is saved or sent. An empty box means not entered, not absent.</p>
+    <fieldset class="tks"><legend class="subhead">Is the shock refractory?</legend><label class="tk"><input type="checkbox" data-vsd="drugs2"><span>On two or more vasoactive drugs at adequate doses</span></label><label class="tk"><input type="checkbox" data-vsd="lacup"><span>Lactate rising, or not falling over 2–4 hours</span></label><label class="tk"><input type="checkbox" data-vsd="lac8"><span>Lactate 8 mmol/L or more</span></label><label class="tk"><input type="checkbox" data-vsd="ph"><span>pH under 7.2, or base deficit over 10</span></label><label class="tk"><input type="checkbox" data-vsd="urine"><span>Urine under 0.5 mL/kg/h</span></label><label class="tk"><input type="checkbox" data-vsd="cold"><span>Cold, mottled, or cap refill over 3 seconds</span></label><label class="tk"><input type="checkbox" data-vsd="map"><span>MAP under 65, or doses climbing to hold it</span></label><label class="tk"><input type="checkbox" data-vsd="vt"><span>VT/VF that keeps returning, or an arrest</span></label></fieldset><fieldset class="tks"><legend class="subhead">Clues to a rupture</legend><label class="tk"><input type="checkbox" data-vsd="jet"><span>Colour jet or mosaic patch at the septum</span></label><label class="tk"><input type="checkbox" data-vsd="svo2"><span>SvO₂ high or rising</span></label><label class="tk"><input type="checkbox" data-vsd="step"><span>Saturation step-up from RA to PA</span></label><label class="tk"><input type="checkbox" data-vsd="murmur"><span>New murmur or thrill</span></label><label class="tk"><input type="checkbox" data-vsd="sudden"><span>Sudden drop, or new chest pain</span></label><label class="tk"><input type="checkbox" data-vsd="oed"><span>Sudden pulmonary oedema</span></label><label class="tk"><input type="checkbox" data-vsd="rv"><span>New right heart failure</span></label></fieldset><fieldset class="tks"><legend class="subhead">Clues to another cause</legend><label class="tk"><input type="checkbox" data-vsd="hb"><span>Haemoglobin falling</span></label><label class="tk"><input type="checkbox" data-vsd="cvp"><span>Low CVP</span></label><label class="tk"><input type="checkbox" data-vsd="abdo"><span>Tender or tight abdomen, or pressor need rising without a reason</span></label><label class="tk"><input type="checkbox" data-vsd="temp"><span>Fever, or warm and vasodilated</span></label><label class="tk"><input type="checkbox" data-vsd="adr"><span>Adrenaline recently increased</span></label></fieldset><fieldset class="tks"><legend class="subhead">Already done</legend><label class="tk"><input type="checkbox" data-vsd="team"><span>Shock team called</span></label><label class="tk"><input type="checkbox" data-vsd="surg"><span>Cardiac surgeon called</span></label><label class="tk"><input type="checkbox" data-vsd="echo"><span>Colour echo of the whole septum, apex included</span></label><label class="tk"><input type="checkbox" data-vsd="mv"><span>Mitral valve and papillary muscles seen</span></label><label class="tk"><input type="checkbox" data-vsd="peri"><span>Pericardium clear</span></label><label class="tk"><input type="checkbox" data-vsd="clot"><span>LV clot looked for</span></label><label class="tk"><input type="checkbox" data-vsd="art"><span>Culprit artery confirmed open</span></label><label class="tk"><input type="checkbox" data-vsd="sats"><span>RA and PA (or neck-line) saturations taken together</span></label><label class="tk"><input type="checkbox" data-vsd="ct"><span>Bleeding and gut ischaemia excluded</span></label><label class="tk"><input type="checkbox" data-vsd="cult"><span>Cultures taken</span></label></fieldset>
+    <div class="cv-meta"><button type="button" class="btn" data-vsd-act="ex">Load example</button><button type="button" class="btn" data-vsd-act="clear">Clear for next patient</button></div>
+    <div id="vsd-out" role="status" aria-live="polite"><p class="muted">Advice appears here as you tick.</p></div>
+    <p class="muted">This is a checklist, not a validated score.</p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">2</span> Refractory shock — the signs</h3>
+    <p><b>Working definition:</b> tissues are still underperfused despite adequate doses of two vasoactive drugs and treatment of the cause. No single cut-off is agreed.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>What is failing</th><th>Signs</th></tr>
+      <tr><td><b>Perfusion</b></td><td>Lactate rising, or not falling over 2–4 hours. Urine under 0.5 mL/kg/h. Cold, mottled, cap refill over 3 seconds. New confusion. ALT, INR or creatinine climbing</td></tr>
+      <tr><td><b>Drug support</b></td><td>MAP under 65 despite rising doses. A second or third drug added. Noradrenaline equivalent over 0.5 µg/kg/min is the agreed line in <i>septic</i> shock; infarct shock has no agreed dose</td></tr>
+      <tr><td><b>The heart</b></td><td>Cardiac index 2.2 or less, or LVOT VTI falling. Narrow pulse pressure. Worsening pulmonary oedema. VT/VF that keeps returning</td></tr>
+      <tr><td><b>Collapse (SCAI stage E)</b></td><td>Markers include lactate 8 or more, pH under 7.2, base deficit over 10, or CPR</td></tr>
+    </table></div>
+    <div class="note warn"><b>A high SvO₂ does not fit pump failure alone.</b> ELSO describes the usual ECMO candidate as having an SvO₂ under 60%. If it is high, look for a shunt, gut ischaemia, sepsis or vasodilation before choosing a device.</div>
+    <p><b>Less adrenaline is not proof of recovery</b> while the lactate climbs.</p>
+    <p><b>Call for a support decision when</b> lactate rises on two drugs, MAP cannot be held, VT/VF keeps returning, or a rupture is confirmed. ELSO: consider VA-ECMO within 6 hours of shock that does not respond to drugs and fluid, if the cause can recover or be repaired.</p>
+    <p><b>Not for everyone.</b> Pooled trials of early routine VA-ECMO in infarct shock found no fewer deaths at 30 days (odds ratio 0.93, 0.66–1.29) and more major bleeding (2.44). A repairable rupture is a different question.</p>
+    <p class="muted">The urine, cap refill, MAP and 2–4 hour figures are usual bedside limits, not taken from one guideline.</p>
+    <p class="more">Sources: <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/27356877/" target="_blank" rel="noopener">Refractory cardiogenic shock, Nat Rev Cardiol 2016</a> · <a class="src" href="https://www.jscai.org/article/S2772-9303(21)00008-9/fulltext" target="_blank" rel="noopener">SCAI stages 2022</a> · <a class="src" href="https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.123.064527" target="_blank" rel="noopener">SHARC definitions 2023</a> · <a class="src" href="https://link.springer.com/article/10.1007/s00134-026-08344-2" target="_blank" rel="noopener">Refractory septic shock consensus 2026</a> · <a class="src" href="https://www.elso.org/portals/0/files/pdf/elso_interim_guidelines_for_venoarterial.2.pdf" target="_blank" rel="noopener">ELSO adult cardiac VA-ECMO</a> · <a class="src" href="https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2023/08/27/13/52/venoarterial-extracorporeal-esc-2023" target="_blank" rel="noopener">VA-ECMO pooled trials, Lancet 2023 (summary)</a></p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">3</span> Lactate rising — which cause fits?</h3>
+    <p><b>Read the numbers together.</b> More than one cause can be present, and a small VSD rarely explains a very high lactate by itself.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Pattern</th><th>Think of</th><th>Do now</th></tr>
+      <tr><td><b>SvO₂ low, CVP high</b></td><td>Pump failure, RV failure, tamponade</td><td>Echo. Pathway in Module 22 §1</td></tr>
+      <tr><td><b>SvO₂ high or rising</b></td><td>Septal rupture, sepsis, vasodilation, gut or leg ischaemia</td><td>Echo with colour, RA and PA saturations, cultures</td></tr>
+      <tr><td><b>Haemoglobin falling, CVP low</b></td><td>Bleeding: access site, retroperitoneum, gut, chest</td><td>Examine the groin, abdomen and flanks. CT angiogram. Crossmatch</td></tr>
+      <tr><td><b>Tender abdomen, or pressor need rising without a reason</b></td><td>Gut ischaemia</td><td>CT angiogram of the abdomen early. A normal lactate does not exclude it</td></tr>
+      <tr><td><b>Glucose and lactate up after an adrenaline increase, patient better</b></td><td>Drug effect</td><td>Accept only once the others are excluded</td></tr>
+      <tr><td><b>CO₂ gap over 0.8 kPa</b></td><td>Flow too low, whatever the SvO₂</td><td>Measure output (Module 21)</td></tr>
+    </table></div>
+    <div class="note"><b>Falling haemoglobin lowers SvO₂.</b> If SvO₂ rises while haemoglobin falls, something else is pushing it up. Check the sample site first.</div>
+    <p class="muted">The pattern table is clinical reasoning. Fuller cause list: Module 22 §2.</p>
+    <p class="more">Sources: <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9580452/" target="_blank" rel="noopener">WSES mesenteric ischaemia guideline 2022</a> · <a class="src" href="https://link.springer.com/content/pdf/10.1007/s00134-024-07363-1.pdf" target="_blank" rel="noopener">Mesenteric ischaemia in intensive care 2024</a></p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">4</span> Finding an apical VSD on echo</h3>
+    <p><b>The hole sits right under the probe</b> and can be missed in standard views. After an anterior infarct, look at the apex on purpose.</p>
+    <figure class="fig"><svg viewBox="0 0 360 268" role="img" aria-label="Apical four-chamber echo view with the apex at the top under the probe. A small hole in the apical septum lets a jet pass from the left ventricle on the right of the picture to the right ventricle on the left."><rect x="158" y="2" width="44" height="16" rx="5" class="fk"/><text x="210" y="14" text-anchor="start" class="sm">probe</text><path d="M175 26 C120 28 84 100 88 158 L88 226 C88 246 108 252 132 252 L175 252 Z" class="fb ln b"/><path d="M189 26 C240 28 274 92 270 158 L270 226 C270 246 250 252 226 252 L189 252 Z" class="fr ln r"/><rect x="175" y="25" width="14" height="29" class="fg ln g th"/><rect x="175" y="74" width="14" height="178" class="fg ln g th"/><rect x="173" y="55" width="18" height="18" fill="#fff"/><path d="M90 160 L128 172 M174 160 L138 172" class="ln k th"/><path d="M190 160 L222 174 M268 160 L232 174" class="ln k th"/><path d="M212 64 L148 64" class="ln r"/><path d="M156 58 L147 64 L156 70" class="ln r"/><text x="132" y="122" text-anchor="middle" class="ti">RV</text><text x="232" y="122" text-anchor="middle" class="ti">LV</text><text x="130" y="216" text-anchor="middle" class="ti">RA</text><text x="230" y="216" text-anchor="middle" class="ti">LA</text><line x1="140" y1="62" x2="80" y2="50" class="ax"/><text x="4" y="40" text-anchor="start" class="ti sm">jet: LV to RV</text><text x="4" y="53" text-anchor="start" class="sm">close to probe</text><line x1="190" y1="110" x2="292" y2="92" class="ax"/><text x="294" y="88" text-anchor="start" class="sm">septum:</text><text x="294" y="101" text-anchor="start" class="sm">sweep all</text></svg><figcaption>Apical view, drawn upside down as the screen shows it. An apical hole lies close to the probe, where artefact is common.</figcaption></figure>
+    <ol>
+      <li><b>2D colour first,</b> zoomed on the apex with a narrow sector. 3D colour has few frames and coarse detail, so use it to look again, not to decide.</li>
+      <li><b>Sweep the whole septum:</b> apical four-chamber, RV-focused, low and off-axis parasternal, short axis down to the apex, subcostal.</li>
+      <li><b>Continuous-wave Doppler through the patch.</b> A fast systolic jet from LV to RV supports a VSD.</li>
+      <li><b>Time it to the ECG.</b> Colour that does not follow systole may be artefact.</li>
+      <li><b>Check for LV clot.</b> Give contrast if the apex is unclear. Clot matters before any Impella.</li>
+      <li><b>See the mitral valve and pericardium</b> in the same study.</li>
+      <li><b>Still unclear?</b> TOE, knowing the apex is far from the probe and can be missed. Then saturations, CT or ventriculography.</li>
+    </ol>
+    <div class="tbl-wrap"><table>
+      <tr><th>Finding</th><th>What it means</th><th>What it does not mean</th></tr>
+      <tr><td><b>Mosaic colour at the apex</b></td><td>Possible fast jet. Treat as a VSD until a proper look excludes it</td><td>Not proof. Near-field artefact and apical swirl look similar</td></tr>
+      <tr><td><b>RVOT and LVOT VTI about equal</b></td><td>A large shunt is unlikely</td><td>Does not exclude a small hole</td></tr>
+      <tr><td><b>Normal TAPSE</b></td><td>The base of the RV moves well</td><td>Does not exclude a VSD, or RV strain at the apex</td></tr>
+      <tr><td><b>Slow jet across the hole</b></td><td>LV and RV pressures are close: large hole, failing LV or high RV pressure</td><td>Not reassuring</td></tr>
+    </table></div>
+    <p class="more">Sources: <a class="src" href="https://journals.sagepub.com/doi/10.1177/8756479316687992" target="_blank" rel="noopener">Off-axis view showing an apical rupture, 2017</a> · <a class="src" href="https://saric.us/Family%20Member%20Pages/Muhamed/Publications/2024_Curr_Card_Rev_Mechanical_Complication_MI.pdf" target="_blank" rel="noopener">Echo in mechanical complications, review 2024</a> · <a class="src" href="https://www.sciencedirect.com/science/article/abs/pii/0002914985902565" target="_blank" rel="noopener">Small apical defect missed by Doppler, 1985</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12582067/" target="_blank" rel="noopener">Apical rupture by echo and CT, 2025</a></p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">5</span> VSD or ischaemic mitral regurgitation?</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Clue</th><th>Septal rupture</th><th>Acute severe MR</th></tr>
+      <tr><td><b>Murmur</b></td><td>Loud, harsh, left sternal edge. Hard to hear in low output</td><td>Often soft or absent</td></tr>
+      <tr><td><b>Thrill</b></td><td>About half. Rare in shock</td><td>Uncommon</td></tr>
+      <tr><td><b>Failure pattern</b></td><td>Right heart failure stands out</td><td>Sudden pulmonary oedema stands out</td></tr>
+      <tr><td><b>Usual infarct</b></td><td>Anterior: apical hole. Inferior: basal hole</td><td>Inferior more often: the posteromedial muscle</td></tr>
+      <tr><td><b>Saturations</b></td><td>Step-up from RA to PA</td><td>No true step-up. PA can still read high from backflow</td></tr>
+      <tr><td><b>Wedge V wave</b></td><td>Can be large</td><td>Can be large. Does not separate them</td></tr>
+      <tr><td><b>Echo</b></td><td>Jet from LV to RV</td><td>Jet from LV to LA, flail leaflet or torn muscle</td></tr>
+    </table></div>
+    <p><b>Both can be present.</b> Severe MR occurs in about 1 in 5 patients with a septal rupture.</p>
+    <div class="subhead">On the chest X-ray</div>
+    <figure class="fig"><svg viewBox="0 0 360 240" role="img" aria-label="Two drawn chest X-rays. Left, septal rupture: large heart with hazy lungs on both sides. Right, acute mitral regurgitation: normal-sized heart with oedema, sometimes worst in the right upper zone."><text x="86" y="13" text-anchor="middle" class="ti sm">Septal rupture</text><rect x="4" y="20" width="164" height="176" rx="8" class="fk"/><path d="M76 40 C50 40 22 82 18 172 C38 160 60 160 76 170 Z" fill="#2c3b50"/><path d="M96 40 C122 40 150 82 154 172 C134 160 112 160 96 170 Z" fill="#2c3b50"/><rect x="79" y="26" width="14" height="150" rx="4" fill="#8a97a8"/><path d="M76 52 C54 48 30 60 24 76" fill="none" stroke="#4a5a70" stroke-width="2"/><path d="M96 52 C118 48 142 60 148 76" fill="none" stroke="#4a5a70" stroke-width="2"/><path d="M76 78 C54 74 28 86 23 102" fill="none" stroke="#4a5a70" stroke-width="2"/><path d="M96 78 C118 74 144 86 149 102" fill="none" stroke="#4a5a70" stroke-width="2"/><path d="M76 104 C54 100 26 112 22 128" fill="none" stroke="#4a5a70" stroke-width="2"/><path d="M96 104 C118 100 146 112 150 128" fill="none" stroke="#4a5a70" stroke-width="2"/><path d="M76 130 C54 126 24 138 21 154" fill="none" stroke="#4a5a70" stroke-width="2"/><path d="M96 130 C118 126 148 138 151 154" fill="none" stroke="#4a5a70" stroke-width="2"/><ellipse cx="52" cy="112" rx="20" ry="30" fill="#dfe6ee" opacity="0.28"/><ellipse cx="122" cy="108" rx="18" ry="28" fill="#dfe6ee" opacity="0.28"/><ellipse cx="48" cy="118" rx="12" ry="18" fill="#dfe6ee" opacity="0.22"/><ellipse cx="126" cy="112" rx="11" ry="17" fill="#dfe6ee" opacity="0.22"/><path d="M80 74 C64 88 56 118 60 146 C64 172 96 176 122 172 C146 168 150 154 140 136 C128 114 112 96 104 84 C100 76 92 72 80 74 Z" fill="#d5dce5"/><path d="M18 174 C38 158 60 158 76 172 L96 172 C114 158 136 158 154 174 L154 190 L18 190 Z" fill="#8a97a8"/><text x="274" y="13" text-anchor="middle" class="ti sm">Acute severe MR</text><rect x="192" y="20" width="164" height="176" rx="8" class="fk"/><path d="M264 40 C238 40 210 82 206 172 C226 160 248 160 264 170 Z" fill="#2c3b50"/><path d="M284 40 C310 40 338 82 342 172 C322 160 300 160 284 170 Z" fill="#2c3b50"/><rect x="267" y="26" width="14" height="150" rx="4" fill="#8a97a8"/><path d="M264 52 C242 48 218 60 212 76" fill="none" stroke="#4a5a70" stroke-width="2"/><path d="M284 52 C306 48 330 60 336 76" fill="none" stroke="#4a5a70" stroke-width="2"/><path d="M264 78 C242 74 216 86 211 102" fill="none" stroke="#4a5a70" stroke-width="2"/><path d="M284 78 C306 74 332 86 337 102" fill="none" stroke="#4a5a70" stroke-width="2"/><path d="M264 104 C242 100 214 112 210 128" fill="none" stroke="#4a5a70" stroke-width="2"/><path d="M284 104 C306 100 334 112 338 128" fill="none" stroke="#4a5a70" stroke-width="2"/><path d="M264 130 C242 126 212 138 209 154" fill="none" stroke="#4a5a70" stroke-width="2"/><path d="M284 130 C306 126 336 138 339 154" fill="none" stroke="#4a5a70" stroke-width="2"/><ellipse cx="238" cy="74" rx="24" ry="20" fill="#dfe6ee" opacity="0.5"/><ellipse cx="236" cy="72" rx="15" ry="13" fill="#dfe6ee" opacity="0.35"/><ellipse cx="242" cy="118" rx="18" ry="24" fill="#dfe6ee" opacity="0.26"/><ellipse cx="310" cy="112" rx="17" ry="26" fill="#dfe6ee" opacity="0.26"/><path d="M268 82 C258 96 254 122 257 148 C260 168 280 171 294 168 C310 164 311 154 305 138 C298 118 292 104 288 92 C285 84 278 80 268 82 Z" fill="#d5dce5"/><path d="M206 174 C226 158 248 158 264 172 L284 172 C302 158 324 158 342 174 L342 190 L206 190 Z" fill="#8a97a8"/><text x="86" y="212" text-anchor="middle" class="sm">Large heart, both lungs hazy</text><text x="86" y="226" text-anchor="middle" class="sm">LV enlarged in 82%</text><text x="274" y="212" text-anchor="middle" class="sm">Heart often normal size, wet lungs</text><text x="274" y="226" text-anchor="middle" class="sm">Right upper zone worst in 9%</text></svg><figcaption>Drawings, not patient films. Typical patterns that overlap. The patient’s right is on your left. Use echo to decide.</figcaption></figure>
+    <ul>
+      <li><b>Septal rupture, 33 films:</b> enlarged LV 82%, pulmonary oedema 78%.</li>
+      <li><b>Acute MR:</b> oedema, often with a normal heart size because the chambers have had no time to stretch. In 131 patients with severe MR, 9% had oedema mainly in the right upper zone.</li>
+      <li><b>There is no diagnostic heart shape.</b> Either can show wet lungs with a normal heart size, so the film cannot separate them.</li>
+    </ul>
+    <p class="more">Sources: <a class="src" href="https://www.nejm.org/doi/abs/10.1056/NEJMra020228" target="_blank" rel="noopener">Septal rupture review, NEJM 2002</a> · <a class="src" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8714394/" target="_blank" rel="noopener">Papillary rupture with no murmur</a> · <a class="src" href="https://ajronline.org/doi/10.2214/ajr.131.4.571" target="_blank" rel="noopener">X-rays in septal rupture, AJR 1978</a> · <a class="src" href="https://serval.unil.ch/notice/serval:BIB_F3B0DE46D2D0" target="_blank" rel="noopener">Right upper zone oedema in MR, AJR</a> · <a class="src" href="https://pubs.rsna.org/doi/pdf/10.1148/radiographics.19.4.g99jl10965" target="_blank" rel="noopener">Mitral disease on X-ray, RadioGraphics 1999</a></p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">6</span> Managing an acute apical VSD</h3>
+    <p><b>Closing the hole is the definitive treatment.</b> The question is when. Call the cardiac surgeon, shock team and interventional cardiologist together as soon as you suspect it.</p>
+    <figure class="fig"><svg viewBox="0 0 360 318" role="img" aria-label="Pathway: suspected apical VSD, call teams and confirm, look for a second cause, then if shock is controlled wait beyond seven days, if refractory go to VA-ECMO with a vent and prompt repair"><rect x="50" y="4" width="260" height="38" rx="7" class="fr ln r"/><text x="180" y="20.5" text-anchor="middle" class="ti sm">Suspected apical VSD</text><text x="180" y="33.5" text-anchor="middle" class="sm">Surgeon + shock team + interventionist</text><line x1="180" y1="42" x2="180" y2="56" class="ln k th"/><path d="M176 52 L180 57 L184 52" class="ln k th"/><rect x="50" y="58" width="260" height="38" rx="7" class="fb ln b"/><text x="180" y="74.5" text-anchor="middle" class="ti sm">Confirm: 2D colour, CW Doppler</text><text x="180" y="87.5" text-anchor="middle" class="sm">Saturations. Check for LV clot and MR</text><line x1="180" y1="96" x2="180" y2="110" class="ln k th"/><path d="M176 106 L180 111 L184 106" class="ln k th"/><rect x="50" y="112" width="260" height="38" rx="7" class="fg ln g th"/><text x="180" y="128.5" text-anchor="middle" class="ti sm">Second cause?</text><text x="180" y="141.5" text-anchor="middle" class="sm">Bleeding, gut ischaemia, sepsis</text><line x1="180" y1="150" x2="180" y2="160" class="ln k th"/><line x1="88" y1="160" x2="272" y2="160" class="ln k th"/><line x1="88" y1="160" x2="88" y2="172" class="ln k th"/><path d="M84 168 L88 173 L92 168" class="ln k th"/><line x1="272" y1="160" x2="272" y2="172" class="ln k th"/><path d="M268 168 L272 173 L276 168" class="ln k th"/><rect x="4" y="174" width="168" height="50" rx="7" class="fb ln b"/><text x="88" y="190" text-anchor="middle" class="ti sm">Perfusion holding</text><text x="88" y="203" text-anchor="middle" class="sm">Lower afterload,</text><text x="88" y="216" text-anchor="middle" class="sm">early balloon pump</text><rect x="188" y="174" width="168" height="50" rx="7" class="fr ln r"/><text x="272" y="190" text-anchor="middle" class="ti sm">Refractory shock</text><text x="272" y="203" text-anchor="middle" class="sm">VA-ECMO with a vent plan,</text><text x="272" y="216" text-anchor="middle" class="sm">avoid Impella by default</text><line x1="88" y1="224" x2="88" y2="238" class="ln k th"/><path d="M84 234 L88 239 L92 234" class="ln k th"/><line x1="272" y1="224" x2="272" y2="238" class="ln k th"/><path d="M268 234 L272 239 L276 234" class="ln k th"/><rect x="4" y="240" width="168" height="38" rx="7" class="fb ln b"/><text x="88" y="256.5" text-anchor="middle" class="ti sm">Repair after 7 days</text><text x="88" y="269.5" text-anchor="middle" class="sm">if it stays stable</text><rect x="188" y="240" width="168" height="38" rx="7" class="fr ln r"/><text x="272" y="256.5" text-anchor="middle" class="ti sm">Repair promptly</text><text x="272" y="269.5" text-anchor="middle" class="sm">support as the bridge</text><path d="M88 278 L88 298 L272 298 L272 281" class="ln k th"/><path d="M268 286 L272 280 L276 286" class="ln k th"/><text x="180" y="313" text-anchor="middle" class="sm">Worse at any point: move to the right-hand side</text></svg><figcaption>Timing follows ESC 2023. The order of steps is clinical reasoning.</figcaption></figure>
+    <ol>
+      <li><b>Confirm</b> the hole and look for a second problem: MR, tamponade, LV clot, bleeding, gut ischaemia.</li>
+      <li><b>Lower the afterload if pressure allows.</b> Use the least vasopressor that keeps organs perfused. A higher MAP pushes more blood through the hole.</li>
+      <li><b>Pick the device by stage</b> (table below).</li>
+      <li><b>Coronary anatomy</b> should be known before repair.</li>
+      <li><b>Antiplatelets and anticoagulation:</b> agree a plan with the surgeon, cardiologist and ECMO team. A new stent, LV clot and planned surgery pull in different directions.</li>
+      <li><b>Repeat the echo</b> after any sudden drop. A small hole can enlarge.</li>
+    </ol>
+    <div class="tbl-wrap"><table>
+      <tr><th>Support</th><th>Best fit</th><th>Watch for</th></tr>
+      <tr><td><b>Balloon pump</b></td><td>Early, before deep shock. A 2026 review found lower 30-day deaths only at SCAI A or B (one small group, 55.6% v 6.7%)</td><td>Do not rely on it alone at SCAI D or E. Not with significant aortic regurgitation</td></tr>
+      <tr><td><b>VA-ECMO</b></td><td>Refractory shock, both ventricles failing, or poor lungs</td><td>Raises LV afterload: plan the vent. Bleeding and leg ischaemia</td></tr>
+      <tr><td><b>Impella</b></td><td>Selected patients in expert centres</td><td>Relative contraindication: reversed shunt, apical clot, inlet near friable muscle. The same review found every patient died when VA-ECMO was added after a percutaneous pump failed</td></tr>
+    </table></div>
+    <div class="subhead">When to operate</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Situation</th><th>Plan</th></tr>
+      <tr><td><b>Stable, or stabilised on support</b></td><td>ESC 2023: delay beyond 7 days if possible, so the edges can hold stitches</td></tr>
+      <tr><td><b>Refractory shock, or RV failure that persists</b></td><td>ESC 2023: operate promptly. Support can bridge to theatre</td></tr>
+      <tr><td><b>Dead gut or active bleeding</b></td><td>Usually comes first, and may rule out bypass or ECMO</td></tr>
+      <tr><td><b>Surgery too risky, or a leak after repair</b></td><td>Discuss device closure. Fresh, ragged edges hold a device poorly</td></tr>
+    </table></div>
+    <div class="subhead">The operations</div>
+    <figure class="fig"><svg viewBox="0 0 360 208" role="img" aria-label="Two operations. Apical amputation: a cut above the hole removes the dead apex. Infarct exclusion: a patch inside the left ventricle shuts off the hole and dead muscle."><text x="84" y="14" text-anchor="middle" class="ti sm">Apical amputation</text><text x="268" y="14" text-anchor="middle" class="ti sm">Infarct exclusion</text><path d="M22 30 C14 92 44 150 84 166 C126 150 156 92 146 30" class="fg ln g"/><path d="M36 30 C32 84 52 122 70 138 C76 110 76 60 74 30 Z" class="fb ln b th"/><path d="M90 30 C92 70 92 112 86 140 C116 128 136 86 132 30 Z" class="fr ln r th"/><text x="56" y="58" text-anchor="middle" class="ti sm">RV</text><text x="111" y="58" text-anchor="middle" class="ti sm">LV</text><path d="M96 122 L70 122" class="ln r"/><path d="M76 117 L69 122 L76 127" class="ln r"/><path d="M28 108 L142 108" class="ln k da"/><text x="148" y="105" text-anchor="start" class="sm">cut</text><path d="M202 30 C194 92 224 150 264 166 C306 150 336 92 326 30" class="fg ln g"/><path d="M216 30 C212 84 232 122 250 138 C256 110 256 60 254 30 Z" class="fb ln b th"/><path d="M270 30 C272 70 272 112 266 140 C296 128 316 86 312 30 Z" class="fr ln r th"/><text x="236" y="58" text-anchor="middle" class="ti sm">RV</text><text x="291" y="58" text-anchor="middle" class="ti sm">LV</text><path d="M276 122 L250 122" class="ln r"/><path d="M256 117 L249 122 L256 127" class="ln r"/><path d="M271 92 C284 96 296 104 303 114" class="ln k"/><line x1="303" y1="108" x2="327" y2="102" class="ax"/><text x="329" y="105" text-anchor="start" class="sm">patch</text><text x="84" y="186" text-anchor="middle" class="sm">Dead apex and hole removed</text><text x="84" y="200" text-anchor="middle" class="sm">ventricles closed over</text><text x="268" y="186" text-anchor="middle" class="sm">Patch inside the LV keeps</text><text x="268" y="200" text-anchor="middle" class="sm">blood away from the hole</text></svg><figcaption>Simplified. Red arrow: the leak through the apical septum.</figcaption></figure>
+    <p><b>Apical amputation (Daggett)</b> removes the dead apex with the hole. <b>Infarct exclusion (David)</b> sews a patch inside the LV to shut off the hole and dead muscle, used when the damage runs up the anterior septum.</p>
+    <p class="more">Sources: <a class="src" href="https://www.uniklinik-ulm.de/fileadmin/default/09_Sonstige/Klinische-Chemie/Downloads/ehad191_supplementary_data_ESC_Guideline_ACS_2023.pdf" target="_blank" rel="noopener">ESC 2023 supplement, Table S14</a> · <a class="src" href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000001309" target="_blank" rel="noopener">ACC/AHA 2025</a> · <a class="src" href="https://www.jacc.org/doi/10.1016/j.jacc.2024.01.041" target="_blank" rel="noopener">Mechanical complications, JACC 2024</a> · <a class="src" href="https://link.springer.com/article/10.1186/s13054-026-06339-5" target="_blank" rel="noopener">Devices in septal rupture, Crit Care 2026</a> · <a class="src" href="https://recintervcardiol.org/en/review-articles/role-of-mechanical-circulatory-support-in-mechanical-complications-of-acute-myocardial-infarction" target="_blank" rel="noopener">Devices in ruptures, review</a></p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">7</span> The evidence in numbers</h3>
+    <p><b>Read these with care.</b> All are observational. Patients who survive to late surgery were often less sick to begin with.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Study</th><th>Who</th><th>Deaths</th></tr>
+      <tr><td><b>Shock cohort, Crit Care 2025</b></td><td>138 patients in shock, 10 centres</td><td>In intensive care: no surgery 100%, surgery within 7 days 45%, after 7 days 27%</td></tr>
+      <tr><td><b>STS database</b></td><td>Surgical repairs in the US</td><td>54.1% within 7 days, 18.4% after</td></tr>
+      <tr><td><b>UK registry, Eur Heart J 2022</b></td><td>362 patients: 231 surgery, 131 device</td><td>In hospital: 44.2% surgery, 55.0% device. Long term not clearly different</td></tr>
+      <tr><td><b>Bridging review, JACC Interv 2021</b></td><td>Published cases on support</td><td>In hospital: VA-ECMO 29.2%, Impella 35.3%, balloon pump 52%. Not a fair comparison: published cases favour survivors</td></tr>
+      <tr><td><b>Support, then delayed surgery, 2022</b></td><td>27 selected patients</td><td>11% operative</td></tr>
+      <tr><td><b>Site of the hole, meta-analysis</b></td><td>Surgical repairs</td><td>Posterior worse than anterior or apical (odds ratio 1.73)</td></tr>
+      <tr><td><b>Device closure by site, 2025</b></td><td>11 patients, one centre without ECMO</td><td>7 of about 8 apical died. Far too small to guide choice</td></tr>
+    </table></div>
+    <p class="more">Sources: <a class="src" href="https://link.springer.com/article/10.1186/s13054-025-05321-x" target="_blank" rel="noopener">Shock cohort</a> · <a class="src" href="https://www.nature.com/articles/s41598-026-63330-4" target="_blank" rel="noopener">STS figures, quoted in Sci Rep 2026</a> · <a class="src" href="https://academic.oup.com/eurheartj/article/43/48/5020/6696034" target="_blank" rel="noopener">UK registry</a> · <a class="src" href="https://www.jacc.org/doi/10.1016/j.jcin.2021.02.046" target="_blank" rel="noopener">Bridging review</a> · <a class="src" href="https://www.mdpi.com/2077-0383/11/16/4728" target="_blank" rel="noopener">Delayed surgery review</a> · <a class="src" href="https://www.annalsthoracicsurgery.org/article/S0003-4975(20)31844-0/fulltext" target="_blank" rel="noopener">Meta-analysis by site</a> · <a class="src" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12550729/" target="_blank" rel="noopener">Device closure by site</a></p>
+    <p class="muted">Several papers were read as abstracts or extracts. Open the paper before quoting a figure.</p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">8</span> Teaching case — work it through</h3>
+    <div class="note"><b>Invented case.</b> The patient, story and numbers are made up for teaching. Decide on your answer before you open each one.</div>
+    <p><b>The start.</b> Anterior STEMI, late to hospital, stent to the LAD. Now on the unit on noradrenaline and adrenaline.</p>
+    <div class="tbl-wrap"><table style="min-width:0">
+      <tr><th colspan="1">Number</th><th>08:00</th><th>12:00</th></tr>
+      <tr><td><b>Lactate, mmol/L</b></td><td>3.2</td><td>8.6</td></tr>
+      <tr><td><b>SvO₂, % (PA catheter)</b></td><td>58</td><td>77</td></tr>
+      <tr><td><b>Adrenaline, µg/kg/min</b></td><td>0.15</td><td>0.10</td></tr>
+      <tr><td><b>Haemoglobin, g/L</b></td><td>118</td><td>96</td></tr>
+      <tr><td><b>CVP, mmHg</b></td><td>9</td><td>5</td></tr>
+    </table></div>
+    <details class="qa"><summary>1. SvO₂ is up and adrenaline is down. Is the patient better?</summary><p><b>No.</b> Lactate has nearly tripled. Recovery is SvO₂ rising while lactate <i>falls</i>. Both rising means a septal rupture until echo says otherwise, and the falling haemoglobin should have lowered SvO₂.</p></details>
+    <details class="qa"><summary>2. What do you do in the next 15 minutes?</summary><p>Call for senior help, the shock team and the cardiac surgeon. Echo with colour across the whole septum. Listen for a murmur; examine the groin, abdomen and legs. Repeat both gases, taking RA and PA samples together. Crossmatch blood.</p></details>
+    <details class="qa"><summary>3. LVOT VTI 15, RVOT VTI 14, TAPSE normal. VSD excluded?</summary><p><b>No, but a big one is unlikely.</b> The ratio is 0.9, so there is no large excess of lung flow. A small apical hole can still be there. A small hole should not produce a lactate of 8.6, so keep looking for a second cause.</p></details>
+    <details class="qa"><summary>4. 3D colour shows a mosaic patch at the apex. What now?</summary><p><b>Suspicious, not proven.</b> Zoom in with 2D colour, go off-axis and subcostal, and put continuous-wave Doppler through it. Time it to the ECG. Check for LV clot and look at the mitral valve. Ask for an expert read at once.</p></details>
+    <details class="qa"><summary>5. A small apical VSD is confirmed. Is that the whole answer?</summary><p><b>No.</b> Falling haemoglobin with a low CVP says bleeding until excluded, and gut ischaemia fits a high lactate with a high SvO₂. CT angiogram, chest to thigh. The scan here shows a retroperitoneal bleed from the access site.</p></details>
+    <details class="qa"><summary>6. Bleeding controlled, blood given, lactate still 8 on two drugs. Impella?</summary><p><b>Not by default.</b> It can reverse the shunt, and the apex may hold clot. This is now refractory shock with a repairable cause. Discuss VA-ECMO with a plan to vent the LV, and weigh the recent bleed. A balloon pump alone is unlikely to be enough at this stage.</p></details>
+    <details class="qa"><summary>7. Operate tonight, or wait a week?</summary><p>If support restores perfusion, waiting beyond 7 days gives firmer tissue. If shock stays refractory, operate promptly. Waiting without surgery ever following is not a plan: in the 2025 shock cohort nobody survived without closure.</p></details>
+    <div class="subhead">Take away</div>
+    <ul>
+      <li><b>SvO₂ up with lactate up is not recovery.</b></li>
+      <li><b>A normal VTI ratio excludes a big shunt, not a small hole.</b></li>
+      <li><b>Look at the apex on purpose.</b></li>
+      <li><b>Finding one cause does not end the search.</b></li>
+      <li><b>Call the surgeon on suspicion, not on proof.</b></li>
+    </ul>
+    <p class="muted">Matching flashcards are in the separate flashcards file.</p>
   </div>
 </section>
 
@@ -4324,6 +4519,37 @@ document.addEventListener('click',function(e){
   const b=e.target&&e.target.closest&&e.target.closest('[data-stm-act]'); if(!b)return; const k=b.getAttribute('data-stm-act').split(' ');
   const X=k[1]==='ex'?(k[0]==='eshunt'?{rd:'2.6',rv:'16',ld:'2.0',lv:'12',hr:'110',j:'3.0',sbp:'85'}:k[0]==='shunt'?{sa:'97',pa:'77',ra:'58',svc:'57'}:{l0:'3.1',l1:'4.4',h:'2',s0:'58',s1:'74',a:'4.6',b:'5.8',site:'pa',adr:'down'}):{};
   [].forEach.call(document.querySelectorAll('[data-'+k[0]+']'),function(x){x.value=X[x.getAttribute('data-'+k[0])]||'';}); stmSync();
+});
+/* Module 23: bedside check after a STEMI */
+function vsdCalc(v){
+  const has=function(){return [].some.call(arguments,function(k){return !!v[k];});}, out=[], N=function(c,t,x){out.push([c,t,x]);};
+  const hypo=has('lacup','lac8','ph','urine','cold'), ext=has('lac8','ph','vt'), clue=has('murmur','sudden','step','oed','rv')||(v.svo2&&has('lacup','lac8'));
+  const sign=hypo||ext||clue||has('jet','svo2','drugs2','map','hb','cvp','abdo','temp','adr');
+  if(!sign)return {notes:[],todo:[]};
+  if(v.jet)N('alarm','Treat as a septal rupture until excluded','Confirm with zoomed 2D colour and continuous-wave Doppler. Get an expert read now. Surgeon and shock team together (\u00a74, \u00a76).');
+  else if(clue)N(v.echo&&v.mv?'warn':'alarm',v.echo&&v.mv?'Rupture still possible':'Rupture not excluded',v.echo&&v.mv?'A first echo can miss an apical hole or a torn papillary muscle. If the picture persists, repeat with off-axis views or TOE.':'Echo now, with colour across the whole septum, apex included, and a look at the mitral valve (\u00a74, \u00a75).');
+  if(v.drugs2&&hypo)N('alarm','Fits the definition of refractory shock','Decide on mechanical support now with the shock team. Treat the cause at the same time (\u00a72, \u00a76).'+(ext?' At least one SCAI stage E marker or malignant rhythm is ticked.':''));
+  else if(ext)N('alarm','Severe shock marker present','Call the shock team now. Do not wait for a second drug to fail (\u00a72).');
+  else if(hypo||has('map','drugs2'))N('warn','Shock, not refractory on what is ticked','Treat the cause and recheck lactate and perfusion within the hour.');
+  if(v.svo2)N('warn','A high SvO\u2082 needs explaining','With a raised lactate it does not fit pump failure alone. Repeat the lactate and check the sample site, then shunt, gut or leg ischaemia, sepsis and vasodilation (\u00a73).');
+  if(has('hb','cvp'))N(v.hb?'alarm':'warn',v.hb&&v.cvp?'Bleeding until excluded':'Look for bleeding',(v.hb?'':'Low CVP can also mean vasodilation or too little fluid. ')+'Check the access site, flanks, abdomen, gut and chest. Crossmatch. CT angiogram if no source is clear.');
+  if(v.abdo)N('alarm','Exclude gut ischaemia','CT angiogram of the abdomen and an early surgical opinion. Do not wait for the lactate to rise further.');
+  if(v.temp)N('warn','Sepsis or vasodilation','Take cultures and give antibiotics early if infection is likely. Look for a source.');
+  if(v.adr&&has('lacup','lac8'))N('','Adrenaline can raise lactate','Accept this only after rupture, bleeding, gut ischaemia and sepsis are excluded.');
+  const T=[['team','Call the shock team'],['surg','Call the cardiac surgeon'],['echo','Colour echo of the whole septum, apex included'],['mv','Look at the mitral valve and papillary muscles'],['peri','Exclude a pericardial collection'],['clot','Look for LV clot, before any Impella'],['art','Confirm the culprit artery is open'],['sats','Take RA and PA (or neck-line) saturations together'],['ct','Exclude bleeding and gut ischaemia, by CT if in doubt'],['cult','Take cultures']];
+  return {notes:out,todo:T.filter(function(t){return !v[t[0]];}).map(function(t){return t[1];})};
+}
+function vsdSync(){
+  const o=document.getElementById('vsd-out'); if(!o)return; const v={};
+  [].forEach.call(document.querySelectorAll('[data-vsd]'),function(e){v[e.getAttribute('data-vsd')]=e.checked;});
+  const r=vsdCalc(v);
+  o.innerHTML=r.notes.length?r.notes.map(function(n){return '<div class="note '+n[0]+'"><b style="font-size:17px;line-height:1.35">'+n[1]+'</b><br>'+n[2]+'</div>';}).join('')+(r.todo.length?'<div class="subhead">Not ticked as done</div><ul>'+r.todo.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>':'<p><b>All checks ticked as done.</b> Recheck within the hour.</p>'):'<p class="muted">Advice appears here as you tick.</p>';
+}
+document.addEventListener('change',function(e){if(e.target&&e.target.getAttribute&&e.target.getAttribute('data-vsd'))vsdSync();});
+document.addEventListener('click',function(e){
+  const b=e.target&&e.target.closest&&e.target.closest('[data-vsd-act]'); if(!b)return;
+  const X=b.getAttribute('data-vsd-act')==='ex'?['drugs2','lacup','lac8','svo2','jet','hb','cvp','team','echo']:[];
+  [].forEach.call(document.querySelectorAll('[data-vsd]'),function(x){x.checked=X.indexOf(x.getAttribute('data-vsd'))>=0;}); vsdSync();
 });
 /*UI2-END*/
 function lcosVal(k){const e=document.getElementById(k); return e?e.value:'';}
