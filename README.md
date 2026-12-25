@@ -45,6 +45,7 @@ fully offline. Flashcard progress is stored in that browser's local storage.
 18. Drugs — adult doses, each row with its source
 19. MCS / Impella — device choice, Impella position, console, purge, haemolysis, weaning, arrest on a device, exit
 20. MIRACLE₂ — neurological risk after out-of-hospital arrest: calculator, limits, use with SCAI
+21. Shock, no PA line — cardiac output, SVR, CPO and right-heart indices from ABG, central VBG and echo; Impella or VA-ECMO lean
 
 Search covers every module. Each module opens with a section index.
 
