@@ -950,7 +950,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <div class="note warn"><b>Sepsis / mixed shock</b> — microcirculatory shunting means oxygen bypasses the tissues; SvO₂ looks normal or high while lactate climbs. Cardiogenic and septic shock can coexist after cardiotomy.</div>
       <div class="note warn"><b>Reduced demand masks low output</b> — sedation, neuromuscular blockade, hypothermia and mechanical ventilation all cut VO₂, lifting SvO₂ without any improvement in flow. A “normalising” SvO₂ after paralysis is not a haemodynamic win.</div>
       <div class="note warn"><b>Left-to-right shunt</b> — a post-infarct VSD oxygenates right-heart blood directly: a <b>step-up</b> in saturation from RA to PA with a high SvO₂ in a shocked patient. Look for it (§6) rather than being reassured.</div>
-      <div class="note warn"><b>On VA-ECMO</b> — the circuit, not the native heart, governs the returned saturation; a PA sample reflects the small native flow and the mixing cloud. Use circuit venous saturation and the targets in the ECMO module instead.</div>
+      <div class="note warn"><b>On VA-ECMO</b> — the circuit, not the native heart, governs the returned saturation; a PA sample reflects the small native flow and the mixing cloud. Use circuit venous saturation instead; what to do when it falls is Module 19 §15.</div>
       <div class="note warn"><b>Continuous oximetry drift</b> — fibreoptic PA catheters drift; <b>re-calibrate against a lab co-oximetry sample</b> before acting on an unexpected change, especially a reassuring one.</div>
     </div>
 
@@ -1314,7 +1314,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <div class="tile"><div class="t">Plasma-free Hb</div><div class="n">&lt;50</div><div class="u">mg/dL (haemolysis)</div></div>
       <div class="tile"><div class="t">ΔP / TMP</div><div class="n">trend</div><div class="u">rise = oxygenator clot</div></div>
     </div>
-    <div class="disc">Representative adult targets &amp; sizes — local ECMO protocol, ELSO guidance and device manuals govern.</div>
+    <div class="disc"><b>SvO₂ falling?</b> Causes and how to correct each: Module 19 §15. Representative adult targets &amp; sizes — local ECMO protocol, ELSO guidance and device manuals govern.</div>
   </div>
 
   <div class="panel sec">
@@ -3091,6 +3091,55 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <div class="note alarm"><b>Never P-0 or P-1 across the valve on ECMO.</b> With the aortic pressure held up by the circuit, a stopped or slow pump is an open tube filling the ventricle backwards.</div>
     <p class="more">Arrest on the pair: §11 · combined running problems: Module 06 §15</p>
     <p class="more">Sources: <a class="src" href="https://academic.oup.com/eurheartjsupp/article/23/Supplement_A/A23/6199265" target="_blank" rel="noopener">Møller, Eur Heart J Suppl 2021</a> · <a class="src" href="https://www.crtonline.org/Assets/4c92e2af-7a8d-4b61-a689-e6991ced9561/637486622785430000/quick-reference-and-troubleshooting-guide-impella-heart-pump-pdf" target="_blank" rel="noopener">Abiomed quick reference</a> · <a class="src" href="https://www.ovid.com/jnls/asaiojournal/fulltext/10.1097/mat.0000000000001680~impella-management-for-the-cardiac-intensivist" target="_blank" rel="noopener">ASAIO J, Impella for the intensivist</a> · <a class="src" href="https://www.heartrecovery.com/en-us/education/education-library/smartassist-faqs" target="_blank" rel="noopener">Abiomed SmartAssist FAQ</a> · <a class="src" href="https://jtd.amegroups.org/article/view/27719/html" target="_blank" rel="noopener">Cevasco, J Thorac Dis 2019</a> · <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/40681230/" target="_blank" rel="noopener">JACC Case Rep 2025</a></p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">15</span> SvO₂ falling on ECMO or an Impella CP — find the cause, then correct it</h3>
+    <p>A falling SvO₂ means delivery no longer meets demand, and it usually moves before the lactate. ELSO aims for <b>above 66%</b> on VA-ECMO, which is a delivery three times consumption. Act under 60%, or on a drop of about 10 points.</p>
+    <p><b>Where to read it.</b> On VA-ECMO use the drainage line, before the oxygenator; a pulmonary artery sample is unreliable because little blood crosses the lungs. On an Impella alone use the pulmonary artery catheter. On V-AV, oxygenated blood recirculates and reads falsely high.</p>
+    <!--FIG:svlevers--><figure class="fig"><svg viewBox="0 0 360 184" role="img" aria-label="Bar chart of calculated venous saturation: 38 percent if flow falls to 3 litres, 53 percent now, and the rise from transfusion, cooling, more flow, or flow and transfusion together"><text x="122.0" y="35.0" class="sm" text-anchor="end">Flow falls to 3 L/min</text><rect x="128" y="24" width="100.2" height="15" rx="2" class="fR"/><text x="222.2" y="36" text-anchor="end" class="ti sm" style="fill:#fff">38%</text><text x="122.0" y="57.0" class="sm" text-anchor="end">Now: 4 L/min, Hb 80</text><rect x="128" y="46" width="141.4" height="15" rx="2" class="fk"/><text x="263.4" y="58" text-anchor="end" class="ti sm" style="fill:#fff">53%</text><text x="122.0" y="79.0" class="sm" text-anchor="end">One unit: Hb 90</text><rect x="128" y="68" width="155.1" height="15" rx="2" class="fB"/><text x="277.1" y="80" text-anchor="end" class="ti sm" style="fill:#fff">59%</text><text x="122.0" y="101.0" class="sm" text-anchor="end">Cool by 2 °C</text><rect x="128" y="90" width="166.1" height="15" rx="2" class="fB"/><text x="288.1" y="102" text-anchor="end" class="ti sm" style="fill:#fff">63%</text><text x="122.0" y="123.0" class="sm" text-anchor="end">Hb 100</text><rect x="128" y="112" width="166.1" height="15" rx="2" class="fB"/><text x="288.1" y="124" text-anchor="end" class="ti sm" style="fill:#fff">63%</text><text x="122.0" y="145.0" class="sm" text-anchor="end">Flow 5 L/min</text><rect x="128" y="134" width="166.1" height="15" rx="2" class="fB"/><text x="288.1" y="146" text-anchor="end" class="ti sm" style="fill:#fff">63%</text><text x="122.0" y="167.0" class="sm" text-anchor="end">Flow 5 and Hb 100</text><rect x="128" y="156" width="185.9" height="15" rx="2" class="fB"/><text x="307.9" y="168" text-anchor="end" class="ti sm" style="fill:#fff">70%</text><line x1="302.9" y1="18.0" x2="302.9" y2="178.0" class="ln g th da"/><text x="302.9" y="12.0" class="sm" text-anchor="middle">target 66%</text><line x1="128.0" y1="18.0" x2="128.0" y2="178.0" class="ax"/></svg><figcaption>Calculated for an oxygen consumption of 200 mL/min and arterial saturation of 100%. Losing 1 L/min costs more than any single fix wins back, so restore flow first; then combine levers.</figcaption></figure><!--/FIG:svlevers-->
+    <div class="subhead">First ten minutes</div>
+    <ol class="steps">
+      <li><b>Confirm:</b> laboratory SvO₂, arterial gas, lactate, haemoglobin.</li>
+      <li><b>Buy time:</b> ventilator FiO₂ up, deepen sedation, stop shivering.</li>
+      <li><b>Flow:</b> ECMO flow and access pressure; Impella flow and alarms.</li>
+      <li><b>Bleeding:</b> drains, groins, abdomen.</li>
+      <li><b>Echo:</b> tamponade, right ventricle, LV size, inlet depth.</li>
+    </ol>
+    <div class="subhead">Impella CP alone — which problem is it?</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Impella flow and pressures</th><th>Likely cause</th></tr>
+      <tr><td><b>Low flow, CVP low</b></td><td>Empty or bleeding</td></tr>
+      <tr><td><b>Low flow, CVP high</b>, PA diastolic low or normal</td><td>Right ventricular failure or tamponade</td></tr>
+      <tr><td><b>Low flow, PA diastolic high</b></td><td>Displaced pump, pump clot, or a mean pressure too high for the speed</td></tr>
+      <tr><td><b>Good flow, PA diastolic high</b></td><td>The CP is too small for this heart</td></tr>
+      <tr><td><b>Good flow, normal pressures</b></td><td>Haemoglobin, arterial oxygen or demand. New hypoxia: a shunt through a patent foramen ovale</td></tr>
+    </table></div>
+    <div class="note warn"><b>Do not turn the pump up first.</b> With an empty LV, a failing right ventricle or a displaced inlet, more speed means more suction, more haemolysis and less flow.</div>
+    <div class="subhead">How to correct it</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Cause</th><th>Correct it</th><th>Working when · if not</th></tr>
+      <tr><td><b>ECMO flow: drainage-limited</b><br>chatter, very negative access pressure</td><td>Turn the speed <b>down</b> until the chatter stops. Give 250 mL (blood if the haemoglobin is low). Then bring the speed back up. Exclude tamponade, tension pneumothorax and a tight abdomen; check for a kink; reposition the cannula on echo</td><td>Flow back with a calm line. If not: a second drainage cannula (Module 06 §12)</td></tr>
+      <tr><td><b>ECMO flow: return-limited</b><br>high pressure after the pump, ΔP unchanged</td><td>Look for a kink or clamp. If the mean pressure is above target, cut the vasoconstrictor first, then add a vasodilator</td><td>Flow rises at the same speed. If ΔP has risen it is the oxygenator (Module 07 §3)</td></tr>
+      <tr><td><b>Empty or bleeding</b></td><td>250 mL at a time, blood products if bleeding; correct clotting; call the surgeon (Module 11 §4)</td><td>Impella flow up, suction gone. No response to two boluses: stop filling, re-echo</td></tr>
+      <tr><td><b>Tamponade</b></td><td>Surgeon now; re-open. Volume only as a bridge (Module 11 §3)</td><td>Flow returns at once</td></tr>
+      <tr><td><b>Right ventricular failure</b> on the CP</td><td>Drop the CP one or two levels until suction clears. Inhaled nitric oxide 20 ppm; vasopressin 0.02–0.04 U/min; milrinone 0.25 µg/kg/min without a bolus; normal PaCO₂ and pH, low PEEP; pace for AV synchrony. No fluid if the CVP is high</td><td>CVP falls and Impella flow rises. If not within an hour or two: right-sided support or VA-ECMO (§9)</td></tr>
+      <tr><td><b>Displaced pump</b></td><td>P-2, reposition under echo to 3.5 cm, then back to the previous level (§3)</td><td>Pulsatile motor current, jet above the valve</td></tr>
+      <tr><td><b>Pump clot</b><br>rising purge pressure and motor current</td><td>Check the purge and anticoagulation (§6); plan an exchange</td><td>Do not wait for it to stop</td></tr>
+      <tr><td><b>CP too small</b></td><td>Up to P-8 or P-9 if there is no suction; add an inotrope</td><td>PA diastolic falls. If not: Impella 5.5 or VA-ECMO</td></tr>
+      <tr><td><b>LV distended on ECMO</b></td><td>P-2 → P-3 → P-4, echo at each step (§14)</td><td>Smaller LV, less smoke, drier lungs</td></tr>
+      <tr><td><b>Low haemoglobin</b></td><td>Transfuse one unit at a time. If flow cannot go up, a target nearer 100 g/L is reasonable while the SvO₂ stays low. Look for haemolysis (§7) and bleeding</td><td>About 5 points of SvO₂ per unit in the example above</td></tr>
+      <tr><td><b>Low arterial oxygen</b></td><td><b>Post-oxygenator gas poor:</b> check the gas supply, FdO₂ 1.0, then exchange (Module 07 §3). <b>Post-oxygenator good, right radial poor:</b> treat the lungs, raise ECMO flow, then V-AV (Module 06 §11)</td><td>Right radial saturation 90% or more. Extra sweep does not help</td></tr>
+      <tr><td><b>High demand</b></td><td>Sedation and pain relief; paralyse if shivering; treat seizures and sepsis. Cool a fever: oxygen use falls about 10% per °C, but surface cooling that causes shivering <b>raises</b> it by about half</td><td>SvO₂ rises within the hour with no change in flow</td></tr>
+      <tr><td><b>Dropped during an ECMO wean</b></td><td>Put the flow back to the last good level. Re-echo both ventricles</td><td>Fix the reason before trying again (Module 06 §7)</td></tr>
+    </table></div>
+    <p><b>Order when several apply:</b> restore flow, then haemoglobin, then cut demand. Change one thing, repeat the SvO₂ in 15–30 minutes and the lactate in 1–2 hours.</p>
+    <div class="subhead">On ECMO with the CP as a vent</div>
+    <p>The ECMO is the main lever. The CP draws on the same blood, so turning it up unloads the LV but adds little total flow. A small LV or suction means turn it <b>down</b>, never below P-2.</p>
+    <div class="note alarm"><b>Escalate now:</b> SvO₂ under 50% twice; lactate up by half over two readings; VIS above 30, or above 20 with a cardiac index of 2.2 or less; possible tamponade.</div>
+    <div class="note"><b>A normal SvO₂ does not clear the patient.</b> Sepsis, dead gut or limb, deep sedation and hypothermia all hold it up. Read it with the lactate and the CO₂ gap (Module 14 §5). Do not chase it above about 75%.</div>
+    <p class="muted">The SvO₂ target, escalation triggers and cooling figures are sourced. The pressure table, haemoglobin target and time limits are clinical reasoning, not a published algorithm; your device team's protocol comes first.</p>
+    <p class="more">Sources: <a class="src" href="https://www.ovid.com/jnls/asaiojournal/fulltext/10.1097/mat.0000000000001510~elso-interim-guidelines-for-venoarterial-extracorporeal" target="_blank" rel="noopener">ELSO adult VA-ECMO guideline 2021</a> · <a class="src" href="https://www.mdpi.com/2227-9059/13/9/2198" target="_blank" rel="noopener">Impella after DanGer, Biomedicines 2025</a> · <a class="src" href="https://www.crtonline.org/Assets/4c92e2af-7a8d-4b61-a689-e6991ced9561/637486622785430000/quick-reference-and-troubleshooting-guide-impella-heart-pump-pdf" target="_blank" rel="noopener">Abiomed quick reference</a> · <a class="src" href="https://ccforum.biomedcentral.com/articles/10.1186/cc13773" target="_blank" rel="noopener">Fever in ICU, Crit Care 2014</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3494806" target="_blank" rel="noopener">Surface cooling and shivering</a></p>
   </div>
 </section>
 
