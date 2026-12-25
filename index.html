@@ -197,7 +197,7 @@ tr:last-child td{border-bottom:none}
 .cv-range{font-family:var(--mono); font-size:12px}
 .cv-range.ok{color:var(--go)} .cv-range.warn{color:var(--warn)} .cv-range.alarm{color:var(--alarm)}
 #m-conv .unit{text-transform:none}
-.dv-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; margin-top:12px}
+#m-deriv .panel{scroll-margin-top:112px} #m-nop .unit{text-transform:none} #nop-out .note{margin-top:12px} .dv-need{margin:14px 0 0; padding:0; list-style:none; font-size:14.5px} .dv-need li{padding:9px 0; border-top:1px solid var(--line)} .dv-need span{color:var(--muted)} .dv-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:10px; margin-top:12px}
 .dv-card{background:var(--panel-2,var(--panel)); border:1px solid var(--line); border-radius:10px; padding:10px 12px}
 .dv-card .k{font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
 .dv-card .v{font-family:var(--mono); font-size:22px; font-weight:600; margin-top:2px}
@@ -413,7 +413,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
   <button data-m="abg"><span class="k">14</span>ABG / Acid–Base</button>
   <button data-m="conv"><span class="k">15</span>Dose Converter</button>
   <button data-m="deriv"><span class="k">16</span>Derived Values</button>
-  <button data-m="vis"><span class="k">17</span>VIS Trend</button><button data-m="drugs"><span class="k">18</span>Drugs</button><button data-m="mcs"><span class="k">19</span>MCS / Impella</button><button data-m="mir"><span class="k">20</span>MIRACLE₂</button>
+  <button data-m="vis"><span class="k">17</span>VIS Trend</button><button data-m="drugs"><span class="k">18</span>Drugs</button><button data-m="mcs"><span class="k">19</span>MCS / Impella</button><button data-m="mir"><span class="k">20</span>MIRACLE₂</button><button data-m="nop"><span class="k">21</span>Shock, no PA line</button>
 </nav>
 <div class="wrap" data-static="1">
 
@@ -2623,12 +2623,14 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
         <div class="field"><label>SvO₂ <span class="unit">%</span></label><input id="dv-svo2" inputmode="decimal" placeholder="—"></div>
         <div class="field"><label>PaO₂ <span class="unit">mmHg (optional)</span></label><input id="dv-pao2" inputmode="decimal" placeholder="—"></div>
       </div>
-      <div class="cv-meta"><button class="btn" id="dv-clear">Clear</button><button class="btn" id="dv-example">Load example</button></div>
+      <div class="cv-meta"><button class="btn" id="dv-clear">Clear</button><button class="btn" id="dv-example">Load example</button><button class="btn" id="dv-lcos">Copy from tab 1</button></div>
+      <p class="hint" id="dv-msg" role="status">Most results need a cardiac output, or a cardiac index with weight and height. No PA catheter? Estimate one in Module 21.</p>
     </div>
     <div class="panel">
-      <h3>Derived <span class="tag" id="dv-count">23 of 23</span></h3>
-      <div class="dv-grid" id="dv-out"><div class="dv-card ok"><div class="k">BSA</div><div class="v">1.96</div><div class="u">m²</div><div class="r">normal 1.6–2.2</div></div><div class="dv-card lo"><div class="k">Cardiac output</div><div class="v">3.72</div><div class="u">L/min</div><div class="r">normal 4–8</div></div><div class="dv-card lo"><div class="k">Cardiac index</div><div class="v">1.90</div><div class="u">L/min/m²</div><div class="r">normal 2.5–4</div></div><div class="dv-card lo"><div class="k">Stroke volume</div><div class="v">39</div><div class="u">mL</div><div class="r">normal ≥ 60</div></div><div class="dv-card lo"><div class="k">Stroke volume index</div><div class="v">20</div><div class="u">mL/m²</div><div class="r">normal 33–47</div></div><div class="dv-card ok"><div class="k">SVR</div><div class="v">1098</div><div class="u">dyn·s·cm⁻⁵</div><div class="r">normal ≥ 800</div></div><div class="dv-card ok"><div class="k">SVRI</div><div class="v">2147</div><div class="u">dyn·s·cm⁻⁵·m²</div><div class="r">normal ≥ 1970</div></div><div class="dv-card ok"><div class="k">PVR</div><div class="v">215</div><div class="u">dyn·s·cm⁻⁵</div><div class="r">normal ≥ 20</div></div><div class="dv-card hi"><div class="k">PVR (Wood units)</div><div class="v">2.69</div><div class="u">WU</div><div class="r">normal 0.25–1.6</div></div><div class="dv-card ok"><div class="k">PVRI</div><div class="v">421</div><div class="u">dyn·s·cm⁻⁵·m²</div><div class="r">normal ≥ 255</div></div><div class="dv-card hi"><div class="k">Mean PAP</div><div class="v">30</div><div class="u">mmHg</div><div class="r">normal 10–20</div></div><div class="dv-card ok"><div class="k">TPG</div><div class="v">10</div><div class="u">mmHg</div><div class="r">normal 0–12</div></div><div class="dv-card ok"><div class="k">DPG</div><div class="v">4</div><div class="u">mmHg</div><div class="r">normal -5–7</div></div><div class="dv-card ok"><div class="k">PAPi</div><div class="v">1.29</div><div class="u"></div><div class="r">normal ≥ 1</div></div><div class="dv-card lo"><div class="k">Cardiac power output</div><div class="v">0.54</div><div class="u">W</div><div class="r">normal ≥ 0.6</div></div><div class="dv-card lo"><div class="k">Cardiac power index</div><div class="v">0.27</div><div class="u">W/m²</div><div class="r">normal ≥ 0.4</div></div><div class="dv-card lo"><div class="k">LVSWI</div><div class="v">12</div><div class="u">g·m/m²</div><div class="r">normal 50–62</div></div><div class="dv-card lo"><div class="k">RVSWI</div><div class="v">4.4</div><div class="u">g·m/m²</div><div class="r">normal 5–10</div></div><div class="dv-card lo"><div class="k">Coronary perfusion pressure</div><div class="v">32</div><div class="u">mmHg</div><div class="r">normal ≥ 60</div></div><div class="dv-card lo"><div class="k">CaO₂</div><div class="v">12.3</div><div class="u">mL/dL</div><div class="r">normal 16–22</div></div><div class="dv-card lo"><div class="k">DO₂I</div><div class="v">235</div><div class="u">mL/min/m²</div><div class="r">normal ≥ 520</div></div><div class="dv-card lo"><div class="k">VO₂I</div><div class="v">109</div><div class="u">mL/min/m²</div><div class="r">normal ≥ 110</div></div><div class="dv-card hi"><div class="k">O₂ extraction ratio</div><div class="v">46</div><div class="u">%</div><div class="r">normal 22–30</div></div></div>
-      <p class="hint">Green = within normal range · amber = below · red = above. Grey = not enough inputs. Ranges are typical adult resting values; interpret in context (post-cardiotomy, on support, on drugs).</p>
+      <h3>Derived <span class="tag" id="dv-count">0 of 23</span></h3>
+      <div class="dv-grid" id="dv-out"></div>
+      <ul class="dv-need" id="dv-need"></ul>
+      <p class="hint">Green = within normal range · amber = below · red = above. Ranges are typical adult resting values; interpret in context (post-cardiotomy, on support, on drugs).</p>
     </div>
   </div>
   <div class="panel sec">
@@ -3144,7 +3146,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
 
   <div class="panel sec">
     <h3><span class="secnum">16</span> ECMO or Impella — choosing, and what the scores can and cannot do</h3>
-    <div class="note alarm"><b>No validated score found picks the device.</b> The published scores estimate the chance of death, mostly in patients who already had that device. Choose on physiology, then use a score to frame risk.</div>
+    <div class="note alarm"><b>No validated score found picks the device.</b> The published scores estimate the chance of death, mostly in patients who already had that device. Choose on physiology, then use a score to frame risk. No PA catheter: estimate the numbers in Module 21.</div>
     <div class="subhead">Choose on physiology</div>
     <div class="tbl-wrap"><table>
       <tr><th>Leans to Impella</th><th>Leans to VA-ECMO</th></tr>
@@ -3444,8 +3446,117 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
   </div>
 </section>
 
+<section class="module" id="m-nop">
+  <div class="eyebrow">Module 21 · bedside estimate</div>
+  <h2>Cardiogenic shock numbers without a PA catheter</h2>
+  <p class="lead">Estimates cardiac output, SVR, cardiac power and right-heart indices from an arterial gas, a central venous gas and a few echo measurements, then shows whether the picture leans to Impella or VA-ECMO.</p>
+  <div class="note alarm"><b>These are estimates, not measurements.</b> Use them to start the shock-team conversation and to follow a trend. They do not choose the device on their own (§5).</div>
 
+  <div class="grid g2">
+  <div class="panel sec">
+    <h3><span class="secnum">1</span> Enter what you have</h3>
+    <div class="subhead">Patient</div>
+    <div class="fieldgrid">
+      <div class="field"><label for="nop-wt">Weight <span class="unit">kg</span></label><input id="nop-wt" data-nop="wt" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="nop-ht">Height <span class="unit">cm, optional</span></label><input id="nop-ht" data-nop="ht" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="nop-hr">Heart rate <span class="unit">/min</span></label><input id="nop-hr" data-nop="hr" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="nop-map">MAP <span class="unit">mmHg</span></label><input id="nop-map" data-nop="map" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="nop-cvp">CVP <span class="unit">mmHg</span></label><input id="nop-cvp" data-nop="cvp" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="nop-dev">Support now</label><select id="nop-dev" data-nop="dev"><option value="">None or IABP</option><option value="imp">Impella</option><option value="ecmo">VA-ECMO</option></select></div>
+    </div>
+    <div class="subhead">Gases, taken together</div>
+    <div class="fieldgrid">
+      <div class="field"><label for="nop-hb">Hb <span class="unit">g/L</span></label><input id="nop-hb" data-nop="hb" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="nop-sa">SaO₂ <span class="unit">% (ABG)</span></label><input id="nop-sa" data-nop="sa" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="nop-sv">ScvO₂ <span class="unit">% (VBG)</span></label><input id="nop-sv" data-nop="sv" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="nop-src">VBG taken from</label><select id="nop-src" data-nop="src"><option value="">SVC (neck) line</option><option value="fem">Femoral line</option><option value="per">Peripheral vein</option></select></div>
+      <div class="field"><label for="nop-pa">PaCO₂ <span class="unit">kPa</span></label><input id="nop-pa" data-nop="pa" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="nop-pv">Venous PCO₂ <span class="unit">kPa</span></label><input id="nop-pv" data-nop="pv" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="nop-lac">Lactate <span class="unit">mmol/L</span></label><input id="nop-lac" data-nop="lac" type="text" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="subhead">Echo</div>
+    <div class="fieldgrid">
+      <div class="field"><label for="nop-d">LVOT diameter <span class="unit">cm</span></label><input id="nop-d" data-nop="d" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="nop-vti">LVOT VTI <span class="unit">cm</span></label><input id="nop-vti" data-nop="vti" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="nop-ef">LVEF <span class="unit">%</span></label><input id="nop-ef" data-nop="ef" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="nop-tapse">TAPSE <span class="unit">mm</span></label><input id="nop-tapse" data-nop="tapse" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="nop-tr">Peak TR velocity <span class="unit">m/s</span></label><input id="nop-tr" data-nop="tr" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="nop-pr">End-diastolic PR velocity <span class="unit">m/s</span></label><input id="nop-pr" data-nop="pr" type="text" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="subhead">Bedside checks</div>
+    <div class="fieldgrid">
+      <div class="field"><label for="nop-rv">Right ventricle by eye</label><select id="nop-rv" data-nop="rv"><option value="">Not seen</option><option value="ok">Coping</option><option value="bad">Severely impaired</option></select></div>
+      <div class="field"><label for="nop-lung">Lungs oxygenating?</label><select id="nop-lung" data-nop="lung"><option value="">Not entered</option><option value="ok">Yes</option><option value="bad">No, severe hypoxaemia</option></select></div>
+      <div class="field"><label for="nop-valve">LV clot, mechanical aortic valve, or significant AR?</label><select id="nop-valve" data-nop="valve"><option value="">Not checked</option><option value="ok">None of these</option><option value="clot">Clot or mechanical valve</option><option value="ar">Significant AR</option></select></div>
+      <div class="field"><label for="nop-arr">Arrest, or VT/VF that will not settle?</label><select id="nop-arr" data-nop="arr"><option value="">No</option><option value="yes">Yes</option></select></div>
+    </div>
+    <div class="cv-meta"><button type="button" class="btn" data-nop-act="lcos">Copy from tab 1</button><button type="button" class="btn" data-nop-act="ex">Load example</button><button type="button" class="btn" data-nop-act="clear">Clear</button></div>
+    <p class="hint" id="nop-msg" role="status">Not saved on this device. The quickest useful set: weight, heart rate, MAP, CVP, Hb, SaO₂ and ScvO₂.</p>
+  </div>
 
+  <div class="panel sec">
+    <h3><span class="secnum">2</span> Results</h3>
+    <div id="nop-out"><p class="muted">Results appear here as you type.</p></div>
+  </div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">3</span> Cardiac output from an ABG and a central VBG</h3>
+    <p><b>MAP and CVP cannot give a cardiac output.</b> They give SVR once the output is known. The two gases supply the missing piece: how much oxygen the body removed from each litre of blood.</p>
+    <figure class="fig"><svg viewBox="0 0 360 214" role="img" aria-label="An arterial and central venous gas with an assumed oxygen use, or echo stroke volume and heart rate, give cardiac output. Cardiac output with MAP and CVP then gives SVR and cardiac power output"><rect x="6" y="6" width="166" height="40" rx="8" class="fb ln b"/><text x="89.0" y="23" text-anchor="middle" class="ti sm">ABG + central VBG</text><text x="89.0" y="37" text-anchor="middle" class="sm">with Hb and assumed VO₂</text><rect x="188" y="6" width="166" height="40" rx="8" class="fb ln b"/><text x="271.0" y="23" text-anchor="middle" class="ti sm">Echo: LVOT size, VTI</text><text x="271.0" y="37" text-anchor="middle" class="sm">× heart rate (preferred)</text><line x1="89" y1="46" x2="140" y2="84" class="ln k"/><path d="M136 79 L140 85 L144 79" class="ln k" fill="none"/><line x1="271" y1="46" x2="220" y2="84" class="ln k"/><path d="M216 79 L220 85 L224 79" class="ln k" fill="none"/><rect x="105" y="87" width="150" height="40" rx="8" class="fr ln r"/><text x="180.0" y="104" text-anchor="middle" class="ti sm">Cardiac output</text><text x="180.0" y="118" text-anchor="middle" class="sm">litres per minute</text><line x1="140" y1="127" x2="89" y2="163" class="ln k"/><path d="M85 160 L89 166 L93 160" class="ln k" fill="none"/><line x1="220" y1="127" x2="271" y2="163" class="ln k"/><path d="M267 160 L271 166 L275 160" class="ln k" fill="none"/><rect x="6" y="168" width="166" height="40" rx="8" class="fb ln k"/><text x="89.0" y="185" text-anchor="middle" class="ti sm">SVR</text><text x="89.0" y="199" text-anchor="middle" class="sm">add MAP and CVP</text><rect x="188" y="168" width="166" height="40" rx="8" class="fb ln k"/><text x="271.0" y="185" text-anchor="middle" class="ti sm">Cardiac power output</text><text x="271.0" y="199" text-anchor="middle" class="sm">add MAP</text></svg><figcaption>Everything hangs on the cardiac output. MAP and CVP come in only at the second step.</figcaption></figure>
+    <ol>
+      <li><b>Oxygen use (VO₂)</b> is assumed: 125 mL/min/m² with a height, or about 3 mL/kg/min without one.</li>
+      <li><b>Oxygen removed per litre</b> = 1.34 × Hb (g/L) × (SaO₂ − ScvO₂) ÷ 100</li>
+      <li><b>CO</b> = VO₂ ÷ oxygen removed per litre</li>
+      <li><b>SVR</b> = (MAP − CVP) × 80 ÷ CO</li>
+      <li><b>Cardiac power output</b> = MAP × CO ÷ 451</li>
+    </ol>
+    <div class="note"><b>Worked example.</b> 80 kg, Hb 100 g/L, SaO₂ 98%, ScvO₂ 50%, MAP 60, CVP 14.<br>VO₂ = 240 mL/min. Oxygen removed = 1.34 × 100 × 0.48 = 64 mL/L.<br><b>CO = 240 ÷ 64 = 3.7 L/min.</b> SVR = 46 × 80 ÷ 3.7 = about 990. CPO = 60 × 3.7 ÷ 451 = 0.50 W.</div>
+    <div class="subhead">What makes it wrong</div>
+    <ul>
+      <li><b>VO₂ is a guess.</b> Sedation, paralysis and cooling lower it, so the true output is <i>lower</i> than shown. Fever, shivering and agitation raise it, so the true output is <i>higher</i>.</li>
+      <li><b>The sample site.</b> It needs the tip in the SVC or right atrium. In shock ScvO₂ often reads above true mixed venous, which makes the output look better than it is. A femoral sample is less reliable still. A peripheral vein cannot be used.</li>
+      <li><b>Timing.</b> Take both gases within minutes of each other, with steady drugs and ventilation.</li>
+      <li><b>VA-ECMO.</b> The method does not apply: the circuit changes both saturations.</li>
+      <li><b>A shunt.</b> A ventricular septal rupture raises right-sided saturation and invalidates it.</li>
+    </ul>
+    <p><b>CO₂ gap as a cross-check.</b> Venous PCO₂ minus PaCO₂ above 0.8 kPa (6 mmHg) points to low flow even when ScvO₂ looks normal (Module 14).</p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">4</span> Where each number comes from</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Number</th><th>How it is estimated</th><th>Worry when</th></tr>
+      <tr><td><b>Stroke volume</b></td><td>0.785 × LVOT diameter² × VTI</td><td>SV index under 35 mL/m²; VTI under 16 cm</td></tr>
+      <tr><td><b>Cardiac output</b></td><td>Stroke volume × heart rate, or the two gases (§3)</td><td>Index 2.2 L/min/m² or less</td></tr>
+      <tr><td><b>Cardiac power output</b></td><td>MAP × CO ÷ 451</td><td>Under 0.6 W</td></tr>
+      <tr><td><b>PASP</b></td><td>4 × TR velocity² + CVP</td><td>Read with TAPSE</td></tr>
+      <tr><td><b>PADP</b></td><td>4 × end-diastolic PR velocity² + CVP</td><td>Needed for echo PAPi</td></tr>
+      <tr><td><b>Echo PAPi</b></td><td>(PASP − PADP) ÷ CVP</td><td>2.1 or less</td></tr>
+      <tr><td><b>Short PAPi</b></td><td>4 × TR velocity² ÷ CVP, when PR cannot be seen</td><td>3.1 or less</td></tr>
+      <tr><td><b>TAPSE ÷ PASP</b></td><td>RV shortening against its load</td><td>Under 0.55 abnormal; 0.4 or less suggests the RV is uncoupled from its load</td></tr>
+    </table></div>
+    <p><b>Echo PAPi cut-offs are higher than catheter ones.</b> An echo value of 2.1 matched a catheter value of 1.85. Do not apply the catheter limit of 1.0 here (Module 04).</p>
+    <p><b>Echo traps.</b> LVOT diameter is squared, so 1.8 cm read as 2.0 cm inflates output by 23%. Outflow obstruction or SAM makes the LVOT VTI unusable (Module 10). Average several beats in AF. Severe TR makes the TR velocity under-read PASP.</p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">5</span> How far to trust it, and when to float the catheter</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Estimate against a PA catheter</th><th>Agreement</th></tr>
+      <tr><td>Echo cardiac index</td><td>Good: r 0.88</td></tr>
+      <tr><td>Echo cardiac power output</td><td>Good: r 0.82</td></tr>
+      <tr><td>Echo PAPi</td><td>Fair: r 0.67, best when the value is low</td></tr>
+      <tr><td>Echo wedge pressure</td><td>Poor: r 0.34, so it is not calculated here</td></tr>
+      <tr><td>Cardiac index with an assumed VO₂</td><td>Weak in cardiogenic shock: r 0.34 against thermodilution</td></tr>
+    </table></div>
+    <p>The echo figures come from 101 patients with heart-failure shock at one centre, not from patients after cardiac surgery. In over 15,000 catheter studies the assumed-VO₂ output differed from thermodilution by more than 20% in over a third. <b>If the echo and gas outputs disagree, trust the echo more, then recheck both.</b></p>
+    <div class="note warn"><b>Float the catheter when the answer changes the device:</b> right ventricle in doubt, vasoplegia mixed with pump failure, echo and gases disagreeing, no response to treatment, or once a device is in and needs titrating. Do not delay support in a crashing patient to place one.</div>
+    <p><b>Right ventricle signs used:</b> TAPSE under 14 mm, CVP 20 or more, low echo PAPi, and TAPSE ÷ PASP 0.4 or less. Two or more, or severe impairment by eye, counts as failing. TAPSE often falls after cardiac surgery even when the right ventricle is coping, so look at the whole ventricle.</p>
+    <p>The lean in §2 applies the physiology table in Module 19 §16 to your numbers, with LVEF under 45% (the DanGer Shock entry limit) taken as LV failure. It is <b>not a validated score</b>. The 25% band on the gas output is a chosen margin for the VO₂ guess, not a confidence interval.</p>
+    <p class="more">Sources: <a class="src" href="https://academic.oup.com/ehjacc/article/13/9/646/7714818" target="_blank" rel="noopener">Echo v catheter in shock, EHJ Acute CVC 2024</a> · <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/32828777" target="_blank" rel="noopener">Echo cut-offs and mortality, Mayo CICU</a> · <a class="src" href="https://jamanetwork.com/journals/jamacardiology/fullarticle/2652883" target="_blank" rel="noopener">Assumed Fick v thermodilution, JAMA Cardiol 2017</a> · <a class="src" href="https://onlinejcf.com/article/S1071-9164(25)00757-2/abstract" target="_blank" rel="noopener">The same in cardiogenic shock (abstract)</a> · <a class="src" href="https://onlinejase.com/article/S0894-7317(25)00037-9/fulltext" target="_blank" rel="noopener">ASE right heart guideline 2025</a> · <a class="src" href="https://academic.oup.com/ejcts/article/68/3/ezaf296/8277356" target="_blank" rel="noopener">EACTS consensus 2025 (TAPSE and CVP limits)</a></p>
+  </div>
+</section>
 
 <!-- ============ MODULE 13 : FLASHCARDS ============ -->
 
@@ -3625,16 +3736,36 @@ function patText(t,restored){
   const s=d.getDate()+' '+M[d.getMonth()]+', '+p(d.getHours())+':'+p(d.getMinutes());
   return (restored&&Date.now()-t>216e5)?'Restored inputs last changed '+s+' \u2014 check they are for the current patient':'Inputs saved on this device \u00b7 last changed '+s;
 }
-function sumSync(){
-  let bar=document.getElementById('sumbar');
-  const on=document.querySelector('section.module.on'), ph=on&&on.querySelector('.pheno'), badge=ph&&ph.querySelector('.badge');
-  const show=badge&&!/INDETERMINATE/.test(badge.textContent)&&ph.getBoundingClientRect().top>window.innerHeight-40;
-  if(!show){if(bar)bar.hidden=true; return;}
+function sumBarEl(bar){
   if(!bar){
     bar=document.createElement('button'); bar.type='button'; bar.id='sumbar'; bar.className='sumbar'; bar.innerHTML='<b></b><span></span><i>\u2193</i>';
     document.body.appendChild(bar);
-    bar.addEventListener('click',function(){const p=document.querySelector('section.module.on .pheno'); if(p)(p.closest('.panel')||p).scrollIntoView({behavior:'smooth',block:'start'});});
+    bar.addEventListener('click',function(){const p=document.querySelector('section.module.on .pheno, section.module.on .dv-grid'); if(p)(p.closest('.panel')||p).scrollIntoView({behavior:'smooth',block:'start'});});
   }
+  return bar;
+}
+/* "4,8" means 4.8: correct it before any calculator reads the box */
+document.addEventListener('input',function(e){
+  const t=e.target; if(!t||t.tagName!=='INPUT'||t.type!=='text'||t.getAttribute('inputmode')!=='decimal'||t.value.indexOf(',')<0)return;
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(t,t.value.replace(/,/g,'.'));
+},true);
+function sumSync(){
+  let bar=document.getElementById('sumbar');
+  const on=document.querySelector('section.module.on'), ph=on&&on.querySelector('.pheno'), badge=ph&&ph.querySelector('.badge');
+  const np=on&&on.id==='m-nop', dg=on&&(on.id==='m-deriv'||np)&&on.querySelector('.dv-grid');
+  if(dg){
+    const used=[].some.call(on.querySelectorAll('.fieldgrid input'),function(e){return e.value.trim()!=='';});
+    if(!used||dg.getBoundingClientRect().top<window.innerHeight-60){if(bar)bar.hidden=true; return;}
+    bar=sumBarEl(bar);
+    const cs=[].slice.call(dg.querySelectorAll('.dv-card')), nd=on.querySelector('.dv-need li b');
+    bar.children[0].textContent=cs.length?cs.length+(cs.length===1?' result':' results'):'No results yet';
+    const pick=cs.filter(function(c){return (np?/^(Cardiac output|Cardiac power output|SVR)$/:/^(SVR|SVRI|Cardiac index|Cardiac power output|PAPi)$/).test(c.children[0].textContent);});
+    bar.children[1].textContent=cs.length?(pick.length?pick:cs).slice(0,3).map(function(c){return c.children[0].textContent.replace('Cardiac output','CO').replace('Cardiac index','CI').replace('Cardiac power output','CPO')+' '+c.children[1].textContent;}).join(' \u00b7 '):(nd?'Add '+nd.textContent:'');
+    bar.hidden=false; return;
+  }
+  const show=badge&&!/INDETERMINATE/.test(badge.textContent)&&ph.getBoundingClientRect().top>window.innerHeight-40;
+  if(!show){if(bar)bar.hidden=true; return;}
+  bar=sumBarEl(bar);
   const sc=ph.querySelector('.scai b'), nx=on.querySelector('.rung.next');
   let n='';
   if(nx){const c=nx.cloneNode(true), o=c.querySelector('.ord'); if(o)o.parentNode.removeChild(o); n=c.textContent.replace(/^[^A-Za-z]+/,'').trim();}
@@ -3671,7 +3802,133 @@ function miracleSync(){
 }
 ['input','change'].forEach(function(n){document.addEventListener(n,function(e){if(e.target&&e.target.getAttribute&&e.target.getAttribute('data-mir'))miracleSync();});});
 document.addEventListener('click',function(e){if(!e.target||!e.target.closest||!e.target.closest('[data-mir-clear]'))return; [].forEach.call(document.querySelectorAll('[data-mir]'),function(x){x.value='';}); miracleSync();});
+/* Module 21: shock numbers without a PA catheter */
+const NOPR={wt:[25,300,'weight'],ht:[120,220,'height'],hr:[20,250,'heart rate'],map:[20,160,'MAP'],cvp:[0,45,'CVP'],hb:[30,220,'Hb (needs g/L, so 10 g/dL is 100)'],sa:[50,100,'SaO\u2082'],sv:[10,95,'ScvO\u2082'],pa:[1.5,25,'PaCO\u2082 (needs kPa)'],pv:[1.5,30,'venous PCO\u2082 (needs kPa)'],lac:[0,35,'lactate'],d:[1.4,3,'LVOT diameter (needs cm)'],vti:[2,45,'LVOT VTI'],ef:[5,80,'LVEF'],tapse:[2,40,'TAPSE (needs mm)'],tr:[0.8,6,'TR velocity (needs m/s)'],pr:[0.1,4,'PR velocity (needs m/s)']};
+function noPac(v){
+  const x={}, bad=[], r={bad:bad,cards:[],notes:[]};
+  Object.keys(NOPR).forEach(function(k){
+    const s=String(v[k]==null?'':v[k]).trim().replace(',','.'), n=s===''?NaN:Number(s), q=NOPR[k];
+    if(s!==''&&(isNaN(n)||n<q[0]||n>q[1])){bad.push(q[2]); x[k]=NaN;} else x[k]=n;
+  });
+  const ok=function(){return [].every.call(arguments,function(a){return !isNaN(a);});};
+  const ecmo=v.dev==='ecmo', imp=v.dev==='imp';
+  const bsa=ok(x.wt,x.ht)?0.007184*Math.pow(x.wt,0.425)*Math.pow(x.ht,0.725):NaN;
+  /* output from echo and from the two gases */
+  let echo=NaN, fick=NaN;
+  const sv=ok(x.d,x.vti)&&!ecmo&&!imp?Math.PI/4*x.d*x.d*x.vti:NaN;
+  if(ok(sv,x.hr))echo=sv*x.hr/1000;
+  const vo2=ok(bsa)?125*bsa:3*x.wt;
+  if(ok(x.sa,x.sv)&&x.sa-x.sv<5)bad.push('the SaO\u2082 and ScvO\u2082 pair (too close together)');
+  else if(ok(vo2,x.hb,x.sa,x.sv)&&v.src!=='per'&&!ecmo)fick=vo2/(1.34*x.hb*(x.sa-x.sv)/100);
+  if(v.src==='per'&&ok(x.sv))r.notes.push('<b>Peripheral VBG:</b> not used for output or the CO\u2082 gap. Send one from the central line.');
+  if(v.src==='fem'&&ok(fick))r.notes.push('<b>Femoral VBG:</b> less reliable than an SVC sample. Treat the gas output as rough.');
+  if(ecmo)r.notes.push('<b>On VA-ECMO:</b> output cannot be worked out from gases, and echo only shows what the native heart ejects. Use pump flow plus the weaning echo in Module 12.');
+  if(imp)r.notes.push('<b>On Impella:</b> the LVOT reading misses pump flow, so only the gas method is used. It gives total output, heart plus pump.');
+  const co=ok(echo)?echo:fick, src=ok(echo)?'echo':'gases';
+  const lo=ok(echo)?co:co*0.75, hi=ok(echo)?co:co*1.25;
+  const svr=function(c){return ok(x.map,x.cvp,c)&&x.map>x.cvp?(x.map-x.cvp)*80/c:NaN;}, cpo=function(c){return x.map*c/451;}, ci=function(c){return c/bsa;};
+  const card=function(k,val,p,u,band,ref){if(ok(val))r.cards.push({k:k,v:val.toFixed(p),u:u,b:band,r:ref});};
+  const low=function(a,l){return a<l?'lo':'ok';};
+  const est=ok(co)&&!ok(echo)?'estimate; likely '+lo.toFixed(1)+'\u2013'+hi.toFixed(1):'';
+  card('Cardiac output',co,1,'L/min, from '+src,co<4?'lo':co>8?'hi':'ok',est||'usual 4\u20138');
+  if(ok(echo,fick))card('Output from gases',fick,1,'L/min, cross-check',fick<4?'lo':fick>8?'hi':'ok','likely '+(fick*0.75).toFixed(1)+'\u2013'+(fick*1.25).toFixed(1));
+  card('Cardiac index',ci(co),1,'L/min/m\u00b2',ci(co)<=2.2?'lo':'ok','low at 2.2 or less');
+  card('Cardiac power output',cpo(co),2,'W',low(cpo(co),0.6),'low under 0.6');
+  card('SVR',svr(co),0,'dyn\u00b7s\u00b7cm\u207b\u2075',svr(co)<800?'lo':svr(co)>1200?'hi':'ok','usual 800\u20131200');
+  card('Stroke volume',sv,0,'mL, from echo',low(sv,60),'usual 60\u2013100');
+  card('Stroke volume index',sv/bsa,0,'mL/m\u00b2',low(sv/bsa,35),'low under 35');
+  card('MAP \u2212 CVP',x.map-x.cvp,0,'mmHg',low(x.map-x.cvp,60),'aim 60 or more');
+  if(!ecmo&&v.src!=='per'){
+    if(x.sa-x.sv>=5)card('O\u2082 extraction',(x.sa-x.sv)/x.sa*100,0,'%',(x.sa-x.sv)/x.sa>0.3?'hi':'ok','usual 22\u201330');
+    if(ok(x.pa,x.pv)&&x.pv<x.pa)bad.push('the two PCO\u2082 values (venous should be higher)');
+    else card('CO\u2082 gap',x.pv-x.pa,1,'kPa',x.pv-x.pa>0.8?'hi':'ok','low flow if over 0.8');
+  }
+  const g=4*x.tr*x.tr, pasp=g+x.cvp, padp=4*x.pr*x.pr+x.cvp, pbad=ok(pasp,padp)&&padp>=pasp;
+  if(pbad)bad.push('the TR and PR velocities (PADP comes out above PASP)');
+  const papi=!pbad&&x.cvp>0?(pasp-padp)/x.cvp:NaN, sp=x.cvp>0&&!pbad?g/x.cvp:NaN, tp=x.tapse/pasp;
+  card('PASP',pasp,0,'mmHg, from echo',pasp>35?'hi':'ok','raised over 35');
+  if(!pbad)card('PADP',padp,0,'mmHg, from echo','','');
+  if(ok(papi))card('Echo PAPi',papi,1,'',papi<=2.1?'lo':'ok','low at 2.1 or less'); else card('Short PAPi',sp,1,'from TR only',sp<=3.1?'lo':'ok','low at 3.1 or less');
+  card('TAPSE \u00f7 PASP',tp,2,'mm/mmHg',low(tp,0.55),'low under 0.55');
+  if(ok(echo,fick)){const df=Math.abs(echo-fick)/echo; if(df>0.25)r.notes.push('<b>Echo and gases differ by '+Math.round(df*100)+'%.</b> The results use the echo. Recheck the LVOT diameter, the VTI angle and where the VBG came from.');}
+  /* right ventricle */
+  const rv=[]; let seen=0;
+  const sign=function(have,yes,t){if(have){seen++; if(yes)rv.push(t);}};
+  sign(ok(x.tapse),x.tapse<14,'TAPSE under 14 mm'); sign(ok(x.cvp),x.cvp>=20,'CVP 20 or more');
+  if(ok(papi))sign(true,papi<=2.1,'low echo PAPi'); else sign(ok(sp),sp<=3.1,'low short PAPi');
+  sign(ok(tp),tp<=0.4,'TAPSE \u00f7 PASP 0.4 or less');
+  const RV=v.rv==='bad'||rv.length>=2?'bad':rv.length===1?'doubt':(v.rv==='ok'||seen>=3)?'ok':'';
+  r.rv=RV; r.rvs=rv;
+  /* flow state, tested at both ends of the likely range */
+  const st=function(c){
+    if(!ok(c))return ''; const i=ci(c), s=svr(c), p=cpo(c);
+    if(ok(i)?i<=2.2:(ok(p)&&p<0.6&&!(c>=4&&s<800)))return 'low';
+    if(!ok(i)&&!ok(p))return '';
+    return s<800?'dil':(ok(p)&&p<0.6)?'edge':'fine';
+  };
+  const a=st(lo), b=st(co), c=st(hi), flow=b===''?'':(a===b&&b===c)?b:'open'; r.flow=flow;
+  const need=[]; const L={wt:'weight',hr:'heart rate',map:'MAP',cvp:'CVP',hb:'Hb',sa:'SaO\u2082',sv:'ScvO\u2082'};
+  if(!ok(co)&&!ecmo)Object.keys(L).forEach(function(k){if(isNaN(x[k])&&!(k==='hr'))need.push(L[k]);});
+  if(!ok(co)&&!ecmo&&v.src==='per'&&need.length===0)need.push('a VBG from the central line');
+  r.need=need;
+  const gasLow=v.src!=='per'&&((x.sa-x.sv)/x.sa>0.4||x.pv-x.pa>0.8);
+  /* lean */
+  const T=function(cls,h,t){r.lean=[cls,h,t];};
+  const chk=[]; if(!RV)chk.push('the right ventricle'); if(!v.lung)chk.push('oxygenation'); if(!v.valve)chk.push('LV clot, aortic valve and AR'); if(isNaN(x.ef))chk.push('LVEF');
+  const lv=x.ef<45, first=' First exclude tamponade, bleeding, outflow obstruction and a mechanical complication (Module 11, Module 10).';
+  const ar=v.valve==='ar'?' Significant AR is a problem for ECMO too: it distends the LV.':'';
+  if(ecmo||imp)T('','Already supported','This tool does not suggest a change of device. For Impella with falling SvO\u2082 see Module 19 \u00a715; for ECMO, Module 06.');
+  else if(v.arr==='yes')T('alarm','Leans to VA-ECMO','Refractory arrest or VT/VF needs full circulatory support whatever the numbers show. Call the shock team now.'+ar);
+  else if(flow==='')T('','Not enough yet',need.length?'For an output, add '+need.join(', ')+'. Or add LVOT diameter, VTI and heart rate.':'Add MAP, or height, to judge the flow.');
+  else if(flow==='open')T('warn','Too close to call','The gas method is only good to about \u00b125% here, and that range crosses a decision line. Add an LVOT diameter and VTI, or float a PA catheter.');
+  else if((flow==='fine'||flow==='dil')&&gasLow)T('warn','Echo and gases disagree','The echo output is not low, but the gases show high oxygen extraction or a wide CO\u2082 gap, which points to low flow or anaemia. Recheck the LVOT diameter, the samples and Hb before deciding.');
+  else if(flow==='dil')T('warn','Vasodilated, not mainly low flow','SVR is under 800 with an output that is not low. Treat tone first (Module 05). Neither device fixes this.');
+  else if(flow==='fine')T('','Low output not shown','These numbers do not show pump failure.'+(x.lac>2?' Lactate is raised, so look for another cause and recheck the inputs.':' If the patient still looks shocked, believe the patient and recheck.'));
+  else if(flow==='edge')T('warn','Borderline','Cardiac power is low although the index is above 2.2. Correct MAP and rhythm, then repeat.');
+  else if(v.lung==='bad')T('alarm','Leans to VA-ECMO','Low output with lungs that are not oxygenating. An Impella adds no oxygen.'+first+ar+' If the LV distends on ECMO, plan a vent (Module 06 \u00a715).');
+  else if(RV==='bad')T('alarm',lv?'Leans to VA-ECMO or biventricular support':'Right heart failure pattern',(lv?'Both ventricles look to be failing. An Impella on its own can only pump what the right heart delivers.':'Low output with a failing right ventricle'+(isNaN(x.ef)?', and no LVEF entered.':' and a preserved LVEF. A left-sided Impella does not treat this.')+' See Module 04.')+first+ar);
+  else if(!isNaN(x.ef)&&!lv)T('warn','Low output, but LVEF is 45% or more','A left-sided pump may be the wrong answer.'+first+' Check filling, rhythm and the right ventricle.');
+  else if(v.valve==='clot')T('alarm','Impella blocked: discuss VA-ECMO','LV clot or a mechanical aortic valve rules out an Impella across the valve.'+first+' On ECMO, watch for LV distension.');
+  else if(v.valve==='ar')T('alarm','Significant AR spoils both devices','An Impella recirculates and ECMO distends the LV. Needs a surgical and shock-team decision.'+first);
+  else if(chk.length||RV==='doubt')T('warn','Low output: checks missing before a device',(RV==='doubt'?'One right-heart sign is abnormal ('+rv[0]+'), so the right ventricle is in doubt. ':'')+(chk.length?'Still to check: '+chk.join('; ')+'.':'Look at the right ventricle again before a left-sided pump.')+first);
+  else T('warn','Leans to Impella','Low output from the LV, right ventricle coping, lungs working and no valve or clot barrier entered.'+first+' Check leg vessels and bleeding risk. If the flow needed is more than a CP can give, discuss Impella 5.5 or VA-ECMO.');
+  if(ok(bsa)&&!ecmo){r.flowNeed=[2.2*bsa,2.5*bsa];}
+  return r;
+}
+function noPacHTML(r){
+  const e=function(s){return s;}; let t='';
+  if(r.bad.length)t+='<div class="note alarm"><b>Not used, check:</b> '+r.bad.join('; ')+'.</div>';
+  t+='<div class="note '+r.lean[0]+'"><b style="font-size:18px;line-height:1.35">'+r.lean[1]+'</b><br>'+r.lean[2]+'</div>';
+  t+='<div class="dv-grid">'+r.cards.map(function(c){return '<div class="dv-card '+c.b+'"><div class="k">'+c.k+'</div><div class="v">'+c.v+'</div><div class="u">'+c.u+'</div><div class="r">'+c.r+'</div></div>';}).join('')+'</div>';
+  const li=[];
+  if(r.flowNeed)li.push('<b>Total flow to aim for:</b> about '+r.flowNeed[0].toFixed(1)+'\u2013'+r.flowNeed[1].toFixed(1)+' L/min (index 2.2\u20132.5 for this body size). An Impella CP gives up to about 3.7, a 5.5 up to 5.5. Pump and native flow do not simply add: an Impella takes blood the LV would have ejected.');
+  if(r.rv)li.push('<b>Right ventricle:</b> '+(r.rv==='bad'?'failing pattern':r.rv==='doubt'?'in doubt':'no failure sign in what was entered')+(r.rvs.length?' ('+r.rvs.join(', ')+')':'')+'.');
+  r.notes.forEach(function(n){li.push(n);});
+  if(li.length)t+='<ul class="dv-need">'+li.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul>';
+  return t;
+}
+function noPacEls(){return [].slice.call(document.querySelectorAll('[data-nop]'));}
+function noPacSync(){
+  const o=document.getElementById('nop-out'); if(!o)return;
+  const v={}; let any=false; noPacEls().forEach(function(e){v[e.getAttribute('data-nop')]=e.value; if(e.value!=='')any=true;});
+  o.innerHTML=any?noPacHTML(noPac(v)):'<p class="muted">Results appear here as you type.</p>'; linkRefs(o); sumSync();
+}
+['input','change'].forEach(function(n){document.addEventListener(n,function(e){if(e.target&&e.target.getAttribute&&e.target.getAttribute('data-nop'))noPacSync();});});
+document.addEventListener('click',function(e){
+  const b=e.target&&e.target.closest&&e.target.closest('[data-nop-act]'); if(!b)return;
+  const k=b.getAttribute('data-nop-act'), m=document.getElementById('nop-msg'); let s={}, t='Cleared.';
+  if(k==='ex'){s={wt:'80',ht:'175',hr:'105',map:'60',cvp:'10',hb:'100',sa:'98',sv:'48',pa:'4.8',pv:'6.1',lac:'5.2',d:'2.0',vti:'10',ef:'20',tapse:'18',tr:'2.8',pr:'1.2',rv:'ok',lung:'ok',valve:'ok'}; t='Example only, not a patient.';}
+  if(k==='lcos'){
+    let n=0; const M={wt:'wt',ht:'ht',hr:'hr',map:'map',cvp:'cvp',hb:'hb',sa:'sao2',sv:'svo2',lac:'lac'};
+    Object.keys(M).forEach(function(q){const z=String(lcosVal(M[q])||'').trim(); if(z!==''){s[q]=z; n++;}});
+    const p=String(lcosVal('sbpdbp')||'').split('/').map(parseFloat); if(!s.map&&p[0]>0&&p[1]>0){s.map=String(Math.round(p[1]+(p[0]-p[1])/3)); n++;}
+    if(!n){m.textContent='Tab 1 has no numbers to copy.'; return;}
+    t='Copied '+n+(n===1?' value':' values')+' from tab 1, replacing what was here. Check it is the same patient and add the echo.';
+  }
+  noPacEls().forEach(function(x){x.value=s[x.getAttribute('data-nop')]||'';}); m.textContent=t; noPacSync();
+});
 /*UI2-END*/
+function lcosVal(k){const e=document.getElementById(k); return e?e.value:'';}
 /* ---------- nav helpers ---------- */
 const navEl=document.getElementById('nav');
 navEl.querySelectorAll('button').forEach(b=>{MODKEY[b.querySelector('.k').textContent]=b.dataset.m;});
@@ -3792,8 +4049,35 @@ const DVDEFS=[
  {k:'o2er',nm:'O\u2082 extraction ratio',u:'%',lo:22,hi:30,f:'(SaO\u2082 \u2212 SvO\u2082) \u00f7 SaO\u2082',p:0}
 ];
 
+function dvFromLcos(g){
+  const v={}; let n=0; ['wt','ht','map','hr','cvp','ci','pasp','padp','paop','hb','sao2','svo2'].forEach(function(k){const x=String(g(k)||'').trim(); if(x!==''){v[k]=x; n++;}});
+  const p=String(g('sbpdbp')||'').split('/').map(parseFloat);
+  if(p.length===2&&p[0]>0&&p[1]>0){v.dbp=String(p[1]); n++; if(!v.map){v.map=String(Math.round(p[1]+(p[0]-p[1])/3)); n++;}}
+  return {v:v,n:n,msg:n?'Copied '+n+(n===1?' value':' values')+' from tab 1, replacing what was here. Check it is the same patient.':'Tab 1 has no numbers to copy.'};
+}
+function dvNeeds(v){
+  const N=function(k){const y=parseFloat(String(v[k]==null?'':v[k]).replace(',','.')); return !isNaN(y)&&(y>0||k==='cvp'||k==='paop'||k==='padp');};
+  const L={wt:'weight',ht:'height',map:'MAP',dbp:'diastolic BP',hr:'heart rate',cvp:'CVP',pasp:'PASP',padp:'PADP',paop:'wedge',hb:'Hb',sao2:'SaO\u2082',svo2:'SvO\u2082'};
+  const Q={bsa:'wt ht',co:'CO',ci:'CI',sv:'CO hr',svi:'CO hr wt ht',svr:'map cvp CO',svri:'map cvp CI',pvr:'pasp padp paop CO',pvrwu:'pasp padp paop CO',pvri:'pasp padp paop CI',mpap:'pasp padp',tpg:'pasp padp paop',dpg:'padp paop',papi:'pasp padp cvp',cpo:'map CO',cpi:'map CI',lvswi:'CO hr wt ht map paop',rvswi:'CO hr wt ht pasp padp cvp',cpp:'dbp paop',cao2:'hb sao2',do2i:'CI hb sao2',vo2i:'CI hb sao2 svo2',o2er:'sao2 svo2'};
+  const r=dvCalc(v), G={}, order=[];
+  DVDEFS.forEach(function(d){
+    if(!isNaN(r[d.k]))return;
+    const need=[]; const add=function(t){if(need.indexOf(t)<0)need.push(t);};
+    Q[d.k].split(' ').forEach(function(q){
+      if(q==='CO'||q==='CI'){
+        const me=q==='CO'?'co':'ci', other=q==='CO'?'ci':'co';
+        if(N(me))return;
+        if(N(other)){if(!N('wt'))add(L.wt); if(!N('ht'))add(L.ht);} else add('cardiac output or index');
+      } else if(!N(q))add(L[q]);
+    });
+    const t=need.length?need.join(' + '):'a check of the numbers entered';
+    if(!G[t]){G[t]=[]; order.push(t);} G[t].push(d.nm);
+  });
+  return order.map(function(t){return {need:t,n:t.split(' + ').length,names:G[t]};}).sort(function(a,b){return a.n-b.n||b.names.length-a.names.length;});
+}
+
 function dvCalc(v){
-  const n=(x)=>{const y=parseFloat(x);return isNaN(y)?NaN:y;};
+  const n=(x)=>{const y=parseFloat(String(x==null?'':x).replace(',','.'));return isNaN(y)?NaN:y;};
   const wt=n(v.wt),ht=n(v.ht),map=n(v.map),dbp=n(v.dbp),hr=n(v.hr),cvp=n(v.cvp),pasp=n(v.pasp),padp=n(v.padp),paop=n(v.paop),hb=n(v.hb),sao2=n(v.sao2),svo2=n(v.svo2),pao2=n(v.pao2);
   let co=n(v.co),ci=n(v.ci);
   const bsa=(!isNaN(wt)&&!isNaN(ht))?0.007184*Math.pow(wt,0.425)*Math.pow(ht,0.725):NaN;
@@ -4999,14 +5283,13 @@ function dvRead(){const o={};DVIDS.forEach(k=>o[k]=document.getElementById('dv-'
 function dvRender(){
   const r=dvCalc(dvRead());
   let n=0;
-  const html=DVDEFS.map(d=>{
-    const x=r[d.k]; const has=!isNaN(x); if(has)n++;
-    const band=has?dvBand(d.k,x):'na';
-    const val=has?x.toFixed(d.p):'\u2014';
+  const html=DVDEFS.filter(d=>!isNaN(r[d.k])).map(d=>{
+    const x=r[d.k]; n++;
     const rng=(d.hi!==99)?(d.lo+'\u2013'+d.hi):('\u2265 '+d.lo);
-    return `<div class="dv-card ${band}"><div class="k">${d.nm}</div><div class="v">${val}</div><div class="u">${d.u}</div><div class="r">normal ${rng}</div></div>`;
+    return `<div class="dv-card ${dvBand(d.k,x)}"><div class="k">${d.nm}</div><div class="v">${x.toFixed(d.p)}</div><div class="u">${d.u}</div><div class="r">normal ${rng}</div></div>`;
   }).join('');
-  document.getElementById('dv-out').innerHTML=html;
+  document.getElementById('dv-out').innerHTML=html; setTimeout(sumSync,0);
+  document.getElementById('dv-need').innerHTML=dvNeeds(dvRead()).map(g=>`<li>Add <b>${g.need}</b> <span>for ${g.names.join(', ')}</span></li>`).join('');
   document.getElementById('dv-count').textContent=n+' of '+DVDEFS.length;
 }
 function dvTable(){
@@ -5020,6 +5303,11 @@ function dvInit(){
     const ex={wt:80,ht:175,map:65,dbp:52,hr:95,cvp:14,co:'',ci:1.9,pasp:42,padp:24,paop:20,hb:95,sao2:97,svo2:52,pao2:''};
     DVIDS.forEach(k=>document.getElementById('dv-'+k).value=ex[k]);
     dvRender();
+  });
+  document.getElementById('dv-lcos').addEventListener('click',()=>{
+    const g=k=>{const e=document.getElementById(k);return e?e.value.trim():'';}; const o=dvFromLcos(g);
+    if(o.n){DVIDS.forEach(k=>document.getElementById('dv-'+k).value=o.v[k]||'');dvRender();sumSync();}
+    document.getElementById('dv-msg').textContent=o.msg;
   });
   dvTable(); dvRender();
 }
