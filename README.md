@@ -46,6 +46,7 @@ fully offline. Flashcard progress is stored in that browser's local storage.
 19. MCS / Impella — device choice, Impella position, console, purge, haemolysis, weaning, arrest on a device, exit, DanGer Shock score and criteria, CardShock score
 20. MIRACLE₂ — neurological risk after out-of-hospital arrest: calculator, limits, use with SCAI, shock after ROSC with a rising lactate
 21. Shock, no PA line — cardiac output, SVR, CPO and right-heart indices from ABG, central VBG and echo; Impella or VA-ECMO lean
+22. STEMI shock — SCAI D pathway, rising SvO₂ with rising lactate, ruptures, levosimendan or device, the Impella trial
 
 Search covers every module. Each module opens with a section index.
 

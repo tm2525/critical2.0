@@ -413,7 +413,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
   <button data-m="abg"><span class="k">14</span>ABG / Acid–Base</button>
   <button data-m="conv"><span class="k">15</span>Dose Converter</button>
   <button data-m="deriv"><span class="k">16</span>Derived Values</button>
-  <button data-m="vis"><span class="k">17</span>VIS Trend</button><button data-m="drugs"><span class="k">18</span>Drugs</button><button data-m="mcs"><span class="k">19</span>MCS / Impella</button><button data-m="mir"><span class="k">20</span>MIRACLE₂</button><button data-m="nop"><span class="k">21</span>Shock, no PA line</button>
+  <button data-m="vis"><span class="k">17</span>VIS Trend</button><button data-m="drugs"><span class="k">18</span>Drugs</button><button data-m="mcs"><span class="k">19</span>MCS / Impella</button><button data-m="mir"><span class="k">20</span>MIRACLE₂</button><button data-m="nop"><span class="k">21</span>Shock, no PA line</button><button data-m="stemi"><span class="k">22</span>STEMI shock</button>
 </nav>
 <div class="wrap" data-static="1">
 
@@ -937,7 +937,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <div class="subhead">Reading the value</div>
     <div class="tbl-wrap"><table>
       <tr><th>SvO₂</th><th>Means</th><th>Action in cardiogenic shock</th></tr>
-      <tr><td class="mono">&gt; 75%</td><td>High — delivery exceeds demand, <i>or</i> extraction has failed</td><td>If lactate is normal: over-support, sedation/paralysis, hypothermia. If lactate is high: suspect sepsis, shunt, cyanide, or a wedged sample — see the traps below</td></tr>
+      <tr><td class="mono">&gt; 75%</td><td>High — delivery exceeds demand, <i>or</i> extraction has failed</td><td>If lactate is normal: over-support, sedation/paralysis, hypothermia. If lactate is high: after a STEMI exclude a septal rupture first (Module 22 §2); otherwise suspect sepsis, shunt, cyanide, or a wedged sample — see the traps below</td></tr>
       <tr><td class="mono">65–75%</td><td>Normal balance</td><td>Target range — but confirm with lactate and the CO₂ gap that it is real</td></tr>
       <tr><td class="mono">50–65%</td><td>Compensated — extraction is rising</td><td>Delivery is marginal. Optimise CO, Hb, SaO₂; reduce VO₂. Trend closely</td></tr>
       <tr><td class="mono">&lt; 50%</td><td>Extraction near maximal</td><td>Delivery is inadequate — escalate (Module 01 ladder). Expect lactate to be rising</td></tr>
@@ -1283,7 +1283,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><td>1–4</td><td>Turn down in steps (e.g. to ~1.5 L/min, never below anticoag-safe minimum)</td><td>MAP, pulse pressure recovery, filling pressures, lactate</td></tr>
       <tr><td>5</td><td>Echo at low flow</td><td class="mono">aortic VTI &gt;10 cm · LVEF &gt;20–25% · TDI S′ &gt;6 cm/s</td></tr>
     </table></div>
-    <div class="note warn">These are the minimum values that went with successful weaning in the original study; Module 19 §10 gives stricter ones (12 cm, 25–30%) that leave more margin. Low-flow trials raise stasis/thrombosis risk — ensure adequate anticoagulation and keep the trial brief.</div>
+    <div class="note warn">These are the minimum values that went with successful weaning in the original study; Module 19 §10 gives stricter ones (12 cm, 25–30%) that leave more margin. Levosimendan did not speed weaning in a randomised trial (Module 22 §4). Low-flow trials raise stasis/thrombosis risk — ensure adequate anticoagulation and keep the trial brief.</div>
   </div>
 
   <div class="panel sec">
@@ -3179,7 +3179,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
 
   <div class="panel sec">
     <h3><span class="secnum">17</span> DanGer Shock — score and trial criteria</h3>
-    <p>Two different questions. The <b>score</b> estimates the risk of death. The <b>criteria</b> show whether the patient resembles those in whom an Impella CP saved lives.</p>
+    <p>Two different questions. The <b>score</b> estimates the risk of death. The <b>criteria</b> show whether the patient resembles those in whom an Impella CP saved lives. For SCAI D, follow the pathway in Module 22.</p>
     <div class="note alarm"><b>ST-elevation infarct only.</b> Neither part was built for low output after cardiac surgery, for other infarcts, or for VA-ECMO decisions.</div>
     <div class="subhead">For the score</div>
     <div class="fieldgrid"><div class="field"><label for="dgs-sbp">Systolic BP <span class="unit">mmHg</span></label><input id="dgs-sbp" data-dgs="sbp" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="dgs-lac">Lactate <span class="unit">mmol/L</span></label><input id="dgs-lac" data-dgs="lac" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="dgs-ef">LVEF <span class="unit">%</span></label><input id="dgs-ef" data-dgs="ef" type="text" inputmode="decimal" autocomplete="off"></div></div>
@@ -3649,6 +3649,110 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <p><b>Right ventricle signs used:</b> TAPSE under 14 mm, CVP 20 or more, low echo PAPi, and TAPSE ÷ PASP 0.4 or less. Two or more, or severe impairment by eye, counts as failing. TAPSE often falls after cardiac surgery even when the right ventricle is coping, so look at the whole ventricle.</p>
     <p>The lean in §2 applies the physiology table in Module 19 §16 to your numbers, with LVEF under 45% (the DanGer Shock entry limit, Module 19 §17) taken as LV failure. It is <b>not a validated score</b>. The 25% band on the gas output is a chosen margin for the VO₂ guess, not a confidence interval.</p>
     <p class="more">Sources: <a class="src" href="https://academic.oup.com/ehjacc/article/13/9/646/7714818" target="_blank" rel="noopener">Echo v catheter in shock, EHJ Acute CVC 2024</a> · <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/32828777" target="_blank" rel="noopener">Echo cut-offs and mortality, Mayo CICU</a> · <a class="src" href="https://jamanetwork.com/journals/jamacardiology/fullarticle/2652883" target="_blank" rel="noopener">Assumed Fick v thermodilution, JAMA Cardiol 2017</a> · <a class="src" href="https://onlinejcf.com/article/S1071-9164(25)00757-2/abstract" target="_blank" rel="noopener">The same in cardiogenic shock (abstract)</a> · <a class="src" href="https://onlinejase.com/article/S0894-7317(25)00037-9/fulltext" target="_blank" rel="noopener">ASE right heart guideline 2025</a> · <a class="src" href="https://academic.oup.com/ejcts/article/68/3/ezaf296/8277356" target="_blank" rel="noopener">EACTS consensus 2025 (TAPSE and CVP limits)</a></p>
+  </div>
+</section>
+
+<section class="module" id="m-stemi">
+  <div class="eyebrow">Module 22 · infarct shock</div>
+  <h2>Cardiogenic shock after a STEMI</h2>
+  <p class="lead">The next move when shock is getting worse after an ST-elevation infarct: SCAI D, a rising SvO₂ with a rising lactate, a rupture, and whether to try levosimendan before a device.</p>
+  <div class="note alarm"><b>After an infarct, not after surgery.</b> For low output after a cardiac operation use Modules 01 and 02.</div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">1</span> SCAI D — the pathway</h3>
+    <p><b>D means deteriorating:</b> at least 30 minutes of treatment has not restored pressure or perfusion. Rising lactate or a rising drug need are the usual signs. Make the device decision now, not after another drug.</p>
+    <figure class="fig"><svg viewBox="0 0 360 330" role="img" aria-label="SCAI D pathway: shock team, echo and open artery first, then choose support by what is failing, recheck, then escalate or wean"><rect x="50" y="4" width="260" height="38" rx="7" class="fr ln r"/><text x="180" y="20.5" text-anchor="middle" class="ti sm">SCAI D after a STEMI</text><text x="180" y="33.5" text-anchor="middle" class="sm">30 minutes of treatment, still hypoperfused</text><line x1="180" y1="42" x2="180" y2="56" class="ln k th"/><path d="M176 52 L180 57 L184 52" class="ln k th"/><rect x="50" y="58" width="260" height="38" rx="7" class="fb ln b"/><text x="180" y="74.5" text-anchor="middle" class="ti sm">Shock team · echo now</text><text x="180" y="87.5" text-anchor="middle" class="sm">Is the culprit artery open?</text><line x1="180" y1="96" x2="180" y2="108" class="ln k th"/><line x1="44" y1="108" x2="316" y2="108" class="ln k th"/><line x1="44.0" y1="108" x2="44.0" y2="120" class="ln k th"/><path d="M40.0 116 L44.0 121 L48.0 116" class="ln k th"/><rect x="2.0" y="122" width="84" height="50" rx="7" class="fg ln g th"/><text x="44" y="144.5" text-anchor="middle" class="ti sm">LV fails</text><text x="44" y="157.5" text-anchor="middle" class="sm">RV copes</text><line x1="44.0" y1="172" x2="44.0" y2="184" class="ln k th"/><path d="M40.0 180 L44.0 185 L48.0 180" class="ln k th"/><line x1="134.7" y1="108" x2="134.7" y2="120" class="ln k th"/><path d="M130.7 116 L134.7 121 L138.7 116" class="ln k th"/><rect x="92.7" y="122" width="84" height="50" rx="7" class="fg ln g th"/><text x="134.7" y="138" text-anchor="middle" class="ti sm">Both fail,</text><text x="134.7" y="151" text-anchor="middle" class="sm">lungs or</text><text x="134.7" y="164" text-anchor="middle" class="sm">VT/VF</text><line x1="134.7" y1="172" x2="134.7" y2="184" class="ln k th"/><path d="M130.7 180 L134.7 185 L138.7 180" class="ln k th"/><line x1="225.4" y1="108" x2="225.4" y2="120" class="ln k th"/><path d="M221.4 116 L225.4 121 L229.4 116" class="ln k th"/><rect x="183.4" y="122" width="84" height="50" rx="7" class="fg ln g th"/><text x="225.4" y="151" text-anchor="middle" class="ti sm">RV alone</text><line x1="225.4" y1="172" x2="225.4" y2="184" class="ln k th"/><path d="M221.4 180 L225.4 185 L229.4 180" class="ln k th"/><line x1="316.1" y1="108" x2="316.1" y2="120" class="ln k th"/><path d="M312.1 116 L316.1 121 L320.1 116" class="ln k th"/><rect x="274.1" y="122" width="84" height="50" rx="7" class="fg ln g th"/><text x="316.1" y="151" text-anchor="middle" class="ti sm">Rupture</text><line x1="316.1" y1="172" x2="316.1" y2="184" class="ln k th"/><path d="M312.1 180 L316.1 185 L320.1 180" class="ln k th"/><rect x="2.0" y="186" width="84" height="38" rx="7" class="fb ln b"/><text x="44" y="209" text-anchor="middle" class="ti sm">Impella CP</text><rect x="92.7" y="186" width="84" height="38" rx="7" class="fb ln b"/><text x="134.7" y="202.5" text-anchor="middle" class="ti sm">VA-ECMO</text><text x="134.7" y="215.5" text-anchor="middle" class="sm">plan a vent</text><rect x="183.4" y="186" width="84" height="38" rx="7" class="fb ln b"/><text x="225.4" y="209" text-anchor="middle" class="ti sm">RV support</text><rect x="274.1" y="186" width="84" height="38" rx="7" class="fb ln b"/><text x="316.1" y="202.5" text-anchor="middle" class="ti sm">Surgeon</text><text x="316.1" y="215.5" text-anchor="middle" class="sm">then a bridge</text><line x1="44.0" y1="224" x2="44.0" y2="234" class="ln k th"/><line x1="134.7" y1="224" x2="134.7" y2="234" class="ln k th"/><line x1="225.4" y1="224" x2="225.4" y2="234" class="ln k th"/><line x1="316.1" y1="224" x2="316.1" y2="234" class="ln k th"/><line x1="44" y1="234" x2="316" y2="234" class="ln k th"/><line x1="180" y1="234" x2="180" y2="244" class="ln k th"/><path d="M176 240 L180 245 L184 240" class="ln k th"/><rect x="50" y="246" width="260" height="32" rx="7" class="fg ln g th"/><text x="180" y="266" text-anchor="middle" class="ti sm">Recheck at 1–2 h, then every 2–4 h</text><line x1="95" y1="278" x2="95" y2="290" class="ln k th"/><path d="M91 286 L95 291 L99 286" class="ln k th"/><line x1="265" y1="278" x2="265" y2="290" class="ln k th"/><path d="M261 286 L265 291 L269 286" class="ln k th"/><rect x="2" y="292" width="174" height="36" rx="7" class="fr ln r"/><text x="89" y="314" text-anchor="middle" class="ti sm">Worse: find why, escalate</text><rect x="184" y="292" width="174" height="36" rx="7" class="fb ln b"/><text x="271" y="314" text-anchor="middle" class="ti sm">Better: wean drugs, then pump</text></svg><figcaption>Support follows what is failing. Echo comes before the choice.</figcaption></figure>
+    <ol>
+      <li><b>Call the shock team.</b> Noradrenaline for MAP over 65, arterial line, lactate and paired gases. Add dobutamine if output is low.</li>
+      <li><b>Echo now.</b> Tamponade, septal or papillary muscle rupture, outflow obstruction, RV failure. Check for LV clot and aortic regurgitation before any Impella.</li>
+      <li><b>Is the culprit artery open?</b> Repeat the ECG. If it is shut, or has shut again, opening it comes first. A device should not delay that.</li>
+      <li><b>Choose support</b> by what is failing (table below).</li>
+      <li><b>Set it up properly.</b> Highest Impella level without suction, position checked on echo, anticoagulation, hourly leg checks, PA catheter.</li>
+      <li><b>Recheck at 1–2 hours, then every 2–4 hours.</b> Trial targets: MAP over 65, cardiac index over 2.0, SvO₂ over 55%, lactate under 2.5.</li>
+      <li><b>Not improving:</b> check position, filling, the RV and bleeding, then escalate to Impella 5.5 or VA-ECMO.</li>
+      <li><b>Improving:</b> wean the drugs first, then the pump. The trial aimed for at least 48 hours of support.</li>
+    </ol>
+    <div class="tbl-wrap"><table>
+      <tr><th>What is failing</th><th>Support to discuss</th></tr>
+      <tr><td><b>LV, with the RV coping, not comatose</b></td><td>Impella CP. Check the trial criteria in Module 19 §17</td></tr>
+      <tr><td><b>Both ventricles, severe hypoxaemia, or VT/VF that will not settle</b></td><td>VA-ECMO with a plan to vent the LV (Module 06 §10). Not routine</td></tr>
+      <tr><td><b>RV alone</b></td><td>RV support (Module 04, Module 19 §9)</td></tr>
+      <tr><td><b>A rupture</b></td><td>Surgeon first; device as a bridge (§3)</td></tr>
+      <tr><td><b>Coma after an arrest</b></td><td>Outside the Impella trial. Decide with Module 20</td></tr>
+    </table></div>
+    <p class="muted">The order of steps and the recheck times are clinical reasoning, not a published SCAI D protocol. The targets are the trial's.</p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">2</span> SvO₂ rising and lactate rising</h3>
+    <p><b>Treat this as a septal rupture until echo says otherwise.</b> Pump failure alone should make SvO₂ <i>fall</i>. Recovery is SvO₂ rising while lactate falls.</p>
+    <figure class="fig"><svg viewBox="0 0 360 172" role="img" aria-label="With a septal rupture, PA saturation is raised above RA saturation, for example RA 50 percent and PA 78 percent. In pump failure alone both are low, for example 50 and 48 percent."><text x="89" y="13" text-anchor="middle" class="ti sm">Pump failure alone</text><rect x="2" y="24" width="50" height="44" rx="7" class="fb ln b"/><text x="27" y="43.5" text-anchor="middle" class="ti sm">RA</text><text x="27" y="56.5" text-anchor="middle" class="sm">50%</text><rect x="64" y="24" width="50" height="44" rx="7" class="fb ln b"/><text x="89" y="43.5" text-anchor="middle" class="ti sm">RV</text><text x="89" y="56.5" text-anchor="middle" class="sm">48%</text><rect x="126" y="24" width="50" height="44" rx="7" class="fb ln b"/><text x="151" y="43.5" text-anchor="middle" class="ti sm">PA</text><text x="151" y="56.5" text-anchor="middle" class="sm">48%</text><line x1="53" y1="46" x2="63" y2="46" class="ln k th"/><line x1="115" y1="46" x2="125" y2="46" class="ln k th"/><rect x="52" y="104" width="74" height="40" rx="7" class="fr ln r"/><text x="89" y="121.5" text-anchor="middle" class="ti sm">LV</text><text x="89" y="134.5" text-anchor="middle" class="sm">97%</text><text x="271" y="13" text-anchor="middle" class="ti sm">Septal rupture</text><rect x="184" y="24" width="50" height="44" rx="7" class="fb ln b"/><text x="209" y="43.5" text-anchor="middle" class="ti sm">RA</text><text x="209" y="56.5" text-anchor="middle" class="sm">50%</text><rect x="246" y="24" width="50" height="44" rx="7" class="fr ln r"/><text x="271" y="43.5" text-anchor="middle" class="ti sm">RV</text><text x="271" y="56.5" text-anchor="middle" class="sm">78%</text><rect x="308" y="24" width="50" height="44" rx="7" class="fr ln r"/><text x="333" y="43.5" text-anchor="middle" class="ti sm">PA</text><text x="333" y="56.5" text-anchor="middle" class="sm">78%</text><line x1="235" y1="46" x2="245" y2="46" class="ln k th"/><line x1="297" y1="46" x2="307" y2="46" class="ln k th"/><rect x="234" y="104" width="74" height="40" rx="7" class="fr ln r"/><text x="271" y="121.5" text-anchor="middle" class="ti sm">LV</text><text x="271" y="134.5" text-anchor="middle" class="sm">97%</text><line x1="271" y1="102" x2="271" y2="73" class="ln r"/><path d="M266 79 L271 71 L276 79" class="ln r"/><text x="280" y="91" class="sm">leak</text><text x="89" y="164" text-anchor="middle" class="sm">No step-up: SvO₂ low</text><text x="271" y="164" text-anchor="middle" class="sm">Step-up: SvO₂ high, body starved</text></svg><figcaption>Illustrative numbers. The saturation jumps between RA and RV, so a neck-line sample can miss it.</figcaption></figure>
+    <div class="tbl-wrap"><table>
+      <tr><th>Cause</th><th>Why</th><th>Look for</th></tr>
+      <tr><td><b>Septal rupture</b></td><td>Red blood crosses into the RV; the body gets less</td><td>New murmur, sudden drop, saturation step-up from RA to PA. Cases cluster within hours and at days 3–5</td></tr>
+      <tr><td><b>Inflammatory vasodilation or sepsis</b></td><td>Tissues extract poorly</td><td>Fever, low or normal SVR. Almost a fifth of the SHOCK trial had signs suggesting sepsis. Take cultures</td></tr>
+      <tr><td><b>Gut or leg ischaemia</b></td><td>Lactate from one region, normal blood from the rest</td><td>Rising pressor need, tight abdomen, cold leg, a device sheath</td></tr>
+      <tr><td><b>Adrenaline</b></td><td>Makes lactate directly</td><td>Lactate and glucose rise after a dose increase while the patient improves. Exclude the others first</td></tr>
+      <tr><td><b>Liver</b></td><td>Clears lactate slowly</td><td>INR and ALT rising</td></tr>
+      <tr><td><b>Misleading number</b></td><td>Low oxygen use, or a bad sample</td><td>Sedation, cooling, wedged PA catheter, VA-ECMO</td></tr>
+    </table></div>
+    <div class="note warn"><b>The sample site matters.</b> The shunt enters at the RV, so it raises a <b>PA</b> sample. A neck-line ScvO₂ can stay normal or low, and that does not exclude a rupture. With a shunt, thermodilution reads lung flow and overstates what the body gets.</div>
+    <ol>
+      <li><b>Echo with colour across the septum.</b> Check the papillary muscles and pericardium too.</li>
+      <li>Repeat both gases from confirmed lines. With a PA catheter, compare RA and PA saturations.</li>
+      <li><b>CO₂ gap.</b> Over 0.8 kPa means flow is still too low, whatever the SvO₂ (Module 14).</li>
+      <li>Repeat the ECG and discuss angiography if ischaemia is ongoing.</li>
+      <li>Examine the abdomen and both legs. CT angiography if in doubt.</li>
+    </ol>
+    <p><b>Do not</b> add an inotrope just to chase the lactate, and do not wean support because the SvO₂ looks good.</p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">3</span> If it is a rupture</h3>
+    <p>Call the cardiac surgeon and the shock team at once. Transfer if you have no surgeon on site.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Rupture</th><th>First-line bridge</th><th>Impella</th><th>VA-ECMO</th><th>Repair</th></tr>
+      <tr><td><b>Septum</b></td><td>Lower the afterload; balloon pump</td><td>Relative contraindication: can reverse the shunt and cause hypoxaemia. Selected cases only</td><td>Refractory shock. Raises afterload, so plan a vent</td><td>Team decision. Later repair looks better in studies, possibly only because the sickest die first; early if shock is refractory</td></tr>
+      <tr><td><b>Papillary muscle</b></td><td>Lower the afterload; balloon pump</td><td>Caution: the inlet can injure the mitral apparatus</td><td>Salvage, with a vent</td><td>Emergency, within 24 hours</td></tr>
+      <tr><td><b>Free wall</b></td><td>None replaces surgery. Drain tamponade only as a holding step</td><td>Contraindicated</td><td>Salvage while theatre is arranged</td><td>Immediate</td></tr>
+    </table></div>
+    <div class="note"><b>Why the balloon pump here,</b> when it is not routine in infarct shock? A lower afterload sends less blood through the hole or back across the mitral valve.</div>
+    <p><b>Pressure:</b> use the least vasopressor that keeps the organs perfused. Driving MAP up pushes more blood the wrong way. Dobutamine needs care too.</p>
+    <p>In a review of 68 patients with a septal rupture on an Impella, the shunt reversed in 2. That is uncommon, but watch arterial oxygen closely if one is used. The evidence is mostly small observational series.</p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">4</span> Levosimendan, or go to a device?</h3>
+    <p><b>Do not make levosimendan a step to get through first.</b> It can be added, but it should not delay a device in a patient who is getting worse.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Reasonable</th><th>Not the answer</th></tr>
+      <tr><td>Low output with pressure holding on little or no vasopressor</td><td>SCAI D or E, or a rising lactate</td></tr>
+      <tr><td>Already on a beta-blocker: ESC 2026 says it may be preferred to dobutamine</td><td>Low MAP: it vasodilates</td></tr>
+      <tr><td>Stunned heart with no need for a device yet, or no device option</td><td>CrCl under 30, or previous torsades</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Weak evidence.</b> ESC 2026 found no relevant randomised trials in cardiogenic shock. LevoHeartShock was still running in the latest source found.</li>
+      <li><b>Slow and hard to undo.</b> Without a loading dose it takes hours to build, and the effect lasts 7–10 days.</li>
+      <li><b>Dose:</b> 0.05–0.2 µg/kg/min for 24 hours. No loading dose if pressure is borderline (Module 18).</li>
+      <li><b>On VA-ECMO it did not speed weaning.</b> LEVOECMO, 205 patients: 68.3% weaned by day 30 in both groups. Ventricular arrhythmia 17.8% against 8.7%.</li>
+      <li><b>Adrenaline is a poor alternative here.</b> A small infarct-shock trial stopped early because of more refractory shock with it than with noradrenaline.</li>
+    </ul>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">5</span> What the Impella trial says about SCAI D</h3>
+    <ul>
+      <li><b>Who:</b> 1,211 screened, 360 randomised, 355 analysed. Stage C 56%, D 28%, E 16%.</li>
+      <li><b>Result:</b> 180-day death 45.8% with the pump and 58.5% without (hazard ratio 0.74).</li>
+      <li><b>Stage D alone:</b> no separate mortality result was found. The nearest clue is pressure: with MAP under 64 the hazard ratio was 0.61.</li>
+      <li><b>The label differs:</b> the trial staged patients by lactate and blood pressure, not by failure of 30 minutes of treatment.</li>
+      <li><b>Harm:</b> bleeding 21.8% v 11.9%, limb ischaemia 5.6% v 1.1%, renal replacement 41.9% v 26.7%.</li>
+      <li><b>Escalation:</b> 16% of the pump group still needed another device.</li>
+      <li><b>Weak points:</b> open label, ten years to recruit, and no longer significant when analysed by treatment received.</li>
+    </ul>
+    <p>ESC 2026: a microaxial pump should be considered in <i>selected</i> STEMI shock with LV failure and no risk of hypoxic brain injury (Class IIa). Routine support in unselected patients is Class III, harm.</p>
+    <p class="muted">The trial paper itself could not be opened. Figures come from published summaries and later analyses. Score and full criteria: Module 19 §17.</p>
+    <p class="more">Sources: <a class="src" href="https://www.thebottomline.org.uk/summaries/danger-shock-microaxial-flow-pump-in-infarct-related-cardiogenic-shock/" target="_blank" rel="noopener">DanGer Shock summary</a> · <a class="src" href="https://www.wikijournalclub.org/wiki/DanGer_Shock" target="_blank" rel="noopener">DanGer Shock, second summary</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12398770/" target="_blank" rel="noopener">DanGer Shock pressure analysis (targets)</a> · <a class="src" href="https://doi.org/10.1093/eurheartj/ehag100" target="_blank" rel="noopener">ESC heart failure 2026</a> · <a class="src" href="https://www.sts.org/sites/default/files/Expert%20Consensus/SCAI%20SHOCK.pdf" target="_blank" rel="noopener">SCAI stages 2022</a> · <a class="src" href="https://cbsmd.cn/CBS2017CMS/uploads/image/20210309/1615287351.pdf" target="_blank" rel="noopener">SCAI 2019 (30 minutes)</a> · <a class="src" href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000000985" target="_blank" rel="noopener">AHA mechanical complications</a> · <a class="src" href="https://recintervcardiol.org/en/review-articles/role-of-mechanical-circulatory-support-in-mechanical-complications-of-acute-myocardial-infarction" target="_blank" rel="noopener">Devices in ruptures, review</a> · <a class="src" href="https://academic.oup.com/icvts/article/40/1/ivae212/7924157" target="_blank" rel="noopener">Impella in septal rupture, 68 patients</a> · <a class="src" href="https://journals.sagepub.com/doi/10.1177/23247096241262514" target="_blank" rel="noopener">Septal rupture timing</a> · <a class="src" href="https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/486665" target="_blank" rel="noopener">Inflammation in the SHOCK trial</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12670262/" target="_blank" rel="noopener">LEVOECMO</a> · <a class="src" href="https://www.sfcardio.fr/wp-content/uploads/2026/04/USIC-ACVD-2603.pdf" target="_blank" rel="noopener">French shock guidance 2026</a></p>
   </div>
 </section>
 
