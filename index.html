@@ -413,7 +413,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
   <button data-m="abg"><span class="k">14</span>ABG / Acid–Base</button>
   <button data-m="conv"><span class="k">15</span>Dose Converter</button>
   <button data-m="deriv"><span class="k">16</span>Derived Values</button>
-  <button data-m="vis"><span class="k">17</span>VIS Trend</button><button data-m="drugs"><span class="k">18</span>Drugs</button><button data-m="mcs"><span class="k">19</span>MCS / Impella</button>
+  <button data-m="vis"><span class="k">17</span>VIS Trend</button><button data-m="drugs"><span class="k">18</span>Drugs</button><button data-m="mcs"><span class="k">19</span>MCS / Impella</button><button data-m="mir"><span class="k">20</span>MIRACLE₂</button>
 </nav>
 <div class="wrap" data-static="1">
 
@@ -2858,7 +2858,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
 <section class="module" id="m-mcs">
   <div class="eyebrow">Module 19 · mechanical support</div>
   <h2>Mechanical support — Impella, ECMO and choosing between them</h2>
-  <p class="lead">Which device for which ventricle, then how to run an Impella at the bedside: where it should sit, what the console is telling you, the purge, haemolysis, weaning, and what to do when the patient arrests on a pump. VA-ECMO itself is Module 06, the circuit is Module 07, and the two together are Module 06 §15.</p>
+  <p class="lead">Which device for which ventricle, then how to run an Impella at the bedside: where it should sit, what the console is telling you, the purge, haemolysis, weaning, and what to do when the patient arrests on a pump. VA-ECMO itself is Module 06, the circuit is Module 07, and the two together are Module 06 §15. After an out-of-hospital arrest, score the neurological risk first: Module 20.</p>
   <div class="note alarm"><b>How far to trust the numbers.</b> Device figures come from the manufacturer's instructions for use (the 2020 US versions were the ones readable), the 2025 EACTS/STS/AATS guideline, two 2025 UK consensus statements on emergencies, and named reviews — read on 23 December 2026 through an automated reader. The sources disagree in places and the section says where. Confirm against your console, the current instructions for use and your unit protocol.</div>
 
   <div class="panel sec">
@@ -3140,6 +3140,84 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <div class="note"><b>A normal SvO₂ does not clear the patient.</b> Sepsis, dead gut or limb, deep sedation and hypothermia all hold it up. Read it with the lactate and the CO₂ gap (Module 14 §5). Do not chase it above about 75%.</div>
     <p class="muted">The SvO₂ target, escalation triggers and cooling figures are sourced. The pressure table, haemoglobin target and time limits are clinical reasoning, not a published algorithm; your device team's protocol comes first.</p>
     <p class="more">Sources: <a class="src" href="https://www.ovid.com/jnls/asaiojournal/fulltext/10.1097/mat.0000000000001510~elso-interim-guidelines-for-venoarterial-extracorporeal" target="_blank" rel="noopener">ELSO adult VA-ECMO guideline 2021</a> · <a class="src" href="https://www.mdpi.com/2227-9059/13/9/2198" target="_blank" rel="noopener">Impella after DanGer, Biomedicines 2025</a> · <a class="src" href="https://www.crtonline.org/Assets/4c92e2af-7a8d-4b61-a689-e6991ced9561/637486622785430000/quick-reference-and-troubleshooting-guide-impella-heart-pump-pdf" target="_blank" rel="noopener">Abiomed quick reference</a> · <a class="src" href="https://ccforum.biomedcentral.com/articles/10.1186/cc13773" target="_blank" rel="noopener">Fever in ICU, Crit Care 2014</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3494806" target="_blank" rel="noopener">Surface cooling and shivering</a></p>
+  </div>
+</section>
+
+<section class="module" id="m-mir">
+  <div class="eyebrow">Module 20 · cardiac arrest score</div>
+  <h2>MIRACLE₂ — neurological risk after out-of-hospital arrest</h2>
+  <p class="lead">Seven facts available on arrival, scored 0 to 10, estimating the chance of a poor neurological outcome (Cerebral Performance Category 3–5). It was built at King's College Hospital for adults brought in with a pulse after an out-of-hospital arrest of presumed cardiac cause.</p>
+  <div class="note alarm"><b>Do not use it to withdraw treatment.</b> It informs early decisions on angiography, transfer and mechanical support, alongside clinical assessment. Formal prognostication waits until at least 72 hours (§5).</div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">1</span> Calculator</h3>
+    <div class="mirtool">
+      <div class="fieldgrid">
+        <div class="field"><label for="mir-w">Arrest witnessed?</label><select id="mir-w" data-mir="w"><option value="">Not known</option><option value="0">Witnessed</option><option value="1">Not witnessed</option></select></div>
+        <div class="field"><label for="mir-r">First rhythm</label><select id="mir-r" data-mir="r"><option value="">Not known</option><option value="0">Shockable</option><option value="1">Not shockable</option></select></div>
+        <div class="field"><label for="mir-p">Pupils after ROSC</label><select id="mir-p" data-mir="p"><option value="">Not known</option><option value="0">Reactive</option><option value="1">Not reactive</option></select></div>
+        <div class="field"><label for="mir-c">Rhythm changed?</label><select id="mir-c" data-mir="c"><option value="">Not known</option><option value="0">No</option><option value="1">Yes</option></select></div>
+        <div class="field"><label for="mir-e">Any adrenaline?</label><select id="mir-e" data-mir="e"><option value="">Not known</option><option value="0">None</option><option value="2">Yes, any dose</option></select></div>
+        <div class="field"><label for="mir-a">Age <span class="unit">years</span></label><input id="mir-a" data-mir="a" type="number" inputmode="numeric" min="18" max="110"></div>
+        <div class="field"><label for="mir-h">First pH <span class="unit">on arrival</span></label><input id="mir-h" data-mir="h" type="number" inputmode="decimal" step="0.01" min="6.3" max="7.8"></div>
+      </div>
+      <div class="note" id="mir-out" role="status" aria-live="polite" style="margin-top:14px">Enter what you know. Missing items give a range, not a guess.</div>
+      <p><button type="button" class="btn" data-mir-clear="1">Clear for next patient</button></p>
+      <p class="muted">Not saved on this device: it also clears when the app is closed.</p>
+    </div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">2</span> The points and what they mean</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Item</th><th>Points</th></tr>
+      <tr><td><b>M</b>issed: the arrest was not witnessed</td><td>1</td></tr>
+      <tr><td><b>I</b>nitial rhythm not shockable</td><td>1</td></tr>
+      <tr><td><b>R</b>eactivity: pupils not reactive after ROSC</td><td>1</td></tr>
+      <tr><td><b>A</b>ge: 60 or under scores 0; over 60 to 80 scores 1; over 80 scores 3</td><td>0, 1 or 3</td></tr>
+      <tr><td><b>C</b>hanging rhythms: any two of VF, PEA and asystole before ROSC</td><td>1</td></tr>
+      <tr><td><b>L</b>ow pH: under 7.20 on the first arterial gas, within 30 minutes of arrival</td><td>1</td></tr>
+      <tr><td><b>E</b>pinephrine (adrenaline): any dose during the arrest</td><td>2</td></tr>
+    </table></div>
+    <figure class="fig"><svg viewBox="0 0 360 132" role="img" aria-label="Poor neurological outcome by MIRACLE2 band in the original study: 5.6 percent for 0 to 2, 55.4 percent for 3 to 4, 92.3 percent for 5 or more"><text x="4" y="14" class="ti sm">Poor neurological outcome at 6 months</text><text x="88" y="42" text-anchor="end" class="sm">Low: 0–2</text><rect x="96" y="28" width="12.3" height="20" rx="2" class="fB"/><text x="114" y="42" class="ti sm">5.6%</text><text x="88" y="74" text-anchor="end" class="sm">Medium: 3–4</text><rect x="96" y="60" width="121.9" height="20" rx="2" class="fk"/><text x="224" y="74" class="ti sm">55.4%</text><text x="88" y="106" text-anchor="end" class="sm">High: 5–10</text><rect x="96" y="92" width="203.1" height="20" rx="2" class="fR"/><text x="305" y="106" class="ti sm">92.3%</text><line x1="96" y1="22" x2="96" y2="118" class="ax"/></svg><figcaption>From the original 2020 study. The middle band is close to a coin toss, so on its own it should not change what you do.</figcaption></figure>
+    <p class="muted">One 2023 validation paper prints 2 points for age over 80. The original paper and other validations give 3, which is used here.</p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">3</span> When it applies, and when it does not</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Use it for</th><th>Not built for</th></tr>
+      <tr><td>Adults, arrest outside hospital</td><td><b>Arrest in hospital, including after cardiac surgery</b> — use the crash card and the reversible cause</td></tr>
+      <tr><td>ROSC achieved in the community</td><td>Ongoing arrest without ROSC, so not a rule for starting ECPR</td></tr>
+      <tr><td>Presumed cardiac cause</td><td>Trauma, drowning, overdose, intracranial bleeding, hypoxic arrest</td></tr>
+      <tr><td>On arrival at a cardiac arrest centre</td><td>Patients awake with a GCS of 15, or already with severe neurological disability</td></tr>
+    </table></div>
+    <div class="note warn"><b>Two items are easily misread.</b> Pupils: drugs, eye injury and old eye disease can all stop them reacting. pH: use the first arrival gas, not a later one after ventilation or bicarbonate.</div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">4</span> Using it with shock and mechanical support</h3>
+    <p>MIRACLE₂ estimates the <b>brain</b>. SCAI stage (Module 17) grades the <b>circulation</b>. Decide on support with both, because a pump cannot help a brain that will not recover, and a good brain is lost if the shock is left.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Band</th><th>Reasonable approach</th></tr>
+      <tr><td><b>Low, 0–2</b></td><td>Full active treatment. Do not hold back angiography or mechanical support on neurological grounds. Early waking is often possible once stable</td></tr>
+      <tr><td><b>Medium, 3–4</b></td><td>Treat as if recovery is possible. Decide on the ECG, shock stage, down-time, frailty and wishes; the score does not settle it</td></tr>
+      <tr><td><b>High, 5 or more</b></td><td>Senior shock-team discussion before invasive support. In one cohort, no subgroup with a high score gained from immediate angiography, including ST elevation and SCAI B–E. Intensive care and temperature control continue</td></tr>
+    </table></div>
+    <div class="note"><b>A high score is not certainty.</b> About 1 in 13 patients scoring 5 or more in the original study had a good outcome. Device choice, once support is agreed: Module 19 §1.</div>
+    <p class="muted">The approach column is clinical reasoning built on the studies, not a guideline pathway. No trial has shown that acting on the score improves outcome in the sources read here.</p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">5</span> How accurate it is, and what comes later</h3>
+    <ul>
+      <li><b>Original study:</b> AUC 0.90, then 0.84 and 0.91 in two outside cohorts.</li>
+      <li><b>At 5 or more:</b> specificity 90.8%, sensitivity 70.6%. A score under 5 does <b>not</b> rule out a poor outcome (negative predictive value 66.5%).</li>
+      <li><b>Weaker in proven coronary arrest:</b> AUC 0.81 in 77 French patients taken for emergency angiography.</li>
+      <li><b>Retrospective data</b> from centres with 24-hour angiography and mechanical support. It may not transfer elsewhere.</li>
+    </ul>
+    <p><b>From 72 hours</b>, if still unconscious and with sedation and other confounders excluded, use the ERC/ESICM 2025 approach: examination, EEG, evoked potentials, neuron-specific enolase and imaging. A poor outcome is likely only when <b>two or more</b> unfavourable predictors agree. MIRACLE₂ is not one of them.</p>
+    <p class="more">Sources: <a class="src" href="https://academic.oup.com/eurheartj/article/41/47/4508/5878044" target="_blank" rel="noopener">Pareek, Eur Heart J 2020</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11931903/" target="_blank" rel="noopener">District hospital validation 2025</a> · <a class="src" href="https://ncbi.nlm.nih.gov/pmc/articles/PMC10782425" target="_blank" rel="noopener">Validation 2023</a> · <a class="src" href="https://kclpure.kcl.ac.uk/portal/en/publications/miraclesub2sub-score-and-scai-grade-to-identify-patients-with-out/" target="_blank" rel="noopener">MIRACLE₂ with SCAI (abstract only)</a> · <a class="src" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9817342/" target="_blank" rel="noopener">Early waking, THAW</a> · <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/41271466/" target="_blank" rel="noopener">French coronary cohort 2025 (abstract only)</a> · <a class="src" href="https://www.resuscitationjournal.com/article/S0300-9572(25)00321-1/fulltext" target="_blank" rel="noopener">ERC/ESICM 2025</a></p>
   </div>
 </section>
 
@@ -3524,6 +3602,35 @@ function sumSync(){
   bar.children[1].textContent=n?'Next: '+n:'See the assessment';
   bar.hidden=false;
 }
+function miracle2(v){
+  const miss=[], bad=[]; let lo=0, hi=0;
+  function add(k,name,max){if(v[k]===''||v[k]==null){miss.push(name); hi+=max;}else{const n=Number(v[k]); lo+=n; hi+=n;}}
+  add('w','witnessed status',1); add('r','first rhythm',1); add('p','pupils',1); add('c','rhythm change',1); add('e','adrenaline',2);
+  const a=parseFloat(v.a), h=parseFloat(v.h);
+  if(!isNaN(a)&&a<18)return {na:'MIRACLE\u2082 was built for adults of 18 and over.'};
+  if(isNaN(a)||a>120){if(!isNaN(a))bad.push('age'); miss.push('age'); hi+=3;}else{const n=a>80?3:a>60?1:0; lo+=n; hi+=n;}
+  if(isNaN(h)||h<6.3||h>7.8){if(!isNaN(h))bad.push('pH'); miss.push('pH'); hi+=1;}else{const n=h<7.2?1:0; lo+=n; hi+=n;}
+  const band=function(s){return s<=2?0:s<=4?1:2;};
+  return {lo:lo,hi:hi,miss:miss,bad:bad,band:band(lo)===band(hi)?band(lo):-1};
+}
+function miracleHTML(r){
+  if(r.na)return ['warn','<b>Does not apply.</b> '+r.na];
+  if(r.miss.length===7&&!r.bad.length)return ['','Enter what you know. Missing items give a range, not a guess.'];
+  const B=[['Low risk','5.6%','Full active treatment; do not hold back angiography or support on neurological grounds.'],['Medium risk','55.4%','Close to a coin toss: decide on the rest of the picture.'],['High risk','92.3%','Senior shock-team discussion before invasive support. Not a reason to withdraw treatment.']];
+  const s=r.lo===r.hi?String(r.lo):r.lo+'\u2013'+r.hi;
+  let t='<b style="font-size:26px;line-height:1.2">'+s+'</b> <span class="muted">out of 10</span><br>';
+  t+=r.band<0?'<b>Band not settled yet.</b> The missing items could change it.':'<b>'+B[r.band][0]+'.</b> Poor neurological outcome in '+B[r.band][1]+' of this band in the original study. '+B[r.band][2];
+  if(r.bad.length)t+='<br><b>Check the '+r.bad.join(' and ')+':</b> outside the possible range, so not counted.';
+  if(r.miss.length)t+='<br>Missing: '+r.miss.join(', ')+'.';
+  return [r.band===2?'alarm':r.band===0?'':'warn',t];
+}
+function miracleSync(){
+  const o=document.getElementById('mir-out'); if(!o)return;
+  const v={}; [].forEach.call(document.querySelectorAll('[data-mir]'),function(e){v[e.getAttribute('data-mir')]=(e.validity&&e.validity.badInput)?'999':e.value;});
+  const r=miracleHTML(miracle2(v)); o.className='note'+(r[0]?' '+r[0]:''); o.innerHTML=r[1];
+}
+['input','change'].forEach(function(n){document.addEventListener(n,function(e){if(e.target&&e.target.getAttribute&&e.target.getAttribute('data-mir'))miracleSync();});});
+document.addEventListener('click',function(e){if(!e.target||!e.target.closest||!e.target.closest('[data-mir-clear]'))return; [].forEach.call(document.querySelectorAll('[data-mir]'),function(x){x.value='';}); miracleSync();});
 /*UI2-END*/
 /* ---------- nav helpers ---------- */
 const navEl=document.getElementById('nav');
