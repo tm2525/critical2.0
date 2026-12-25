@@ -197,7 +197,7 @@ tr:last-child td{border-bottom:none}
 .cv-range{font-family:var(--mono); font-size:12px}
 .cv-range.ok{color:var(--go)} .cv-range.warn{color:var(--warn)} .cv-range.alarm{color:var(--alarm)}
 #m-conv .unit{text-transform:none}
-#dgs-out .note,#csk-out .note{margin-top:14px} #m-deriv .panel{scroll-margin-top:112px} #m-nop .unit{text-transform:none} #nop-out .note{margin-top:12px} .dv-need{margin:14px 0 0; padding:0; list-style:none; font-size:14.5px} .dv-need li{padding:9px 0; border-top:1px solid var(--line)} .dv-need span{color:var(--muted)} .dv-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:10px; margin-top:12px}
+#eshunt-out .note,#shunt-out .note,#trend-out .note,#dgs-out .note,#csk-out .note{margin-top:14px} #m-deriv .panel{scroll-margin-top:112px} #m-nop .unit,#m-stemi .unit{text-transform:none} #nop-out .note{margin-top:12px} .dv-need{margin:14px 0 0; padding:0; list-style:none; font-size:14.5px} .dv-need li{padding:9px 0; border-top:1px solid var(--line)} .dv-need span{color:var(--muted)} .dv-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:10px; margin-top:12px}
 .dv-card{background:var(--panel-2,var(--panel)); border:1px solid var(--line); border-radius:10px; padding:10px 12px}
 .dv-card .k{font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
 .dv-card .v{font-family:var(--mono); font-size:22px; font-weight:600; margin-top:2px}
@@ -1283,7 +1283,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><td>1–4</td><td>Turn down in steps (e.g. to ~1.5 L/min, never below anticoag-safe minimum)</td><td>MAP, pulse pressure recovery, filling pressures, lactate</td></tr>
       <tr><td>5</td><td>Echo at low flow</td><td class="mono">aortic VTI &gt;10 cm · LVEF &gt;20–25% · TDI S′ &gt;6 cm/s</td></tr>
     </table></div>
-    <div class="note warn">These are the minimum values that went with successful weaning in the original study; Module 19 §10 gives stricter ones (12 cm, 25–30%) that leave more margin. Levosimendan did not speed weaning in a randomised trial (Module 22 §4). Low-flow trials raise stasis/thrombosis risk — ensure adequate anticoagulation and keep the trial brief.</div>
+    <div class="note warn">These are the minimum values that went with successful weaning in the original study; Module 19 §10 gives stricter ones (12 cm, 25–30%) that leave more margin. Levosimendan did not speed weaning in a randomised trial (Module 22 §5). Low-flow trials raise stasis/thrombosis risk — ensure adequate anticoagulation and keep the trial brief.</div>
   </div>
 
   <div class="panel sec">
@@ -3657,6 +3657,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
   <h2>Cardiogenic shock after a STEMI</h2>
   <p class="lead">The next move when shock is getting worse after an ST-elevation infarct: SCAI D, a rising SvO₂ with a rising lactate, a rupture, and whether to try levosimendan before a device.</p>
   <div class="note alarm"><b>After an infarct, not after surgery.</b> For low output after a cardiac operation use Modules 01 and 02.</div>
+  <p><b>Calculators.</b> Here: SvO₂ and lactate trend (§2), shunt size without or with a PA catheter (§3). Elsewhere: output without a PA catheter, Module 21. SVR and cardiac power, Module 16. Drug support trend, Module 17. Infusion rates, Module 15. DanGer Shock and CardShock scores, Module 19 §17 and Module 19 §18. Brain risk after arrest, Module 20.</p>
 
   <div class="panel sec">
     <h3><span class="secnum">1</span> SCAI D — the pathway</h3>
@@ -3677,7 +3678,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><td><b>LV, with the RV coping, not comatose</b></td><td>Impella CP. Check the trial criteria in Module 19 §17</td></tr>
       <tr><td><b>Both ventricles, severe hypoxaemia, or VT/VF that will not settle</b></td><td>VA-ECMO with a plan to vent the LV (Module 06 §10). Not routine</td></tr>
       <tr><td><b>RV alone</b></td><td>RV support (Module 04, Module 19 §9)</td></tr>
-      <tr><td><b>A rupture</b></td><td>Surgeon first; device as a bridge (§3)</td></tr>
+      <tr><td><b>A rupture</b></td><td>Surgeon first; device as a bridge (§4)</td></tr>
       <tr><td><b>Coma after an arrest</b></td><td>Outside the Impella trial. Decide with Module 20</td></tr>
     </table></div>
     <p class="muted">The order of steps and the recheck times are clinical reasoning, not a published SCAI D protocol. The targets are the trial's.</p>
@@ -3686,7 +3687,12 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
   <div class="panel sec">
     <h3><span class="secnum">2</span> SvO₂ rising and lactate rising</h3>
     <p><b>Treat this as a septal rupture until echo says otherwise.</b> Pump failure alone should make SvO₂ <i>fall</i>. Recovery is SvO₂ rising while lactate falls.</p>
-    <figure class="fig"><svg viewBox="0 0 360 172" role="img" aria-label="With a septal rupture, PA saturation is raised above RA saturation, for example RA 50 percent and PA 78 percent. In pump failure alone both are low, for example 50 and 48 percent."><text x="89" y="13" text-anchor="middle" class="ti sm">Pump failure alone</text><rect x="2" y="24" width="50" height="44" rx="7" class="fb ln b"/><text x="27" y="43.5" text-anchor="middle" class="ti sm">RA</text><text x="27" y="56.5" text-anchor="middle" class="sm">50%</text><rect x="64" y="24" width="50" height="44" rx="7" class="fb ln b"/><text x="89" y="43.5" text-anchor="middle" class="ti sm">RV</text><text x="89" y="56.5" text-anchor="middle" class="sm">48%</text><rect x="126" y="24" width="50" height="44" rx="7" class="fb ln b"/><text x="151" y="43.5" text-anchor="middle" class="ti sm">PA</text><text x="151" y="56.5" text-anchor="middle" class="sm">48%</text><line x1="53" y1="46" x2="63" y2="46" class="ln k th"/><line x1="115" y1="46" x2="125" y2="46" class="ln k th"/><rect x="52" y="104" width="74" height="40" rx="7" class="fr ln r"/><text x="89" y="121.5" text-anchor="middle" class="ti sm">LV</text><text x="89" y="134.5" text-anchor="middle" class="sm">97%</text><text x="271" y="13" text-anchor="middle" class="ti sm">Septal rupture</text><rect x="184" y="24" width="50" height="44" rx="7" class="fb ln b"/><text x="209" y="43.5" text-anchor="middle" class="ti sm">RA</text><text x="209" y="56.5" text-anchor="middle" class="sm">50%</text><rect x="246" y="24" width="50" height="44" rx="7" class="fr ln r"/><text x="271" y="43.5" text-anchor="middle" class="ti sm">RV</text><text x="271" y="56.5" text-anchor="middle" class="sm">78%</text><rect x="308" y="24" width="50" height="44" rx="7" class="fr ln r"/><text x="333" y="43.5" text-anchor="middle" class="ti sm">PA</text><text x="333" y="56.5" text-anchor="middle" class="sm">78%</text><line x1="235" y1="46" x2="245" y2="46" class="ln k th"/><line x1="297" y1="46" x2="307" y2="46" class="ln k th"/><rect x="234" y="104" width="74" height="40" rx="7" class="fr ln r"/><text x="271" y="121.5" text-anchor="middle" class="ti sm">LV</text><text x="271" y="134.5" text-anchor="middle" class="sm">97%</text><line x1="271" y1="102" x2="271" y2="73" class="ln r"/><path d="M266 79 L271 71 L276 79" class="ln r"/><text x="280" y="91" class="sm">leak</text><text x="89" y="164" text-anchor="middle" class="sm">No step-up: SvO₂ low</text><text x="271" y="164" text-anchor="middle" class="sm">Step-up: SvO₂ high, body starved</text></svg><figcaption>Illustrative numbers. The saturation jumps between RA and RV, so a neck-line sample can miss it.</figcaption></figure>
+    <div class="subhead">Calculator: two sets of gases</div>
+    <div class="fieldgrid"><div class="field"><label for="trend-l0">Lactate before <span class="unit">mmol/L</span></label><input id="trend-l0" data-trend="l0" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="trend-l1">Lactate now <span class="unit">mmol/L</span></label><input id="trend-l1" data-trend="l1" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="trend-s0">SvO₂ before <span class="unit">%</span></label><input id="trend-s0" data-trend="s0" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="trend-s1">SvO₂ now <span class="unit">%</span></label><input id="trend-s1" data-trend="s1" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="trend-h">Time between <span class="unit">hours</span></label><input id="trend-h" data-trend="h" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="trend-site">Venous sample from</label><select id="trend-site" data-trend="site"><option value="">Not entered</option><option value="pa">PA catheter</option><option value="neck">Neck line</option></select></div><div class="field"><label for="trend-a">PaCO₂ now <span class="unit">kPa</span></label><input id="trend-a" data-trend="a" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="trend-b">Venous PCO₂ now <span class="unit">kPa</span></label><input id="trend-b" data-trend="b" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="trend-adr">Adrenaline since then</label><select id="trend-adr" data-trend="adr"><option value="">None or same</option><option value="up">Went up</option><option value="down">Came down</option></select></div><div class="field"><label for="trend-dev">On VA-ECMO?</label><select id="trend-dev" data-trend="dev"><option value="">No</option><option value="ecmo">Yes</option></select></div></div>
+    <div class="cv-meta"><button type="button" class="btn" data-stm-act="trend ex">Load example</button><button type="button" class="btn" data-stm-act="trend clear">Clear</button></div>
+    <div id="trend-out" role="status" aria-live="polite"><p class="muted">Results appear here as you type.</p></div>
+    <p class="muted">A lactate change under 0.3 or an SvO₂ change under 5 points is treated as no change. Both limits are chosen, not published.</p>
+    <div class="subhead">What can cause it</div>
     <div class="tbl-wrap"><table>
       <tr><th>Cause</th><th>Why</th><th>Look for</th></tr>
       <tr><td><b>Septal rupture</b></td><td>Red blood crosses into the RV; the body gets less</td><td>New murmur, sudden drop, saturation step-up from RA to PA. Cases cluster within hours and at days 3–5</td></tr>
@@ -3696,7 +3702,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><td><b>Liver</b></td><td>Clears lactate slowly</td><td>INR and ALT rising</td></tr>
       <tr><td><b>Misleading number</b></td><td>Low oxygen use, or a bad sample</td><td>Sedation, cooling, wedged PA catheter, VA-ECMO</td></tr>
     </table></div>
-    <div class="note warn"><b>The sample site matters.</b> The shunt enters at the RV, so it raises a <b>PA</b> sample. A neck-line ScvO₂ can stay normal or low, and that does not exclude a rupture. With a shunt, thermodilution reads lung flow and overstates what the body gets.</div>
+    <div class="note warn"><b>The sample site matters.</b> The shunt enters at the RV, so it raises a <b>PA</b> sample. A neck-line ScvO₂ can stay normal or low, and that does not exclude a rupture. With a shunt, do not use thermodilution output: it overstates what the body gets.</div>
     <ol>
       <li><b>Echo with colour across the septum.</b> Check the papillary muscles and pericardium too.</li>
       <li>Repeat both gases from confirmed lines. With a PA catheter, compare RA and PA saturations.</li>
@@ -3708,21 +3714,66 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
   </div>
 
   <div class="panel sec">
-    <h3><span class="secnum">3</span> If it is a rupture</h3>
-    <p>Call the cardiac surgeon and the shock team at once. Transfer if you have no surgeon on site.</p>
+    <h3><span class="secnum">3</span> Shunt calculators — without and with a PA catheter</h3>
+    <div class="note alarm"><b>Colour Doppler across the septum makes the diagnosis.</b> These size the shunt and support the call. Never delay the echo for them.</div>
+    <div class="subhead">A · Without a PA catheter: echo</div>
+    <p>Compare flow leaving the right heart with flow leaving the left. With a ventricular shunt, the RVOT carries the extra blood and the LVOT carries what reaches the body.</p>
+    <div class="fieldgrid"><div class="field"><label for="eshunt-rv">RVOT VTI <span class="unit">cm</span></label><input id="eshunt-rv" data-eshunt="rv" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="eshunt-lv">LVOT VTI <span class="unit">cm</span></label><input id="eshunt-lv" data-eshunt="lv" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="eshunt-rd">RVOT diameter <span class="unit">cm</span></label><input id="eshunt-rd" data-eshunt="rd" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="eshunt-ld">LVOT diameter <span class="unit">cm</span></label><input id="eshunt-ld" data-eshunt="ld" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="eshunt-hr">Heart rate <span class="unit">/min</span></label><input id="eshunt-hr" data-eshunt="hr" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="eshunt-sbp">Systolic BP <span class="unit">mmHg</span></label><input id="eshunt-sbp" data-eshunt="sbp" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="eshunt-j">Jet across the septum <span class="unit">m/s</span></label><input id="eshunt-j" data-eshunt="j" type="text" inputmode="decimal" autocomplete="off"></div></div>
+    <div class="cv-meta"><button type="button" class="btn" data-stm-act="eshunt ex">Load example</button><button type="button" class="btn" data-stm-act="eshunt clear">Clear</button></div>
+    <div id="eshunt-out" role="status" aria-live="polite"><p class="muted">Results appear here as you type.</p></div>
+    <ul>
+      <li><b>Quick check, no diameters:</b> RVOT VTI ÷ LVOT VTI. It was 1 to 1 in people without a shunt and 1.5 to 1 with an atrial septal defect.</li>
+      <li><b>Qp:Qs</b> = (RVOT diameter² × VTI) ÷ (LVOT diameter² × VTI). Without a shunt it measured 1.01, give or take 0.09.</li>
+      <li><b>RV systolic pressure</b> = systolic BP − 4 × jet velocity². Not valid with aortic stenosis or outflow obstruction.</li>
+      <li><b>Weak points:</b> the RVOT diameter is hard to measure and is squared. It was less accurate with large defects. Most testing was in atrial defects or children, not in infarct rupture.</li>
+    </ul>
+    <p><b>Before the echo, with no PA catheter:</b> no blood gas number reliably shows a shunt. A neck-line ScvO₂ is taken upstream of the hole, so it can be normal or low. It can still estimate body flow (Module 21).</p>
+    <p class="more">Sources: <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/3339172/" target="_blank" rel="noopener">Doppler Qp:Qs against oximetry in adults (abstract)</a> · <a class="src" href="https://academic.oup.com/eurheartj/article/43/Supplement_2/ehac544.166/6743678" target="_blank" rel="noopener">VTI ratio, Eur Heart J 2022 (abstract)</a> · <a class="src" href="https://www.academia.edu/19542158/Comparison_of_four_Doppler_echocardiographic_methods_for_calculating_pulmonary_to_systemic_shunt_flow_ratios_in_patients_with_ventricular_septal_defect" target="_blank" rel="noopener">Doppler methods in ventricular defects, children</a> · <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/9233743/" target="_blank" rel="noopener">RV pressure from the jet, 12 septal ruptures</a></p>
+    <div class="subhead">B · With a PA catheter: saturations</div>
+    <p><b>A rising SvO₂ alone is a clue, not proof.</b> The step-up from RA or neck line to PA is more specific: with a shunt the PA rises while the neck line stays put. If both rise together, think sepsis, sedation or better flow.</p>
+    <p>Normally the PA saturation is the lower one: in cardiogenic shock after surgery the neck line read about 7 points higher. A clearly higher PA reading points to a shunt.</p>
+    <figure class="fig"><svg viewBox="0 0 360 172" role="img" aria-label="With a septal rupture, PA saturation is raised above RA saturation, for example RA 50 percent and PA 78 percent. In pump failure alone both are low, for example 50 and 48 percent."><text x="89" y="13" text-anchor="middle" class="ti sm">Pump failure alone</text><rect x="2" y="24" width="50" height="44" rx="7" class="fb ln b"/><text x="27" y="43.5" text-anchor="middle" class="ti sm">RA</text><text x="27" y="56.5" text-anchor="middle" class="sm">50%</text><rect x="64" y="24" width="50" height="44" rx="7" class="fb ln b"/><text x="89" y="43.5" text-anchor="middle" class="ti sm">RV</text><text x="89" y="56.5" text-anchor="middle" class="sm">48%</text><rect x="126" y="24" width="50" height="44" rx="7" class="fb ln b"/><text x="151" y="43.5" text-anchor="middle" class="ti sm">PA</text><text x="151" y="56.5" text-anchor="middle" class="sm">48%</text><line x1="53" y1="46" x2="63" y2="46" class="ln k th"/><line x1="115" y1="46" x2="125" y2="46" class="ln k th"/><rect x="52" y="104" width="74" height="40" rx="7" class="fr ln r"/><text x="89" y="121.5" text-anchor="middle" class="ti sm">LV</text><text x="89" y="134.5" text-anchor="middle" class="sm">97%</text><text x="271" y="13" text-anchor="middle" class="ti sm">Septal rupture</text><rect x="184" y="24" width="50" height="44" rx="7" class="fb ln b"/><text x="209" y="43.5" text-anchor="middle" class="ti sm">RA</text><text x="209" y="56.5" text-anchor="middle" class="sm">50%</text><rect x="246" y="24" width="50" height="44" rx="7" class="fr ln r"/><text x="271" y="43.5" text-anchor="middle" class="ti sm">RV</text><text x="271" y="56.5" text-anchor="middle" class="sm">78%</text><rect x="308" y="24" width="50" height="44" rx="7" class="fr ln r"/><text x="333" y="43.5" text-anchor="middle" class="ti sm">PA</text><text x="333" y="56.5" text-anchor="middle" class="sm">78%</text><line x1="235" y1="46" x2="245" y2="46" class="ln k th"/><line x1="297" y1="46" x2="307" y2="46" class="ln k th"/><rect x="234" y="104" width="74" height="40" rx="7" class="fr ln r"/><text x="271" y="121.5" text-anchor="middle" class="ti sm">LV</text><text x="271" y="134.5" text-anchor="middle" class="sm">97%</text><line x1="271" y1="102" x2="271" y2="73" class="ln r"/><path d="M266 79 L271 71 L276 79" class="ln r"/><text x="280" y="91" class="sm">leak</text><text x="89" y="164" text-anchor="middle" class="sm">No step-up: SvO₂ low</text><text x="271" y="164" text-anchor="middle" class="sm">Step-up: SvO₂ high, body starved</text></svg><figcaption>Illustrative numbers. The saturation jumps between RA and RV, so a neck-line sample can miss it.</figcaption></figure>
+    <div class="fieldgrid"><div class="field"><label for="shunt-sa">SaO₂ <span class="unit">% (ABG)</span></label><input id="shunt-sa" data-shunt="sa" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="shunt-pa">PA saturation <span class="unit">%</span></label><input id="shunt-pa" data-shunt="pa" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="shunt-ra">RA saturation <span class="unit">%</span></label><input id="shunt-ra" data-shunt="ra" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="shunt-svc">Neck-line saturation <span class="unit">%</span></label><input id="shunt-svc" data-shunt="svc" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="shunt-dev">On VA-ECMO?</label><select id="shunt-dev" data-shunt="dev"><option value="">No</option><option value="ecmo">Yes</option></select></div></div>
+    <div class="cv-meta"><button type="button" class="btn" data-stm-act="shunt ex">Load example</button><button type="button" class="btn" data-stm-act="shunt clear">Clear</button></div>
+    <div id="shunt-out" role="status" aria-live="polite"><p class="muted">Results appear here as you type.</p></div>
+    <div class="subhead">How it works</div>
+    <ul>
+      <li><b>Step-up.</b> Without a shunt, a PA reading more than 5.6 points above the RA, or 8.7 above the neck line, happens about 1 time in 100. Above 3.5 or 5.9 it is about 1 in 20, shown as possible.</li>
+      <li><b>Qp:Qs</b> = (SaO₂ − venous saturation) ÷ (SaO₂ − PA saturation). The pulmonary veins are assumed to match SaO₂. Both the neck line and an RA sample with tricuspid regurgitation make the shunt look <i>smaller</i> than it is.</li>
+      <li><b>Do not use thermodilution output</b> with a shunt. It reads high because it counts the shunted blood.</li>
+    </ul>
+    <p><b>A published case:</b> inferior infarct with septal rupture, neck line 56.6%, PA 76.8%. A step-up of 20 points.</p>
+    <p class="muted">Severe mitral regurgitation, sepsis and a wedged catheter also raise the PA reading. This supports the echo; it does not replace it.</p>
+    <p class="more">Sources: <a class="src" href="https://doi.org/10.1136/hrt.42.6.690" target="_blank" rel="noopener">Step-up limits, Br Heart J 1979 (abstract)</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11443242/" target="_blank" rel="noopener">Oximetry run, PMC 2024</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4971987/" target="_blank" rel="noopener">Thermodilution with a septal rupture</a> · <a class="src" href="https://www.uscjournal.com/articles/ventricular-septal-rupture-contemporary-review-pathophysiology-diagnosis-management-and?language_content_entity=en" target="_blank" rel="noopener">Septal rupture review 2026</a> · <a class="src" href="https://ccforum.biomedcentral.com/articles/10.1186/cc12118" target="_blank" rel="noopener">Neck line v PA in cardiogenic shock</a> · NEJM Case 8-2024</p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">4</span> Rupture — signs, and what to do</h3>
+    <p><b>Think of it</b> when a patient deteriorates suddenly, or more than the infarct explains. ESC 2023: a suspected mechanical complication needs echo immediately.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Rupture</th><th>Signs</th><th>Echo</th></tr>
+      <tr><td><b>Septum</b></td><td>New chest pain, shock, lung congestion, right heart failure. Harsh pansystolic murmur at the left sternal edge, sometimes a thrill. Loud P2</td><td>Jet from LV to RV. Apical after an anterior infarct; basal and often complex after an inferior one</td></tr>
+      <tr><td><b>Papillary muscle</b></td><td>Sudden pulmonary oedema and shock. The murmur can be soft</td><td>Severe MR, torn muscle, hyperdynamic LV</td></tr>
+      <tr><td><b>Free wall</b></td><td>Chest pain, sudden hypotension, tamponade, PEA arrest</td><td>Effusion or clot in the pericardium</td></tr>
+    </table></div>
+    <div class="note warn"><b>No murmur does not exclude it.</b> In shock, flow across the hole can be too low for a thrill or even a murmur. Large V waves on the wedge are non-specific.</div>
+    <p><b>ECG:</b> in 85 anterior infarcts with septal rupture, 41% had inferior ST elevation and 29% a new right bundle branch block.</p>
+    <div class="subhead">What to do</div>
+    <p>Call the cardiac surgeon and the shock team at once. Transfer if you have no surgeon on site (ACC/AHA 2025, Class 1). Short-term support as a bridge is reasonable (Class 2a).</p>
     <div class="tbl-wrap"><table>
       <tr><th>Rupture</th><th>First-line bridge</th><th>Impella</th><th>VA-ECMO</th><th>Repair</th></tr>
-      <tr><td><b>Septum</b></td><td>Lower the afterload; balloon pump</td><td>Relative contraindication: can reverse the shunt and cause hypoxaemia. Selected cases only</td><td>Refractory shock. Raises afterload, so plan a vent</td><td>Team decision. Later repair looks better in studies, possibly only because the sickest die first; early if shock is refractory</td></tr>
+      <tr><td><b>Septum</b></td><td>Vasodilator if pressure allows, diuretic, balloon pump</td><td>Relative contraindication: can reverse the shunt and cause hypoxaemia. Selected cases only</td><td>Refractory shock. Raises afterload, so plan a vent</td><td>ESC 2023: wait beyond 7 days if the patient allows; operate promptly if shock is refractory or RV dysfunction persists. Later repair may look better only because the sickest die first</td></tr>
       <tr><td><b>Papillary muscle</b></td><td>Lower the afterload; balloon pump</td><td>Caution: the inlet can injure the mitral apparatus</td><td>Salvage, with a vent</td><td>Emergency, within 24 hours</td></tr>
       <tr><td><b>Free wall</b></td><td>None replaces surgery. Drain tamponade only as a holding step</td><td>Contraindicated</td><td>Salvage while theatre is arranged</td><td>Immediate</td></tr>
     </table></div>
     <div class="note"><b>Why the balloon pump here,</b> when it is not routine in infarct shock? A lower afterload sends less blood through the hole or back across the mitral valve.</div>
     <p><b>Pressure:</b> use the least vasopressor that keeps the organs perfused. Driving MAP up pushes more blood the wrong way. Dobutamine needs care too.</p>
     <p>In a review of 68 patients with a septal rupture on an Impella, the shunt reversed in 2. That is uncommon, but watch arterial oxygen closely if one is used. The evidence is mostly small observational series.</p>
+    <p class="more">Sources: <a class="src" href="https://academic.oup.com/eurheartj/article/44/38/3720/7243210" target="_blank" rel="noopener">ESC acute coronary syndromes 2023</a> · <a class="src" href="https://www.uniklinik-ulm.de/fileadmin/default/09_Sonstige/Klinische-Chemie/Downloads/ehad191_supplementary_data_ESC_Guideline_ACS_2023.pdf" target="_blank" rel="noopener">ESC supplement, Table S14</a> · <a class="src" href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000001309" target="_blank" rel="noopener">ACC/AHA acute coronary syndromes 2025</a> · <a class="src" href="https://www.nejm.org/doi/abs/10.1056/NEJMra020228" target="_blank" rel="noopener">Septal rupture review, NEJM 2002</a> · <a class="src" href="https://www.sciencedirect.com/science/article/abs/pii/S1553838918305323" target="_blank" rel="noopener">Septal rupture review 2018 (abstract)</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9307369/" target="_blank" rel="noopener">ECG in 85 septal ruptures</a></p>
   </div>
 
   <div class="panel sec">
-    <h3><span class="secnum">4</span> Levosimendan, or go to a device?</h3>
+    <h3><span class="secnum">5</span> Levosimendan, or go to a device?</h3>
     <p><b>Do not make levosimendan a step to get through first.</b> It can be added, but it should not delay a device in a patient who is getting worse.</p>
     <div class="tbl-wrap"><table>
       <tr><th>Reasonable</th><th>Not the answer</th></tr>
@@ -3740,19 +3791,19 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
   </div>
 
   <div class="panel sec">
-    <h3><span class="secnum">5</span> What the Impella trial says about SCAI D</h3>
+    <h3><span class="secnum">6</span> What the Impella trial says about SCAI D</h3>
     <ul>
-      <li><b>Who:</b> 1,211 screened, 360 randomised, 355 analysed. Stage C 56%, D 28%, E 16%.</li>
+      <li><b>Who:</b> 360 randomised, 355 analysed. Stage C 56%, D or E 44%.</li>
       <li><b>Result:</b> 180-day death 45.8% with the pump and 58.5% without (hazard ratio 0.74).</li>
-      <li><b>Stage D alone:</b> no separate mortality result was found. The nearest clue is pressure: with MAP under 64 the hazard ratio was 0.61.</li>
+      <li><b>Stage D alone:</b> no separate mortality result was found. The nearest clue is pressure: the benefit was confined to patients with a MAP below 63.</li>
       <li><b>The label differs:</b> the trial staged patients by lactate and blood pressure, not by failure of 30 minutes of treatment.</li>
-      <li><b>Harm:</b> bleeding 21.8% v 11.9%, limb ischaemia 5.6% v 1.1%, renal replacement 41.9% v 26.7%.</li>
-      <li><b>Escalation:</b> 16% of the pump group still needed another device.</li>
-      <li><b>Weak points:</b> open label, ten years to recruit, and no longer significant when analysed by treatment received.</li>
+      <li><b>Harm:</b> bleeding 22% v 12%, limb ischaemia 6% v 1%, renal replacement 41% v 26%.</li>
+      <li><b>Escalation:</b> about 18% of all patients, across both groups, needed further mechanical support.</li>
+      <li><b>Weak points:</b> open label and ten years to recruit. One non-peer-reviewed summary reports the benefit was no longer significant when analysed by treatment received.</li>
     </ul>
     <p>ESC 2026: a microaxial pump should be considered in <i>selected</i> STEMI shock with LV failure and no risk of hypoxic brain injury (Class IIa). Routine support in unselected patients is Class III, harm.</p>
-    <p class="muted">The trial paper itself could not be opened. Figures come from published summaries and later analyses. Score and full criteria: Module 19 §17.</p>
-    <p class="more">Sources: <a class="src" href="https://www.thebottomline.org.uk/summaries/danger-shock-microaxial-flow-pump-in-infarct-related-cardiogenic-shock/" target="_blank" rel="noopener">DanGer Shock summary</a> · <a class="src" href="https://www.wikijournalclub.org/wiki/DanGer_Shock" target="_blank" rel="noopener">DanGer Shock, second summary</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12398770/" target="_blank" rel="noopener">DanGer Shock pressure analysis (targets)</a> · <a class="src" href="https://doi.org/10.1093/eurheartj/ehag100" target="_blank" rel="noopener">ESC heart failure 2026</a> · <a class="src" href="https://www.sts.org/sites/default/files/Expert%20Consensus/SCAI%20SHOCK.pdf" target="_blank" rel="noopener">SCAI stages 2022</a> · <a class="src" href="https://cbsmd.cn/CBS2017CMS/uploads/image/20210309/1615287351.pdf" target="_blank" rel="noopener">SCAI 2019 (30 minutes)</a> · <a class="src" href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000000985" target="_blank" rel="noopener">AHA mechanical complications</a> · <a class="src" href="https://recintervcardiol.org/en/review-articles/role-of-mechanical-circulatory-support-in-mechanical-complications-of-acute-myocardial-infarction" target="_blank" rel="noopener">Devices in ruptures, review</a> · <a class="src" href="https://academic.oup.com/icvts/article/40/1/ivae212/7924157" target="_blank" rel="noopener">Impella in septal rupture, 68 patients</a> · <a class="src" href="https://journals.sagepub.com/doi/10.1177/23247096241262514" target="_blank" rel="noopener">Septal rupture timing</a> · <a class="src" href="https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/486665" target="_blank" rel="noopener">Inflammation in the SHOCK trial</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12670262/" target="_blank" rel="noopener">LEVOECMO</a> · <a class="src" href="https://www.sfcardio.fr/wp-content/uploads/2026/04/USIC-ACVD-2603.pdf" target="_blank" rel="noopener">French shock guidance 2026</a></p>
+    <p class="muted">The trial paper itself could not be opened. Figures come from peer-reviewed later analyses. Score and full criteria: Module 19 §17.</p>
+    <p class="more">Sources: <a class="src" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11188205/" target="_blank" rel="noopener">DanGer Shock commentary (deaths)</a> · <a class="src" href="https://www.thebottomline.org.uk/summaries/danger-shock-microaxial-flow-pump-in-infarct-related-cardiogenic-shock/" target="_blank" rel="noopener">Trial summary (not peer reviewed)</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12398770/" target="_blank" rel="noopener">DanGer Shock pressure analysis (targets)</a> · <a class="src" href="https://doi.org/10.1093/eurheartj/ehag100" target="_blank" rel="noopener">ESC heart failure 2026</a> · <a class="src" href="https://www.sts.org/sites/default/files/Expert%20Consensus/SCAI%20SHOCK.pdf" target="_blank" rel="noopener">SCAI stages 2022</a> · <a class="src" href="https://cbsmd.cn/CBS2017CMS/uploads/image/20210309/1615287351.pdf" target="_blank" rel="noopener">SCAI 2019 (30 minutes)</a> · <a class="src" href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000000985" target="_blank" rel="noopener">AHA mechanical complications</a> · <a class="src" href="https://recintervcardiol.org/en/review-articles/role-of-mechanical-circulatory-support-in-mechanical-complications-of-acute-myocardial-infarction" target="_blank" rel="noopener">Devices in ruptures, review</a> · <a class="src" href="https://academic.oup.com/icvts/article/40/1/ivae212/7924157" target="_blank" rel="noopener">Impella in septal rupture, 68 patients</a> · <a class="src" href="https://journals.sagepub.com/doi/10.1177/23247096241262514" target="_blank" rel="noopener">Septal rupture timing</a> · <a class="src" href="https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/486665" target="_blank" rel="noopener">Inflammation in the SHOCK trial</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12670262/" target="_blank" rel="noopener">LEVOECMO</a> · <a class="src" href="https://www.sfcardio.fr/wp-content/uploads/2026/04/USIC-ACVD-2603.pdf" target="_blank" rel="noopener">French shock guidance 2026</a></p>
   </div>
 </section>
 
@@ -4192,6 +4243,88 @@ function cskSync(){
 }
 ['input','change'].forEach(function(n){document.addEventListener(n,function(e){if(e.target&&e.target.getAttribute&&e.target.getAttribute('data-csk'))cskSync();});});
 document.addEventListener('click',function(e){if(!e.target||!e.target.closest||!e.target.closest('[data-csk-clear]'))return; [].forEach.call(document.querySelectorAll('[data-csk]'),function(x){x.value='';}); cskSync();});
+/* Module 22: shunt calculator and SvO2-lactate trend */
+function stmNum(v,k,a,b,t,bad){const s=String(v[k]==null?'':v[k]).trim().replace(',','.'); if(s==='')return NaN; const n=Number(s); if(isNaN(n)||n<a||n>b){bad.push(t); return NaN;} return n;}
+function shuntCalc(v){
+  const bad=[], N=function(k,a,b,t){return stmNum(v,k,a,b,t,bad);};
+  const sa=N('sa',60,100,'SaO\u2082'), pa=N('pa',15,100,'PA saturation'), ra=N('ra',10,100,'RA saturation'), sv=N('svc',10,100,'neck-line saturation');
+  const r={bad:bad,rows:[],q:[],lvl:0}, ok=function(x){return !isNaN(x);};
+  if(v.dev==='ecmo'){r.head=['alarm','Not valid on VA-ECMO','The circuit changes these saturations. Use echo.']; return r;}
+  const step=function(a,n,hi,mid){if(!ok(a)||!ok(pa))return; const d=pa-a, l=d>hi?2:d>mid?1:0; r.lvl=Math.max(r.lvl,l); r.any=true; r.rows.push([n,(d>0?'+':'')+d.toFixed(1),'points',l===2?'hi':l===1?'lo':'ok','shunt likely over '+hi]);};
+  step(ra,'PA \u2212 RA',5.6,3.5); step(sv,'PA \u2212 neck line',8.7,5.9);
+  if(ok(sa)&&ok(pa)){
+    if(pa>=sa)bad.push('PA saturation (it should be below SaO\u2082; a wedged sample reads high)');
+    else if(sa-pa<3)r.close=true;
+    else [[ra,'RA'],[sv,'neck line']].forEach(function(m){if(ok(m[0])&&m[0]<sa)r.q.push([(sa-m[0])/(sa-pa),m[1]]);});
+  }
+  const qs=r.q.map(function(x){return x[0];}), show=r.lvl>0&&qs.length&&Math.max.apply(null,qs)>1;
+  if(show){const a=Math.min.apply(null,qs), b=Math.max.apply(null,qs), f=function(x,y,p){return x.toFixed(p)===y.toFixed(p)?x.toFixed(p):x.toFixed(p)+'\u2013'+y.toFixed(p);};
+    r.rows.unshift(['Lung to body flow, Qp:Qs',f(a,b,1),'to 1','hi','no shunt is 1.0']);
+  }
+  if((ok(sa)&&ok(pa)&&pa>=sa)||r.close){r.rows=[]; r.head=['warn','Check the PA sample','It is as red as arterial blood. A wedged catheter does this. Pull back, sample slowly and repeat. If it is real, the shunt is very large: echo now.'];}
+  else if(!r.any)r.head=ok(pa)&&pa>75?['warn','PA saturation is high','Now sample the RA and the neck line. That shows whether there is a step-up.']:['','Not enough yet','Enter the PA saturation with an RA or neck-line saturation. Add SaO\u2082 for the size of the shunt.'];
+  else if(r.lvl===2)r.head=['alarm','Step-up: shunt likely','Echo with colour across the septum now, and call the cardiac surgeon while it is done. Repeat the PA sample slowly to rule out a wedged catheter.'];
+  else if(r.lvl===1)r.head=['warn','Possible step-up','Repeat all samples together, and get an echo with colour.'];
+  else r.head=['','No step-up','This does not exclude a rupture. If you still suspect one, get an echo.'];
+  return r;
+}
+function stmCards(rows){return rows.length?'<div class="dv-grid">'+rows.map(function(c){return '<div class="dv-card '+c[3]+'"><div class="k">'+c[0]+'</div><div class="v">'+c[1]+'</div><div class="u">'+c[2]+'</div><div class="r">'+c[4]+'</div></div>';}).join('')+'</div>':'';}
+function stmHTML(r){return (r.bad.length?'<div class="note alarm"><b>Not used, check:</b> '+r.bad.join('; ')+'.</div>':'')+'<div class="note '+r.head[0]+'"><b style="font-size:18px;line-height:1.35">'+r.head[1]+'</b><br>'+r.head[2]+'</div>'+stmCards(r.rows)+(r.notes&&r.notes.length?'<ul class="dv-need">'+r.notes.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ul>':'');}
+function eshuntCalc(v){
+  const bad=[], N=function(q,a,b,t){return stmNum(v,q,a,b,t,bad);}, ok=function(){return [].every.call(arguments,function(x){return !isNaN(x);});};
+  const rd=N('rd',1.5,4.5,'RVOT diameter (needs cm)'), rv=N('rv',2,60,'RVOT VTI'), ld=N('ld',1.4,3,'LVOT diameter (needs cm)'), lv=N('lv',2,45,'LVOT VTI'), hr=N('hr',20,250,'heart rate'), j=N('j',0.3,7,'jet velocity (needs m/s)'), sbp=N('sbp',40,260,'systolic BP');
+  const r={bad:bad,rows:[],notes:[]}, area=Math.PI/4, ratio=rv/lv, q=(rd*rd*rv)/(ld*ld*lv), band=function(x){return x>=1.5?'hi':x>=1.2?'lo':'ok';};
+  if(ok(q))r.rows.push(['Lung to body flow, Qp:Qs',q.toFixed(1),'to 1',band(q),'no shunt is about 1.0']);
+  if(ok(ratio))r.rows.push(['RVOT \u00f7 LVOT VTI',ratio.toFixed(1),'quick check',band(ratio),'no shunt is about 1']);
+  if(ok(ld,lv,hr))r.rows.push(['Body flow',(area*ld*ld*lv*hr/1000).toFixed(1),'L/min',area*ld*ld*lv*hr/1000<4?'lo':'ok','from LVOT; usual 4\u20138']);
+  if(ok(rd,rv,hr))r.rows.push(['Lung flow',(area*rd*rd*rv*hr/1000).toFixed(1),'L/min','','from RVOT']);
+  if(ok(j,sbp)){const p=sbp-4*j*j; if(p<5)bad.push('jet velocity or systolic BP (the RV pressure comes out too low)'); else {r.rows.push(['RV systolic pressure',p.toFixed(0),'mmHg',p>35?'hi':'ok','systolic BP \u2212 4V\u00b2']); if(4*j*j<25)r.notes.push('<b>Low jet gradient ('+(4*j*j).toFixed(0)+' mmHg):</b> LV and RV pressures are nearly equal. That fits a large hole, a failing LV or a high RV pressure.');}}
+  const x=ok(q)?q:ratio;
+  if(!ok(x))r.head=['','Not enough yet','Enter the VTI at the RVOT and the LVOT for a quick check. Add both diameters for Qp:Qs.'];
+  else if(x>=1.5)r.head=['alarm','Lung flow well above body flow','This fits a left-to-right shunt. Look for the jet across the whole septum with colour, and call the cardiac surgeon.'];
+  else if(x>=1.2)r.head=['warn','Possible shunt','This is within reach of measurement error. Repeat the measurements and look again with colour.'];
+  else r.head=['','No excess lung flow measured','This does not exclude a rupture. The colour jet makes the diagnosis, not this number.'];
+  if(ok(q,ratio)&&band(q)!==band(ratio))r.notes.push('<b>The two ratios disagree.</b> Diameter is squared, so recheck the RVOT diameter first.');
+  return r;
+}
+function trendCalc(v){
+  const bad=[], N=function(k,a,b,t){return stmNum(v,k,a,b,t,bad);}, ok=function(x){return !isNaN(x);};
+  const l0=N('l0',0,35,'earlier lactate'), l1=N('l1',0,35,'lactate now'), h=N('h',0.1,48,'hours between'), s0=N('s0',10,98,'earlier SvO\u2082'), s1=N('s1',10,98,'SvO\u2082 now'), a=N('a',1.5,25,'PaCO\u2082 (kPa)'), b=N('b',1.5,30,'venous PCO\u2082 (kPa)');
+  const r={bad:bad,rows:[],notes:[]}, dl=l1-l0, ds=s1-s0;
+  let gap=b-a; if(ok(gap)&&gap<0){bad.push('the two PCO\u2082 values (venous should be higher)'); gap=NaN;}
+  if(ok(dl))r.rows.push(['Lactate change',(dl>0?'+':'')+dl.toFixed(1),ok(h)?'mmol/L in '+h+' h':'mmol/L',dl>=0.3?'hi':dl<=-0.3?'ok':'',l0>0?(dl>0?'+':'')+Math.round(dl/l0*100)+'% from '+l0:'']);
+  if(ok(ds))r.rows.push(['SvO\u2082 change',(ds>0?'+':'')+ds.toFixed(0),'points','','now '+s1+'%']);
+  if(ok(gap))r.rows.push(['CO\u2082 gap',gap.toFixed(1),'kPa',gap>0.8?'hi':'ok','low flow if over 0.8']);
+  const L=!ok(dl)?'':dl>=0.3?'up':dl<=-0.3?'down':'flat', S=!ok(ds)?'':ds>=5?'up':ds<=-5?'down':'flat', high=ok(s1)&&s1>=70, H=function(c,t,x){r.head=[c,t,x];};
+  if(v.dev==='ecmo')r.notes.push('<b>On VA-ECMO</b> the circuit sets the venous saturation. Judge flow from the pump, echo and lactate instead.');
+  if(!L||(!S&&!ok(s1)))H('','Not enough yet','Enter two lactates and at least the current SvO\u2082. Two SvO\u2082 values are better.');
+  else if(L==='up'&&v.dev==='ecmo')H('alarm','Lactate is rising on support','Check flow, the LV for distension, gut and legs, and re-image for a rupture.');
+  else if(L==='up'&&(S==='up'||(S!=='down'&&high)))H('alarm','Septal rupture until echo says otherwise',(S==='up'?'Lactate and SvO\u2082 are both rising':'Lactate is rising with a high SvO\u2082')+'. Echo with colour now, use the shunt calculator (\u00a73), then check gut and legs, sepsis and drugs.');
+  else if(L==='up'&&(S==='down'||(ok(s1)&&s1<60)))H('alarm','Flow is failing','Low delivery with a rising lactate. Shock team now and follow the pathway (\u00a71).');
+  else if(L==='up')H('alarm','Lactate is rising','SvO\u2082 does not explain it. Echo, measure output (Module 21), then look for gut or leg ischaemia, sepsis and drug effect.');
+  else if(L==='down'&&S==='down')H('warn','Mixed picture','Lactate is falling but extraction is rising. Check haemoglobin, oxygenation, agitation and output, and repeat in an hour.');
+  else if(L==='down')H('','Improving','Lactate is falling. Keep going and repeat.'+(l1>2?' It is still above 2.':''));
+  else H(l1>2?'warn':'','No clear change',l1>2?'Lactate is still raised and not clearing. Repeat in an hour and look for a cause.':'Lactate is steady and not raised.');
+  if(ok(gap)&&gap>0.8)r.notes.push('<b>Wide CO\u2082 gap:</b> flow is probably too low, whatever the SvO\u2082 says.');
+  if(ok(gap)&&gap<=0.8&&L==='up')r.notes.push('<b>Normal CO\u2082 gap:</b> total flow may be adequate. A shunt, one ischaemic region, sepsis or a drug can still be the cause.');
+  if(L==='up'&&v.adr==='up')r.notes.push('<b>Adrenaline went up:</b> it can raise lactate by itself. Accept that only once the other causes are excluded.');
+  if(L==='up'&&v.adr==='down')r.notes.push('<b>Adrenaline came down:</b> the drug is an unlikely cause of the rise. Check that another drug was not raised to replace it.');
+  if(v.site==='neck'&&L==='up')r.notes.push('<b>Neck-line sample:</b> it can miss a shunt at the ventricle and an ischaemic gut. A normal value reassures less.');
+  return r;
+}
+function stmSync(){
+  [['eshunt',eshuntCalc],['shunt',shuntCalc],['trend',trendCalc]].forEach(function(p){
+    const o=document.getElementById(p[0]+'-out'); if(!o)return; const v={}; let any=false;
+    [].forEach.call(document.querySelectorAll('[data-'+p[0]+']'),function(e){v[e.getAttribute('data-'+p[0])]=e.value; if(e.value!=='')any=true;});
+    o.innerHTML=any?stmHTML(p[1](v)):'<p class="muted">Results appear here as you type.</p>'; linkRefs(o);
+  });
+}
+['input','change'].forEach(function(n){document.addEventListener(n,function(e){if(e.target&&e.target.getAttribute&&(e.target.getAttribute('data-eshunt')||e.target.getAttribute('data-shunt')||e.target.getAttribute('data-trend')))stmSync();});});
+document.addEventListener('click',function(e){
+  const b=e.target&&e.target.closest&&e.target.closest('[data-stm-act]'); if(!b)return; const k=b.getAttribute('data-stm-act').split(' ');
+  const X=k[1]==='ex'?(k[0]==='eshunt'?{rd:'2.6',rv:'16',ld:'2.0',lv:'12',hr:'110',j:'3.0',sbp:'85'}:k[0]==='shunt'?{sa:'97',pa:'77',ra:'58',svc:'57'}:{l0:'3.1',l1:'4.4',h:'2',s0:'58',s1:'74',a:'4.6',b:'5.8',site:'pa',adr:'down'}):{};
+  [].forEach.call(document.querySelectorAll('[data-'+k[0]+']'),function(x){x.value=X[x.getAttribute('data-'+k[0])]||'';}); stmSync();
+});
 /*UI2-END*/
 function lcosVal(k){const e=document.getElementById(k); return e?e.value:'';}
 /* ---------- nav helpers ---------- */
