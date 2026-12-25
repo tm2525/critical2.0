@@ -197,7 +197,7 @@ tr:last-child td{border-bottom:none}
 .cv-range{font-family:var(--mono); font-size:12px}
 .cv-range.ok{color:var(--go)} .cv-range.warn{color:var(--warn)} .cv-range.alarm{color:var(--alarm)}
 #m-conv .unit{text-transform:none}
-#m-deriv .panel{scroll-margin-top:112px} #m-nop .unit{text-transform:none} #nop-out .note{margin-top:12px} .dv-need{margin:14px 0 0; padding:0; list-style:none; font-size:14.5px} .dv-need li{padding:9px 0; border-top:1px solid var(--line)} .dv-need span{color:var(--muted)} .dv-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:10px; margin-top:12px}
+#dgs-out .note{margin-top:14px} #m-deriv .panel{scroll-margin-top:112px} #m-nop .unit{text-transform:none} #nop-out .note{margin-top:12px} .dv-need{margin:14px 0 0; padding:0; list-style:none; font-size:14.5px} .dv-need li{padding:9px 0; border-top:1px solid var(--line)} .dv-need span{color:var(--muted)} .dv-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:10px; margin-top:12px}
 .dv-card{background:var(--panel-2,var(--panel)); border:1px solid var(--line); border-radius:10px; padding:10px 12px}
 .dv-card .k{font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
 .dv-card .v{font-family:var(--mono); font-size:22px; font-weight:600; margin-top:2px}
@@ -3164,6 +3164,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><td><b>SAVE</b></td><td>VA-ECMO for cardiogenic shock</td><td>AUC <b>0.58</b> in a 101-patient check, close to chance, and poorly calibrated</td></tr>
       <tr><td><b>ENCOURAGE</b></td><td>VA-ECMO after myocardial infarction</td><td>Did less well than REMEMBER in the original CABG cohort</td></tr>
       <tr><td><b>J-PVAD</b></td><td>Impella for cardiogenic shock</td><td>AUC 0.76, from a Japanese registry</td></tr>
+      <tr><td><b>DanGer-based, 0–4</b></td><td>Death after ST-elevation infarct</td><td>One Japanese cohort, no outside check found (§17)</td></tr>
       <tr><td><b>MIRACLE₂</b></td><td>Brain outcome after out-of-hospital arrest</td><td>Applies whichever device is used (Module 20)</td></tr>
     </table></div>
     <p>Do not set a SAVE result against a J-PVAD result to choose between devices. They were built in different patients.</p>
@@ -3173,6 +3174,38 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <p>Not settled. Across 10 observational studies (5,364 patients) short-term mortality was no different: risk ratio 0.92 for Impella, 95% confidence interval 0.76–1.10. Impella had about half the strokes, major bleeding and limb ischaemia. All 10 studies were at serious risk of bias, because sicker patients were more often given ECMO.</p>
     <p class="muted">The device table is physiology in line with §1 and §2, not a scored pathway. The scores were read from abstracts or online text, not every full paper.</p>
     <p class="more">Sources: <a class="src" href="https://ccforum.biomedcentral.com/articles/10.1186/s13054-019-2307-y" target="_blank" rel="noopener">REMEMBER, Crit Care 2019</a> · <a class="src" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10416794/" target="_blank" rel="noopener">REMEMBER external validation 2023</a> · <a class="src" href="https://jtd.amegroups.org/article/view/122135/html" target="_blank" rel="noopener">SAVE external validation, J Thorac Dis</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11798632/" target="_blank" rel="noopener">J-PVAD</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12896671/" target="_blank" rel="noopener">ECMO v Impella meta-analysis</a></p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">17</span> DanGer Shock — score and trial criteria</h3>
+    <p>Two different questions. The <b>score</b> estimates the risk of death. The <b>criteria</b> show whether the patient resembles those in whom an Impella CP saved lives.</p>
+    <div class="note alarm"><b>ST-elevation infarct only.</b> Neither part was built for low output after cardiac surgery, for other infarcts, or for VA-ECMO decisions.</div>
+    <div class="subhead">For the score</div>
+    <div class="fieldgrid"><div class="field"><label for="dgs-sbp">Systolic BP <span class="unit">mmHg</span></label><input id="dgs-sbp" data-dgs="sbp" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="dgs-lac">Lactate <span class="unit">mmol/L</span></label><input id="dgs-lac" data-dgs="lac" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="dgs-ef">LVEF <span class="unit">%</span></label><input id="dgs-ef" data-dgs="ef" type="text" inputmode="decimal" autocomplete="off"></div></div>
+    <div class="subhead">For the trial criteria</div>
+    <div class="fieldgrid"><div class="field"><label for="dgs-stemi">ST-elevation infarct?</label><select id="dgs-stemi" data-dgs="stemi"><option value="">Not entered</option><option value="yes">Yes</option><option value="no">No</option></select></div><div class="field"><label for="dgs-vaso">On a vasopressor?</label><select id="dgs-vaso" data-dgs="vaso"><option value="">Not entered</option><option value="yes">Yes</option><option value="no">No</option></select></div><div class="field"><label for="dgs-on">Time in shock</label><select id="dgs-on" data-dgs="on"><option value="">Not entered</option><option value="ok">24 hours or less</option><option value="bad">Over 24 hours</option></select></div><div class="field"><label for="dgs-coma">Comatose after out-of-hospital arrest?</label><select id="dgs-coma" data-dgs="coma"><option value="">Not entered</option><option value="ok">No</option><option value="bad">Yes, GCS under 8</option></select></div><div class="field"><label for="dgs-rv">Right ventricular failure?</label><select id="dgs-rv" data-dgs="rv"><option value="">Not entered</option><option value="ok">No</option><option value="bad">Yes</option></select></div><div class="field"><label for="dgs-mech">Rupture, septal defect, or significant AS or AR?</label><select id="dgs-mech" data-dgs="mech"><option value="">Not entered</option><option value="ok">None</option><option value="bad">Yes</option></select></div><div class="field"><label for="dgs-sv">SvO₂ <span class="unit">%, optional</span></label><input id="dgs-sv" data-dgs="sv" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="dgs-age">Age <span class="unit">years, optional</span></label><input id="dgs-age" data-dgs="age" type="text" inputmode="decimal" autocomplete="off"></div></div>
+    <div id="dgs-out" role="status" aria-live="polite"><p class="muted">Results appear here as you type.</p></div>
+    <p><button type="button" class="btn" data-dgs-clear="1">Clear for next patient</button></p>
+    <div class="subhead">The points</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>On arrival</th><th>Points</th></tr>
+      <tr><td>Systolic BP under 100 mmHg</td><td>1</td></tr>
+      <tr><td>Lactate 2.5 mmol/L or more</td><td>1</td></tr>
+      <tr><td>LVEF under 45%</td><td>2</td></tr>
+    </table></div>
+    <figure class="fig"><svg viewBox="0 0 360 160" role="img" aria-label="Deaths by 180 days by score: 0, 1.9 percent; 1, 2.8; 2, 6.1; 3, 16.4; 4, 42.7"><text x="4" y="12" class="ti sm">Deaths by 180 days, by score</text><text x="58" y="36" text-anchor="end" class="sm">Score 0</text><rect x="66" y="24" width="9.5" height="16" rx="2" class="fB"/><text x="81.5" y="36" class="ti sm">1.9%</text><text x="58" y="62" text-anchor="end" class="sm">Score 1</text><rect x="66" y="50" width="14.0" height="16" rx="2" class="fB"/><text x="86.0" y="62" class="ti sm">2.8%</text><text x="58" y="88" text-anchor="end" class="sm">Score 2</text><rect x="66" y="76" width="30.5" height="16" rx="2" class="fB"/><text x="102.5" y="88" class="ti sm">6.1%</text><text x="58" y="114" text-anchor="end" class="sm">Score 3</text><rect x="66" y="102" width="82.0" height="16" rx="2" class="fB"/><text x="154.0" y="114" class="ti sm">16.4%</text><text x="58" y="140" text-anchor="end" class="sm">Score 4</text><rect x="66" y="128" width="213.5" height="16" rx="2" class="fR"/><text x="285.5" y="140" class="ti sm">42.7%</text><line x1="66" y1="20" x2="66" y2="150" class="ax"/></svg><figcaption>Risk climbs steeply between 3 and 4. All patients had an ST-elevation infarct; only about 4% met all three criteria.</figcaption></figure>
+    <div class="subhead">What the trial found (355 patients)</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Outcome</th><th>Impella CP</th><th>Standard care</th></tr>
+      <tr><td><b>Death by 180 days</b></td><td>45.8%</td><td>58.5%</td></tr>
+      <tr><td>Renal replacement</td><td>42%</td><td>27%</td></tr>
+      <tr><td>Moderate or severe bleeding</td><td>22%</td><td>12%</td></tr>
+      <tr><td>Sepsis with a positive culture</td><td>11.7%</td><td>4.5%</td></tr>
+    </table></div>
+    <p>About one death was prevented for every 8 patients treated. Two later analyses of the same trial suggest where the benefit sits: systolic <b>under 82</b>, and age <b>under 77</b>. Both are exploratory, so use them to inform the discussion, not as cut-offs.</p>
+    <p><b>Expect worse outside a trial.</b> Among registry patients who fitted the criteria, 180-day mortality was 62.5% in one series and 71.8% in another.</p>
+    <p class="muted">The score came from one Japanese group of about 1,200 patients. Only its abstract and extracts could be read, and no outside validation was found. The trial paper itself could not be opened: criteria and results are from its later analyses, the abstract and published summaries.</p>
+    <p class="more">Sources: <a class="src" href="https://link.springer.com/article/10.1007/s00380-026-02754-4" target="_blank" rel="noopener">The 0–4 score, Heart and Vessels 2026</a> · <a class="src" href="https://www.nejm.org/doi/pdf/10.1056/NEJMoa2312572" target="_blank" rel="noopener">DanGer Shock, NEJM 2024</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12398770/" target="_blank" rel="noopener">Blood pressure analysis</a> · <a class="src" href="https://www.jacc.org/doi/full/10.1016/j.jacc.2024.11.003" target="_blank" rel="noopener">Age analysis, JACC</a> · <a class="src" href="https://www.jcvaonline.com/article/S1053-0770(25)00787-6/fulltext" target="_blank" rel="noopener">Complications summary, JCVA</a> · <a class="src" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12287854/" target="_blank" rel="noopener">Registry 1</a> · <a class="src" href="https://onlinelibrary.wiley.com/doi/10.1002/ccd.70239" target="_blank" rel="noopener">Registry 2</a></p>
   </div>
 </section>
 
@@ -3553,7 +3586,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <p>The echo figures come from 101 patients with heart-failure shock at one centre, not from patients after cardiac surgery. In over 15,000 catheter studies the assumed-VO₂ output differed from thermodilution by more than 20% in over a third. <b>If the echo and gas outputs disagree, trust the echo more, then recheck both.</b></p>
     <div class="note warn"><b>Float the catheter when the answer changes the device:</b> right ventricle in doubt, vasoplegia mixed with pump failure, echo and gases disagreeing, no response to treatment, or once a device is in and needs titrating. Do not delay support in a crashing patient to place one.</div>
     <p><b>Right ventricle signs used:</b> TAPSE under 14 mm, CVP 20 or more, low echo PAPi, and TAPSE ÷ PASP 0.4 or less. Two or more, or severe impairment by eye, counts as failing. TAPSE often falls after cardiac surgery even when the right ventricle is coping, so look at the whole ventricle.</p>
-    <p>The lean in §2 applies the physiology table in Module 19 §16 to your numbers, with LVEF under 45% (the DanGer Shock entry limit) taken as LV failure. It is <b>not a validated score</b>. The 25% band on the gas output is a chosen margin for the VO₂ guess, not a confidence interval.</p>
+    <p>The lean in §2 applies the physiology table in Module 19 §16 to your numbers, with LVEF under 45% (the DanGer Shock entry limit, Module 19 §17) taken as LV failure. It is <b>not a validated score</b>. The 25% band on the gas output is a chosen margin for the VO₂ guess, not a confidence interval.</p>
     <p class="more">Sources: <a class="src" href="https://academic.oup.com/ehjacc/article/13/9/646/7714818" target="_blank" rel="noopener">Echo v catheter in shock, EHJ Acute CVC 2024</a> · <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/32828777" target="_blank" rel="noopener">Echo cut-offs and mortality, Mayo CICU</a> · <a class="src" href="https://jamanetwork.com/journals/jamacardiology/fullarticle/2652883" target="_blank" rel="noopener">Assumed Fick v thermodilution, JAMA Cardiol 2017</a> · <a class="src" href="https://onlinejcf.com/article/S1071-9164(25)00757-2/abstract" target="_blank" rel="noopener">The same in cardiogenic shock (abstract)</a> · <a class="src" href="https://onlinejase.com/article/S0894-7317(25)00037-9/fulltext" target="_blank" rel="noopener">ASE right heart guideline 2025</a> · <a class="src" href="https://academic.oup.com/ejcts/article/68/3/ezaf296/8277356" target="_blank" rel="noopener">EACTS consensus 2025 (TAPSE and CVP limits)</a></p>
   </div>
 </section>
@@ -3927,6 +3960,47 @@ document.addEventListener('click',function(e){
   }
   noPacEls().forEach(function(x){x.value=s[x.getAttribute('data-nop')]||'';}); m.textContent=t; noPacSync();
 });
+/* Module 19 s17: DanGer Shock score (0-4) and trial criteria */
+function dgsCalc(v){
+  const bad=[], num=function(k,a,b,t){const s=String(v[k]==null?'':v[k]).trim().replace(',','.'); if(s==='')return NaN; const n=Number(s); if(isNaN(n)||n<a||n>b){bad.push(t); return NaN;} return n;};
+  const sbp=num('sbp',30,260,'systolic BP'), lac=num('lac',0,35,'lactate'), ef=num('ef',5,80,'LVEF'), sv=num('sv',10,95,'SvO\u2082'), age=num('age',18,110,'age (adults only)');
+  let lo=0, hi=0; const miss=[];
+  const pt=function(n,yes,p,t){if(isNaN(n)){hi+=p; miss.push(t);} else if(yes){lo+=p; hi+=p;}};
+  pt(sbp,sbp<100,1,'systolic BP'); pt(lac,lac>=2.5,1,'lactate'); pt(ef,ef<45,2,'LVEF');
+  const C=[]; const c=function(t,s){C.push([t,s]);}, sel=function(k,good){return v[k]?v[k]===good:null;};
+  c('ST-elevation infarct',sel('stemi','yes'));
+  c('Systolic under 100, or on a vasopressor',v.vaso==='yes'||sbp<100?true:(isNaN(sbp)||!v.vaso?null:false));
+  c('Lactate 2.5 or more, or SvO\u2082 under 55%',lac>=2.5||sv<55?true:(isNaN(lac)?null:false));
+  c('LVEF under 45%',isNaN(ef)?null:ef<45);
+  c('Shock for 24 hours or less',sel('on','ok'));
+  c('Not comatose after an out-of-hospital arrest',sel('coma','ok'));
+  c('Right ventricle not failing',sel('rv','ok'));
+  c('No mechanical complication, or significant aortic stenosis or regurgitation',sel('mech','ok'));
+  return {lo:lo,hi:hi,miss:miss,bad:bad,C:C,age:age,sbp:sbp,vaso:v.vaso};
+}
+function dgsHTML(r){
+  const M=['1.9%','2.8%','6.1%','16.4%','42.7%']; let t='';
+  if(r.bad.length)t+='<div class="note alarm"><b>Not used, check:</b> '+r.bad.join('; ')+'.</div>';
+  const s=r.lo===r.hi?String(r.lo):r.lo+'\u2013'+r.hi;
+  t+='<div class="note '+(r.lo===4?'alarm':r.hi>=3?'warn':'')+'"><b style="font-size:26px;line-height:1.2">'+s+'</b> <span class="muted">out of 4</span><br>';
+  t+=r.miss.length===3?'Enter systolic BP, lactate and LVEF for the score.':'<b>Death by 180 days in the study: '+(r.lo===r.hi?M[r.lo]:M[r.lo]+' to '+M[r.hi])+'.</b>'+(r.miss.length?' Missing: '+r.miss.join(', ')+'.':'');
+  if(r.vaso==='yes'&&r.sbp>=100)t+='<br>On a vasopressor, a systolic of 100 or more scores 0 but may hide shock. Read the score as a minimum.';
+  if(r.C[0][1]===false)t+='<br><b>This score was built only in ST-elevation infarcts, so it does not apply here.</b>';
+  t+='</div>';
+  const no=r.C.filter(function(c){return c[1]===false;}), un=r.C.filter(function(c){return c[1]===null;});
+  const h=no.length?['alarm','Outside the DanGer Shock trial group','The trial result does not apply directly. This is not the same as a contraindication: decide on physiology (\u00a716).']:un.length?['warn','Not settled yet',un.length+(un.length===1?' item':' items')+' still to enter.']:['','Fits the DanGer Shock trial group','The trial supports discussing an early Impella CP. Check the LV for clot, the valve and the leg vessels first (\u00a72).'];
+  t+='<div class="note '+h[0]+'" style="margin-top:12px"><b>'+h[1]+'.</b> '+h[2]+'</div><ul class="dv-need">'+no.concat(un,r.C.filter(function(c){return c[1]===true;})).map(function(c){return '<li><b>'+(c[1]===true?'Met':c[1]===false?'Not met':'Not entered')+'</b> <span>'+c[0]+'</span></li>';}).join('');
+  if(r.age>=77)t+='<li><b>Age 77 or over:</b> no survival benefit from the pump was seen at this age in a later look at the trial data.</li>';
+  if(r.sbp>=82&&!no.length)t+='<li><b>Systolic 82 or more:</b> the benefit was concentrated below 82 in a later look at the trial data.</li>';
+  return t+'</ul>';
+}
+function dgsSync(){
+  const o=document.getElementById('dgs-out'); if(!o)return; const v={}; let any=false;
+  [].forEach.call(document.querySelectorAll('[data-dgs]'),function(e){v[e.getAttribute('data-dgs')]=e.value; if(e.value!=='')any=true;});
+  o.innerHTML=any?dgsHTML(dgsCalc(v)):'<p class="muted">Results appear here as you type.</p>';
+}
+['input','change'].forEach(function(n){document.addEventListener(n,function(e){if(e.target&&e.target.getAttribute&&e.target.getAttribute('data-dgs'))dgsSync();});});
+document.addEventListener('click',function(e){if(!e.target||!e.target.closest||!e.target.closest('[data-dgs-clear]'))return; [].forEach.call(document.querySelectorAll('[data-dgs]'),function(x){x.value='';}); dgsSync();});
 /*UI2-END*/
 function lcosVal(k){const e=document.getElementById(k); return e?e.value:'';}
 /* ---------- nav helpers ---------- */
