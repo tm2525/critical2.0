@@ -197,7 +197,7 @@ tr:last-child td{border-bottom:none}
 .cv-range{font-family:var(--mono); font-size:12px}
 .cv-range.ok{color:var(--go)} .cv-range.warn{color:var(--warn)} .cv-range.alarm{color:var(--alarm)}
 #m-conv .unit{text-transform:none}
-#eshunt-out .note,#shunt-out .note,#trend-out .note,#dgs-out .note,#csk-out .note{margin-top:14px} #m-deriv .panel{scroll-margin-top:112px} #m-nop .unit,#m-stemi .unit{text-transform:none} .tks{border:0;margin:20px 0 0;padding:0;min-width:0} .tks legend{padding:0} .tk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4;cursor:pointer} .tk input{flex:0 0 auto;width:21px;height:21px;margin:0;accent-color:#2f6db0} #vsd-out .note{margin-top:12px} .qa{border-top:1px solid var(--line);padding:0} .qa summary{padding:12px 0;font-weight:600;font-size:15px;line-height:1.4;cursor:pointer} .qa p{margin:0 0 14px} #nop-out .note{margin-top:12px} .dv-need{margin:14px 0 0; padding:0; list-style:none; font-size:14.5px} .dv-need li{padding:9px 0; border-top:1px solid var(--line)} .dv-need span{color:var(--muted)} .dv-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:10px; margin-top:12px}
+#eshunt-out .note,#shunt-out .note,#trend-out .note,#dgs-out .note,#csk-out .note{margin-top:14px} #m-deriv .panel{scroll-margin-top:112px} #m-nop .unit,#m-stemi .unit,#m-prof .unit{text-transform:none} .tks{border:0;margin:20px 0 0;padding:0;min-width:0} .tks legend{padding:0} .tk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4;cursor:pointer} .tk input{flex:0 0 auto;width:21px;height:21px;margin:0;accent-color:#2f6db0} #vsd-out .note{margin-top:12px} .qa{border-top:1px solid var(--line);padding:0} .qa summary{padding:12px 0;font-weight:600;font-size:15px;line-height:1.4;cursor:pointer} .qa p{margin:0 0 14px} #nop-out .note{margin-top:12px} .dv-need{margin:14px 0 0; padding:0; list-style:none; font-size:14.5px} .dv-need li{padding:9px 0; border-top:1px solid var(--line)} .dv-need span{color:var(--muted)} .dv-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:10px; margin-top:12px}
 .dv-card{background:var(--panel-2,var(--panel)); border:1px solid var(--line); border-radius:10px; padding:10px 12px}
 .dv-card .k{font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
 .dv-card .v{font-family:var(--mono); font-size:22px; font-weight:600; margin-top:2px}
@@ -413,7 +413,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
   <button data-m="abg"><span class="k">14</span>ABG / Acid–Base</button>
   <button data-m="conv"><span class="k">15</span>Dose Converter</button>
   <button data-m="deriv"><span class="k">16</span>Derived Values</button>
-  <button data-m="vis"><span class="k">17</span>VIS Trend</button><button data-m="drugs"><span class="k">18</span>Drugs</button><button data-m="mcs"><span class="k">19</span>MCS / Impella</button><button data-m="mir"><span class="k">20</span>MIRACLE₂</button><button data-m="nop"><span class="k">21</span>Shock, no PA line</button><button data-m="stemi"><span class="k">22</span>STEMI shock</button><button data-m="vsd"><span class="k">23</span>VSD after STEMI</button>
+  <button data-m="vis"><span class="k">17</span>VIS Trend</button><button data-m="drugs"><span class="k">18</span>Drugs</button><button data-m="mcs"><span class="k">19</span>MCS / Impella</button><button data-m="mir"><span class="k">20</span>MIRACLE₂</button><button data-m="nop"><span class="k">21</span>Shock, no PA line</button><button data-m="stemi"><span class="k">22</span>STEMI shock</button><button data-m="vsd"><span class="k">23</span>VSD after STEMI</button><button data-m="prof"><span class="k">24</span>Which shock?</button><button data-m="index"><span class="k">25</span>All calculators and drawings</button>
 </nav>
 <div class="wrap" data-static="1">
 
@@ -2496,7 +2496,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <div class="note"><b>Lactate</b> — type A (hypoperfusion) vs type B (adrenaline/β-agonist glycolysis, metformin, liver, thiamine). A lactate that climbs <i>as you escalate adrenaline</i> is often type B — don't reflexively add flow the patient doesn't need. <b>Clearance</b> (about 10% an hour, or 20% every 2 h) is the goal, not a single value.</div>
       <div class="note"><b>ScvO₂ / SvO₂</b> — the flow-to-demand balance. <b>Low</b> (&lt; 60–65% / &lt; 55–60%) = delivery inadequate: raise CO, Hb or SaO₂, or lower demand. <b>High</b> with a rising lactate = impaired extraction / shunt (sepsis, cyanide, microcirculatory failure) — or a wedged sampling catheter.</div>
     </div>
-    <div class="note"><b>CO₂ gap (P<sub>v-a</sub>CO₂) = central venous CO₂ − arterial CO₂.</b> Normal <b>&lt; 6 mmHg (≈ 0.8 kPa)</b>. A <b>widened gap is a flow problem</b> — sluggish transit lets CO₂ accumulate. It is the most useful adjunct when the ScvO₂ looks reassuring: <b>ScvO₂ &gt; 70% with a wide CO₂ gap = the output is still inadequate</b> for the metabolic demand, and is a strong argument to raise flow.</div>
+    <div class="note"><b>CO₂ gap (P<sub>v-a</sub>CO₂) = central venous CO₂ − arterial CO₂.</b> Normal <b>&lt; 6 mmHg (≈ 0.8 kPa)</b>. A <b>widened gap is a flow problem</b> — sluggish transit lets CO₂ accumulate. It is the most useful adjunct when the ScvO₂ looks reassuring: <b>ScvO₂ &gt; 70% with a wide CO₂ gap = the output is still inadequate</b> for the metabolic demand, and is a strong argument to raise flow. <b>Measure the output first:</b> if it is already high, the numbers contradict each other (Module 24 §3).</div>
     <div class="tbl-wrap"><table>
       <tr><th>ScvO₂</th><th>CO₂ gap</th><th>Reading</th><th>Move</th></tr>
       <tr><td>Low</td><td>Wide</td><td>Frank low-output shock</td><td>Raise cardiac output (Module 01 ladder); correct Hb / SaO₂</td></tr>
@@ -3354,7 +3354,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <li><b>12-lead ECG, repeated.</b> Clear ST elevation, or a strong suspicion of coronary occlusion such as haemodynamic or electrical instability: immediate angiography.</li>
       <li><b>Echo.</b> LV and RV function, effusion, valves, aortic root. A dilated RV raises pulmonary embolism.</li>
       <li><b>CT head to pelvis</b> if the cause is unclear, without delaying angiography that is already indicated. Look for bleeding, dissection, embolism and injury from chest compressions.</li>
-      <li><b>Lactate from elsewhere:</b> gut or limb ischaemia, liver injury, seizures, and adrenaline itself (Module 05 §2). Do not settle on adrenaline until the others are excluded.</li>
+      <li><b>Lactate from elsewhere:</b> gut or limb ischaemia, liver injury, seizures, and adrenaline itself (Module 05 §2). Do not settle on adrenaline until the others are excluded. Which kind of shock: Module 24 §7.</li>
       <li><b>Measure flow.</b> SvO₂ or echo output (Module 21). An acceptable SvO₂ with a climbing lactate does not clear the gut. Sedation and cooling lower oxygen use, so the true output is lower than the gases suggest.</li>
     </ol>
     <div class="subhead">Targets</div>
@@ -3674,7 +3674,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
   <h2>Cardiogenic shock after a STEMI</h2>
   <p class="lead">The next move when shock is getting worse after an ST-elevation infarct: SCAI D, a rising SvO₂ with a rising lactate, a rupture, and whether to try levosimendan before a device.</p>
   <div class="note alarm"><b>After an infarct, not after surgery.</b> For low output after a cardiac operation use Modules 01 and 02.</div>
-  <p><b>Rupture suspected?</b> Bedside check, apical VSD and a teaching case: Module 23.</p>
+  <p><b>Rupture suspected?</b> Bedside check, apical VSD and a teaching case: Module 23. <b>Numbers do not fit?</b> Shock profile calculator: Module 24 §1.</p>
   <p><b>Calculators.</b> Here: SvO₂ and lactate trend (§2), shunt size without or with a PA catheter (§3). Elsewhere: output without a PA catheter, Module 21. SVR and cardiac power, Module 16. Drug support trend, Module 17. Infusion rates, Module 15. DanGer Shock and CardShock scores, Module 19 §17 and Module 19 §18. Brain risk after arrest, Module 20.</p>
 
   <div class="panel sec">
@@ -3872,7 +3872,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><td><b>CO₂ gap over 0.8 kPa</b></td><td>Flow too low, whatever the SvO₂</td><td>Measure output (Module 21)</td></tr>
     </table></div>
     <div class="note"><b>Falling haemoglobin lowers SvO₂.</b> If SvO₂ rises while haemoglobin falls, something else is pushing it up. Check the sample site first.</div>
-    <p class="muted">The pattern table is clinical reasoning. Fuller cause list: Module 22 §2.</p>
+    <p class="muted">The pattern table is clinical reasoning. Fuller cause list: Module 22 §2. Put all the numbers together: Module 24 §1.</p>
     <p class="more">Sources: <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9580452/" target="_blank" rel="noopener">WSES mesenteric ischaemia guideline 2022</a> · <a class="src" href="https://link.springer.com/content/pdf/10.1007/s00134-024-07363-1.pdf" target="_blank" rel="noopener">Mesenteric ischaemia in intensive care 2024</a></p>
   </div>
 
@@ -3889,6 +3889,17 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <li><b>See the mitral valve and pericardium</b> in the same study.</li>
       <li><b>Still unclear?</b> TOE, knowing the apex is far from the probe and can be missed. Then saturations, CT or ventriculography.</li>
     </ol>
+    <div class="subhead">TTE shows a hole, TOE does not</div>
+    <figure class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="Side view of the heart. The transthoracic probe on the chest wall sits next to the apex. The transoesophageal probe sits behind the left atrium, with the apex at the far end of its view."><rect x="4" y="20" width="16" height="170" rx="5" class="fg ln g th"/><text x="16" y="105" text-anchor="middle" class="sm" transform="rotate(-90 16 105)">chest wall</text><rect x="318" y="20" width="22" height="170" rx="10" class="fg ln g th"/><text x="333" y="105" text-anchor="middle" class="sm" transform="rotate(-90 333 105)">oesophagus</text><path d="M58 122 C80 60 150 40 214 46 L214 160 C150 172 86 160 58 122 Z" class="fr ln r"/><ellipse cx="258" cy="102" rx="42" ry="46" class="fr ln r"/><line x1="214" y1="60" x2="214" y2="146" class="ln k da th"/><text x="150" y="100" text-anchor="middle" class="ti">LV</text><text x="258" y="84" text-anchor="middle" class="ti">LA</text><circle cx="70" cy="122" r="9" class="ln r"/><rect x="20" y="112" width="12" height="24" rx="3" class="fk"/><rect x="306" y="92" width="12" height="24" rx="3" class="fk"/><path d="M34 124 L58 122" class="ln b"/><path d="M304 104 L84 120" class="ln b da"/><text x="28" y="186" text-anchor="start" class="ti sm">TTE: apex is close</text><text x="310" y="186" text-anchor="end" class="ti sm">TOE: apex is far, off axis</text><text x="26" y="14" text-anchor="start" class="sm">TTE probe</text><text x="334" y="14" text-anchor="end" class="sm">TOE probe</text><text x="96" y="146" text-anchor="start" class="sm">hole</text></svg><figcaption>Not to scale. TTE looks at the apex from close up. TOE looks from behind the left atrium, best for the mitral valve and the base of the septum.</figcaption></figure>
+    <p><b>A clear TOE makes an apical hole less likely. It does not exclude one.</b> Treat it as unsettled until a third test agrees.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Trust</th><th>When</th></tr>
+      <tr><td><b>The TTE</b></td><td>Fast systolic LV-to-RV jet on CW Doppler, or colour in two views that follows systole</td></tr>
+      <tr><td><b>The TOE</b></td><td>The TTE finding was a colour patch only, above all in 3D, and TOE had deep transgastric views of the apical septum with colour</td></tr>
+      <tr><td><b>Neither yet</b></td><td>RA, RV and PA saturations together, contrast echo, ECG-gated CT, then left ventriculography</td></tr>
+    </table></div>
+    <p>TOE is strong for the mitral valve, papillary muscles and basal septum, so a clear look there largely excludes torn-muscle MR. In one series of 10 septal ruptures, TOE defined the hole in all 10 and TTE in 6, but these were not chosen for being apical.</p>
+    <p class="more">Source: <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/9417217" target="_blank" rel="noopener">TOE in septal rupture, 10 patients</a>. The trust table is clinical reasoning.</p>
     <div class="tbl-wrap"><table>
       <tr><th>Finding</th><th>What it means</th><th>What it does not mean</th></tr>
       <tr><td><b>Mosaic colour at the apex</b></td><td>Possible fast jet. Treat as a VSD until a proper look excludes it</td><td>Not proof. Near-field artefact and apical swirl look similar</td></tr>
@@ -3999,6 +4010,259 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <li><b>Call the surgeon on suspicion, not on proof.</b></li>
     </ul>
     <p class="muted">Matching flashcards are in the separate flashcards file.</p>
+  </div>
+</section>
+
+<section class="module" id="m-prof">
+  <div class="eyebrow">Module 24 · putting the numbers together</div>
+  <h2>Which shock? When the numbers disagree</h2>
+  <p class="lead">For the patient whose SvO₂, lactate, output and blood pressure point in different directions, above all after an infarct or a cardiac arrest.</p>
+  <div class="note"><b>One rule.</b> When two numbers contradict each other, check the numbers before you treat the patient for either.</div>
+  <p><b>Looking for a tool or a picture?</b> Every calculator and drawing is listed in Module 25.</p>
+
+  <div class="panel sec">
+    <h3><span class="secnum">1</span> Shock profile calculator</h3>
+    <p class="muted">Enter what you have and leave the rest blank. Take the arterial and venous samples together. Do not enter names or hospital numbers. Nothing is saved or sent.</p>
+    <div class="subhead">Patient</div>
+    <div class="fieldgrid"><div class="field"><label for="prof-ht">Height <span class="unit">cm</span></label><input id="prof-ht" data-prof="ht" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-wt">Actual weight <span class="unit">kg</span></label><input id="prof-wt" data-prof="wt" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-sex">Sex, for ideal weight</label><select id="prof-sex" data-prof="sex"><option value="">Not entered</option><option value="m">Male</option><option value="f">Female</option></select></div><div class="field"><label for="prof-tv">Tidal volume <span class="unit">mL, optional</span></label><input id="prof-tv" data-prof="tv" type="text" inputmode="decimal" autocomplete="off"></div></div>
+    <div class="subhead">Pressure and output</div>
+    <div class="fieldgrid"><div class="field"><label for="prof-hr">Heart rate <span class="unit">/min</span></label><input id="prof-hr" data-prof="hr" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-map">MAP <span class="unit">mmHg</span></label><input id="prof-map" data-prof="map" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-cvp">CVP <span class="unit">mmHg</span></label><input id="prof-cvp" data-prof="cvp" type="text" inputmode="text" autocomplete="off"></div><div class="field"><label for="prof-co">Catheter output <span class="unit">L/min</span></label><input id="prof-co" data-prof="co" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-vti">LVOT VTI <span class="unit">cm</span></label><input id="prof-vti" data-prof="vti" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-d">LVOT diameter <span class="unit">cm</span></label><input id="prof-d" data-prof="d" type="text" inputmode="decimal" autocomplete="off"></div></div>
+    <div class="subhead">Gases, taken together</div>
+    <div class="fieldgrid"><div class="field"><label for="prof-hb">Hb <span class="unit">g/L</span></label><input id="prof-hb" data-prof="hb" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-sa">SaO₂ <span class="unit">%</span></label><input id="prof-sa" data-prof="sa" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-sv">SvO₂ or ScvO₂ <span class="unit">%</span></label><input id="prof-sv" data-prof="sv" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-pa">Arterial pCO₂ <span class="unit">kPa</span></label><input id="prof-pa" data-prof="pa" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-pv">Venous pCO₂ <span class="unit">kPa</span></label><input id="prof-pv" data-prof="pv" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-lac">Lactate, arterial <span class="unit">mmol/L</span></label><input id="prof-lac" data-prof="lac" type="text" inputmode="decimal" autocomplete="off"></div></div>
+    
+    <div class="cv-meta"><button type="button" class="btn" data-prof-act="ex">Load example</button><button type="button" class="btn" data-prof-act="clear">Clear</button></div>
+    <div id="prof-out" role="status" aria-live="polite"><p class="muted">Results appear here as you type.</p></div>
+    <p class="muted">Body surface area by DuBois, ideal weight by the ARDSNet formula. The SVR cut-off of 800 comes from the study in §8. The “disagree” limit (30%) and the wording of the advice are my working limits, not a validated score. All output and SVR figures mislead with a shunt, severe tricuspid regurgitation, or on VA-ECMO.</p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">2</span> Four patterns after an infarct or arrest</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Pattern</th><th>Numbers</th><th>What helps</th></tr>
+      <tr><td><b>Pump failure</b></td><td>Index 2.2 or less, SVR normal or high, SvO₂ low, wide CO₂ gap</td><td>Open artery, inotrope, early support decision (Module 22 §1)</td></tr>
+      <tr><td><b>Mixed</b></td><td>Index low <i>and</i> SVR under 800</td><td>Noradrenaline with an inotrope. Look for infection. Support may still be needed</td></tr>
+      <tr><td><b>Vasodilated</b></td><td>Index normal or high, SVR under 800, SvO₂ often high</td><td>Noradrenaline, then vasopressin. Find the source. A pump does not treat this (Module 05 §1)</td></tr>
+      <tr><td><b>Empty</b></td><td>Low CVP, small LV, output rises with a 250 mL bolus</td><td>Blood or fluid in small steps, checking VTI each time</td></tr>
+    </table></div>
+    <p><b>Vasodilation is common in cardiogenic shock and worsens the outlook.</b> Causes to look for: inflammation after an infarct or arrest, sepsis, gut ischaemia, and sedative or antiarrhythmic infusions.</p>
+    <p><b>The pattern can change within hours.</b> Output is often low straight after an arrest and recovers over one to two days, while the vessels dilate. Repeat the profile after every big change.</p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">3</span> High SvO₂ with a high lactate</h3>
+    <p><b>SvO₂ is what the tissues leave behind.</b> A high value means either plenty was delivered, or the tissues could not take it.</p>
+    <figure class="fig"><svg viewBox="0 0 360 170" role="img" aria-label="Three tissue beds. Normal: red cells give up oxygen evenly, venous saturation 70 percent. Slow flow: few cells, most give up oxygen, saturation low and carbon dioxide gap wide. Blocked small vessels: blood passes through the open vessel without giving up oxygen, saturation high and gap may be wide."><text x="60" y="14" text-anchor="middle" class="ti sm">Normal</text><rect x="2" y="22" width="116" height="92" rx="8" class="fg"/><path d="M6 42 L114 42" class="ln k th"/><circle cx="14.0" cy="42" r="5" class="fR"/><circle cx="32.4" cy="42" r="5" class="fR"/><circle cx="50.8" cy="42" r="5" class="fR"/><circle cx="69.2" cy="42" r="5" class="fR"/><circle cx="87.6" cy="42" r="5" class="fB"/><circle cx="106.0" cy="42" r="5" class="fB"/><path d="M6 68 L114 68" class="ln k th"/><circle cx="14.0" cy="68" r="5" class="fR"/><circle cx="32.4" cy="68" r="5" class="fR"/><circle cx="50.8" cy="68" r="5" class="fR"/><circle cx="69.2" cy="68" r="5" class="fR"/><circle cx="87.6" cy="68" r="5" class="fB"/><circle cx="106.0" cy="68" r="5" class="fB"/><path d="M6 94 L114 94" class="ln k th"/><circle cx="14.0" cy="94" r="5" class="fR"/><circle cx="32.4" cy="94" r="5" class="fR"/><circle cx="50.8" cy="94" r="5" class="fR"/><circle cx="69.2" cy="94" r="5" class="fR"/><circle cx="87.6" cy="94" r="5" class="fB"/><circle cx="106.0" cy="94" r="5" class="fB"/><text x="60" y="132" text-anchor="middle" class="ti sm">SvO₂ 70%</text><text x="60" y="147" text-anchor="middle" class="sm">gap under 0.8</text><text x="60" y="162" text-anchor="middle" class="sm">taken up evenly</text><text x="180" y="14" text-anchor="middle" class="ti sm">Slow flow</text><rect x="122" y="22" width="116" height="92" rx="8" class="fg"/><path d="M126 42 L234 42" class="ln k th"/><circle cx="134.0" cy="42" r="5" class="fR"/><circle cx="180.0" cy="42" r="5" class="fB"/><circle cx="226.0" cy="42" r="5" class="fB"/><path d="M126 68 L234 68" class="ln k th"/><circle cx="134.0" cy="68" r="5" class="fR"/><circle cx="180.0" cy="68" r="5" class="fB"/><circle cx="226.0" cy="68" r="5" class="fB"/><path d="M126 94 L234 94" class="ln k th"/><circle cx="134.0" cy="94" r="5" class="fR"/><circle cx="180.0" cy="94" r="5" class="fB"/><circle cx="226.0" cy="94" r="5" class="fB"/><text x="180" y="132" text-anchor="middle" class="ti sm">SvO₂ low</text><text x="180" y="147" text-anchor="middle" class="sm">gap wide</text><text x="180" y="162" text-anchor="middle" class="sm">more taken from less</text><text x="300" y="14" text-anchor="middle" class="ti sm">Blocked small vessels</text><rect x="242" y="22" width="116" height="92" rx="8" class="fg"/><path d="M246 42 L354 42" class="ln k da th"/><path d="M295 37 L305 47 M305 37 L295 47" class="ln r"/><path d="M246 68 L354 68" class="ln k th"/><circle cx="254.0" cy="68" r="5" class="fR"/><circle cx="272.4" cy="68" r="5" class="fR"/><circle cx="290.8" cy="68" r="5" class="fR"/><circle cx="309.2" cy="68" r="5" class="fR"/><circle cx="327.6" cy="68" r="5" class="fR"/><circle cx="346.0" cy="68" r="5" class="fB"/><path d="M246 94 L354 94" class="ln k da th"/><path d="M295 89 L305 99 M305 89 L295 99" class="ln r"/><text x="300" y="132" text-anchor="middle" class="ti sm">SvO₂ high</text><text x="300" y="147" text-anchor="middle" class="sm">gap may be wide</text><text x="300" y="162" text-anchor="middle" class="sm">blood slips past</text></svg><figcaption>Red cells carry oxygen, blue cells have given it up. Blood runs left to right. A high SvO₂ can mean the tissue never received the blood.</figcaption></figure>
+    <p><b>The CO₂ gap adds the missing piece.</b> CO₂ leaves tissue easily, so it builds up when blood passes too slowly, even when oxygen looks fine.</p>
+    <figure class="fig"><svg viewBox="0 0 360 192" role="img" aria-label="Arterial and venous carbon dioxide. Normal: 5.0 and 5.6 kilopascals, gap 0.6. Wide: 5.0 and 6.6, gap 1.6."><line x1="40" y1="150" x2="350" y2="150" class="ax"/><rect x="48" y="65" width="44" height="85" rx="4" class="fR"/><text x="70" y="59" text-anchor="middle" class="ti sm">5.0</text><text x="70" y="165" text-anchor="middle" class="sm">arterial</text><rect x="110" y="54.8" width="44" height="95.2" rx="4" class="fB"/><text x="132" y="48.8" text-anchor="middle" class="ti sm">5.6</text><text x="132" y="165" text-anchor="middle" class="sm">venous</text><text x="101" y="14" text-anchor="middle" class="ti">Normal</text><text x="101" y="184" text-anchor="middle" class="ti sm">gap 0.6</text><path d="M96 65 L106 65" class="ln k da th"/><rect x="208" y="65" width="44" height="85" rx="4" class="fR"/><text x="230" y="59" text-anchor="middle" class="ti sm">5.0</text><text x="230" y="165" text-anchor="middle" class="sm">arterial</text><rect x="270" y="37.8" width="44" height="112.2" rx="4" class="fB"/><text x="292" y="31.8" text-anchor="middle" class="ti sm">6.6</text><text x="292" y="165" text-anchor="middle" class="sm">venous</text><text x="261" y="14" text-anchor="middle" class="ti">Wide</text><text x="261" y="184" text-anchor="middle" class="ti sm">gap 1.6</text><path d="M256 65 L266 65" class="ln k da th"/><text x="4" y="88" text-anchor="start" class="sm">pCO₂</text><text x="4" y="101" text-anchor="start" class="sm">kPa</text></svg><figcaption>CO₂ gap = venous pCO₂ minus arterial pCO₂, from samples taken together. Raised above 0.8 kPa (6 mmHg).</figcaption></figure>
+    <div class="tbl-wrap"><table>
+      <tr><th>SvO₂</th><th>CO₂ gap</th><th>Think of</th></tr>
+      <tr><td><b>Low</b></td><td>Wide</td><td>Low output</td></tr>
+      <tr><td><b>High</b></td><td>Wide</td><td>Flow short or uneven in small vessels, gut ischaemia, or samples taken at different times</td></tr>
+      <tr><td><b>High</b></td><td>Normal</td><td>Large left-to-right shunt, vasodilation, drug-driven lactate, cells unable to use oxygen</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Gap ÷ oxygen difference.</b> Above about 1.7 (mmHg per mL/dL) suggests cells are short of oxygen. Studies differ on the cut-off, so use it as support only.</li>
+      <li><b>A large shunt narrows the gap,</b> because arterial blood mixes into the PA sample. A wide gap argues against a large septal rupture. It does not exclude a small one.</li>
+      <li><b>A high measured output with a wide gap is a contradiction.</b> Repeat both samples together and recheck the output (§4).</li>
+      <li><b>A high saturation slightly raises venous pCO₂</b> by itself (the Haldane effect).</li>
+    </ul>
+    <p class="more">See also Module 14 §5 (reading the gap) · Module 22 §2 (trend calculator) · Module 23 §3 (lactate patterns)</p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">4</span> Catheter and echo disagree</h3>
+    <p><b>One leak can fool two tests.</b> With a left-to-right shunt, thermodilution reads lung flow, and SvO₂ rises. Both then suggest a healthy output while the body is short of flow. LVOT VTI reads what leaves for the body.</p>
+    <figure class="fig"><svg viewBox="0 0 360 230" role="img" aria-label="Loop of the circulation with a leak from left to right heart. The leak goes round the lungs again, so the pulmonary artery catheter reads 8 litres while the body gets 4. LVOT VTI reads the 4."><rect x="118" y="6" width="124" height="36" rx="7" class="fg"/><text x="180" y="28" text-anchor="middle" class="ti sm">Lungs</text><rect x="16" y="86" width="120" height="56" rx="7" class="fb ln b"/><text x="76" y="111.5" text-anchor="middle" class="ti sm">Right heart</text><text x="76" y="124.5" text-anchor="middle" class="sm">PA catheter here</text><rect x="224" y="86" width="120" height="56" rx="7" class="fr ln r"/><text x="284" y="111.5" text-anchor="middle" class="ti sm">Left heart</text><text x="284" y="124.5" text-anchor="middle" class="sm">LVOT VTI here</text><rect x="118" y="186" width="124" height="36" rx="7" class="fg"/><text x="180" y="208" text-anchor="middle" class="ti sm">Body</text><path d="M76 86 L76 24 L114 24 M108 19 L115 24 L108 29" class="ln b"/><path d="M242 24 L284 24 L284 82 M279 76 L284 83 L289 76" class="ln r"/><path d="M284 142 L284 204 L246 204 M252 199 L245 204 L252 209" class="ln r"/><path d="M118 204 L76 204 L76 146 M71 152 L76 145 L81 152" class="ln b"/><path d="M224 114 L140 114 M148 107 L139 114 L148 121" class="ln r"/><text x="180" y="104" text-anchor="middle" class="ti sm">leak</text><text x="180" y="132" text-anchor="middle" class="sm">(VSD)</text><text x="180" y="58" text-anchor="middle" class="sm">lung flow 8 L/min</text><text x="180" y="71" text-anchor="middle" class="sm">body + leak</text><text x="180" y="164" text-anchor="middle" class="ti sm">body flow 4 L/min</text><text x="180" y="177" text-anchor="middle" class="sm">what matters</text></svg><figcaption>Invented figures. The leaked blood circles the lungs again. It raises both the catheter output and SvO₂. Echo at the LVOT reads body flow.</figcaption></figure>
+    <div class="tbl-wrap"><table>
+      <tr><th>Method</th><th>Fooled by</th><th>Check</th></tr>
+      <tr><td><b>Thermodilution</b></td><td>Septal rupture, severe tricuspid regurgitation, wrong injectate volume or constant, very low flow</td><td>Average 3 or more readings within 10%. Look at the curve</td></tr>
+      <tr><td><b>SvO₂ (Fick)</b></td><td>Shunt, wedged sample, guessed oxygen use (lower when sedated or cooled)</td><td>RA and PA samples together</td></tr>
+      <tr><td><b>LVOT VTI</b></td><td>Beam off axis, wrong diameter (the error is squared), LVOT obstruction, irregular rhythm</td><td>Measure the diameter again. Average 3 beats, or 5–10 in AF</td></tr>
+    </table></div>
+    <div class="note warn"><b>Diameter matters most.</b> With VTI 14 cm, a diameter of 2.0 cm gives a stroke volume of 44 mL and 2.3 cm gives 58 mL.</div>
+    <ol>
+      <li>Level and zero the lines.</li>
+      <li>Repeat catheter output and LVOT VTI within minutes of each other, with the same drug doses.</li>
+      <li>Still apart: look for a shunt (Module 22 §3) and valve disease.</li>
+      <li>Until it is settled, judge by lactate, urine, skin and the CO₂ gap.</li>
+    </ol>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">5</span> What else is moving the gas?</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Cause</th><th>Signature</th><th>Act</th></tr>
+      <tr><td><b>Adrenaline</b></td><td>Lactate up, glucose up, potassium down. Often starts after a dose rise</td><td>Accept only once rupture, gut ischaemia, bleeding and sepsis are excluded. If lactate climbs while the dose <i>falls</i>, adrenaline is not the whole answer</td></tr>
+      <tr><td><b>Sodium bicarbonate</b></td><td>Sodium up, base excess better, pCO₂ up, potassium and ionised calcium down</td><td>Do not read the better base excess as recovery while lactate rises. Increase ventilation. Replace potassium and calcium</td></tr>
+      <tr><td><b>Insulin</b></td><td>Glucose and potassium both falling</td><td>Get potassium rising first, then start insulin</td></tr>
+      <tr><td><b>Low ventilator rate</b></td><td>Arterial pCO₂ climbing, pH falling with a steady base excess</td><td>Raise the rate</td></tr>
+      <tr><td><b>Change of sample site</b></td><td>Lactate jumps between an arterial and a venous sample</td><td>Compare arterial with arterial</td></tr>
+    </table></div>
+    <figure class="fig"><svg viewBox="0 0 360 172" role="img" aria-label="Lactate over time: arterial and venous lines both rise smoothly. A line joining mixed samples jumps up and down."><line x1="40" y1="150" x2="350" y2="150" class="ax"/><line x1="40" y1="20" x2="40" y2="150" class="ax"/><text x="34" y="154" text-anchor="end" class="sm">2</text><text x="34" y="106" text-anchor="end" class="sm">4</text><text x="34" y="58" text-anchor="end" class="sm">6</text><path d="M52 109.2 L122 90 L192 70.8 L262 54 L332 39.6" class="ln b"/><path d="M52 126 L122 111.6 L192 99.6 L262 87.6 L332 78" class="ln r"/><path d="M52 126 L122 111.6 L192 70.8 L262 87.6 L332 39.6" class="ln k da th"/><circle cx="52" cy="126" r="4.5" class="fk"/><circle cx="122" cy="111.6" r="4.5" class="fk"/><circle cx="192" cy="70.8" r="4.5" class="fk"/><circle cx="262" cy="87.6" r="4.5" class="fk"/><circle cx="332" cy="39.6" r="4.5" class="fk"/><text x="196" y="34" text-anchor="middle" class="ti sm">venous</text><text x="300" y="118" text-anchor="middle" class="ti sm">arterial</text><text x="46" y="14" text-anchor="start" class="sm">lactate, mmol/L</text><text x="196" y="167" text-anchor="middle" class="sm">time, hours</text></svg><figcaption>Invented figures. Black dashed line: samples from mixed sites. The jumps come from the site, not the patient.</figcaption></figure>
+    <p>Arterial and venous lactate agree well on average in some studies and poorly in others, and the spread is wider when lactate is high. Pick one site and stay with it.</p>
+    <p class="more">Correction steps and drug detail: Module 14 §7 · Module 18 §8 · Module 05 §2</p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">6</span> Check the numbers first</h3>
+    <figure class="fig"><svg viewBox="0 0 360 140" role="img" aria-label="Three arterial traces: a good trace with a sharp rise and notch, a damped rounded trace, and a trace cut flat at the top because the scale is too small."><rect x="2" y="22" width="116" height="80" rx="7" class="fg"/><text x="60" y="15" text-anchor="middle" class="ti sm">Good trace</text><path d="M6 92 L13 34 C16 32 20 44 23 54 L26 49 C32 56 36 88 40 92 L48 34 C51 32 55 44 58 54 L61 49 C67 56 71 88 75 92 L83 34 C86 32 90 44 93 54 L96 49 C102 56 106 88 110 92 " class="ln r"/><text x="60" y="118" text-anchor="middle" class="sm">sharp rise,</text><text x="60" y="131" text-anchor="middle" class="sm">clear notch</text><rect x="122" y="22" width="116" height="80" rx="7" class="fg"/><text x="180" y="15" text-anchor="middle" class="ti sm">Damped</text><path d="M126 92 C134 90 135 52 141 52 C148 52 152 88 160 92 C169 90 170 52 176 52 C183 52 187 88 195 92 C204 90 205 52 211 52 C218 52 222 88 230 92 " class="ln r"/><text x="180" y="118" text-anchor="middle" class="sm">low, rounded: systolic</text><text x="180" y="131" text-anchor="middle" class="sm">reads low, MAP near true</text><rect x="242" y="22" width="116" height="80" rx="7" class="fg"/><text x="300" y="15" text-anchor="middle" class="ti sm">Off the scale</text><path d="M246 92 L252 44 L263 44 C270 52 276 89 280 92 L287 44 L298 44 C305 52 311 89 315 92 L322 44 L333 44 C340 52 346 89 350 92 " class="ln r"/><text x="300" y="118" text-anchor="middle" class="sm">flat top:</text><text x="300" y="131" text-anchor="middle" class="sm">change the scale</text></svg><figcaption>Compare the line with a cuff when they do not match the patient. A flat top is a display fault, but check the line as well.</figcaption></figure>
+    <ul>
+      <li><b>Arterial line reads lower than the cuff.</b> Level and zero, look for air, clot or a kink, do a flush test, and check the scale on the monitor. A radial line can read low on high-dose vasopressors; a femoral line settles it.</li>
+      <li><b>CVP near zero.</b> Check the level before calling it empty. If the arterial line shares the same level, its reading is wrong too.</li>
+      <li><b>Two weights, two jobs.</b> Actual weight for cardiac index and most infusions. Ideal weight, from height, for tidal volume. A wrong height in the ventilator makes a large breath look safe.</li>
+      <li><b>Sample label.</b> Neck line and PA catheter are not the same sample (Module 03 §9).</li>
+    </ul>
+    <div class="subhead">Do not miss while you investigate</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Item</th><th>Why now</th></tr>
+      <tr><td><b>Potassium</b></td><td>Under 3.5 after an infarct is linked to ventricular arrhythmia and death. Guidance aims above 4.0. More urgent on adrenaline, insulin or amiodarone. Replace magnesium with it</td></tr>
+      <tr><td><b>Ionised calcium</b></td><td>Low values weaken contraction and vessel tone. Do not run calcium with bicarbonate in one line</td></tr>
+      <tr><td><b>Arterial pCO₂ after an arrest</b></td><td>Aim for 4.7–6.0 kPa. Raise the rate before the volume</td></tr>
+      <tr><td><b>Tirofiban or eptifibatide</b></td><td>Tell the surgeon and ECMO team before any procedure. Check the kidney dose, haemoglobin and platelets</td></tr>
+      <tr><td><b>Cultures</b></td><td>Take them early if the pattern is vasodilated</td></tr>
+    </table></div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">7</span> After a cardiac arrest</h3>
+    <p><b>Low pressure and a high lactate do not prove pump failure.</b> A 2026 review describes four patterns: vasodilated and inflamed, weak heart with low flow, empty, and right heart or lung vessel failure. They can overlap.</p>
+    <ul>
+      <li><b>Lactate should fall once the circulation is back.</b> A rise needs a cause: Module 20 §6.</li>
+      <li><b>Gut ischaemia is uncommon (about 0.7–2.5%) but deadly.</b> Risk rises with a long low-flow time, high catecholamine doses and an admission lactate over 5. Examine the abdomen and scan early. A normal or high SvO₂ does not exclude it.</li>
+      <li><b>Look for injury from chest compressions:</b> liver, spleen, ribs and chest.</li>
+      <li><b>Choose support by measured flow,</b> not by lactate alone.</li>
+    </ul>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">8</span> The evidence, including what is new</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Study</th><th>What it found</th><th>Use it for</th></tr>
+      <tr><td><b>Vasodilation in cardiogenic shock,</b> Circ Heart Fail 2024</td><td>SVR under 800 carried a higher risk of death (hazard ratio 1.48)</td><td>Name vasodilation early</td></tr>
+      <tr><td><b>ECMO-CS post-hoc,</b> Crit Care 2025</td><td>Deaths at 1 year, early ECMO v conservative: SvO₂ under 60%, 52% v 88%. CO₂ gap over 0.8 kPa, 58% v 86%</td><td>Suggests ECMO helps those with proven low flow. Small, post-hoc</td></tr>
+      <tr><td><b>Adrenaline v noradrenaline after infarct</b> (OptimaCC), JACC 2018</td><td>57 patients, stopped early: refractory shock 37% v 7%</td><td>Prefer noradrenaline first</td></tr>
+      <tr><td><b>Mixed shock in infarct,</b> 2025</td><td>48 of 117 patients had a mixed pattern (one study)</td><td>It is common: look for it</td></tr>
+      <tr><td><b>Shock patterns after arrest,</b> review 2026</td><td>Pressure, lactate and vasopressor need do not show the mechanism</td><td>Measure flow</td></tr>
+      <tr><td><b>BOX substudy,</b> 2026</td><td>Infarct arrest with shock: index rose from about 1.5–1.8 to 2.9 over 48 hours at either pressure target</td><td>Early low output often recovers</td></tr>
+      <tr><td><b>Gut ischaemia after arrest,</b> 2020 and review 2025</td><td>0.7–2.5% of patients. Linked to low-flow time, catecholamines and lactate over 5</td><td>Early CT when lactate climbs</td></tr>
+      <tr><td><b>BICARICU-2,</b> JAMA 2025</td><td>pH 7.20 or less with kidney injury: deaths 62.1% v 61.7%. Dialysis 35% v 50%</td><td>Bicarbonate may spare dialysis. It did not save lives</td></tr>
+      <tr><td><b>Echo v PA catheter output,</b> Crit Care 2017</td><td>Average difference 0.2 L/min, but single readings ranged from −1.3 to +1.8</td><td>Large gaps are not normal spread. A 2016 review still called the methods not interchangeable</td></tr>
+      <tr><td><b>Radial v femoral pressure,</b> 2022</td><td>Refractory shock: gap over 5 mmHg in 59% of paired readings</td><td>Check before raising the vasopressor</td></tr>
+    </table></div>
+    <p class="more">Sources: <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11408100/" target="_blank" rel="noopener">Vasodilation in shock</a> · <a class="src" href="https://link.springer.com/article/10.1186/s13054-025-05513-5" target="_blank" rel="noopener">ECMO-CS post-hoc</a> · <a class="src" href="https://www.jacc.org/doi/10.1016/S0735-1097(25)01753-X" target="_blank" rel="noopener">ECMO-CS figures (abstract)</a> · <a class="src" href="https://acc.org/latest-in-cardiology/journal-scans/2018/07/02/15/30/epinephrine-versus-norepinephrine-for-cardiogenic-shock" target="_blank" rel="noopener">OptimaCC (summary)</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11766583/" target="_blank" rel="noopener">Mixed shock in infarct</a> · <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/42757498/" target="_blank" rel="noopener">Shock patterns after arrest</a> · <a class="src" href="https://doi.org/10.1093/ehjacc/zuag045" target="_blank" rel="noopener">BOX substudy</a> · <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/33027618/" target="_blank" rel="noopener">Gut ischaemia after arrest 2020</a> · <a class="src" href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0329164" target="_blank" rel="noopener">Abdominal injury after arrest, review 2025</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12573113/" target="_blank" rel="noopener">BICARICU-2</a> · <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/28595621/" target="_blank" rel="noopener">Echo v catheter 2017</a> · <a class="src" href="https://link.springer.com/10.1007/s00134-016-4258-y" target="_blank" rel="noopener">Echo v catheter review 2016</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9133048" target="_blank" rel="noopener">Radial v femoral pressure</a></p>
+    <p class="more">For §3 to §6: <a class="src" href="https://link.springer.com/doi/10.1186/s13054-021-03671-w" target="_blank" rel="noopener">CO₂ gap review 2021</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7140220" target="_blank" rel="noopener">Gap to oxygen ratio</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11840508/" target="_blank" rel="noopener">CO₂ gap in cardiogenic shock 2025</a> · <a class="src" href="https://link.springer.com/article/10.1007/s001010050128" target="_blank" rel="noopener">Thermodilution with a shunt</a> · <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/10465191/" target="_blank" rel="noopener">Lactate and adrenaline, Lancet 1999</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4227445" target="_blank" rel="noopener">Bicarbonate side effects</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10865908" target="_blank" rel="noopener">Lactate by sample site</a> · <a class="src" href="https://www.mdpi.com/2077-0383/14/24/8616" target="_blank" rel="noopener">Arterial line or cuff? 2025</a> · <a class="src" href="https://epub.ub.uni-muenchen.de/65654" target="_blank" rel="noopener">Potassium after infarct, meta-analysis</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5410890" target="_blank" rel="noopener">Potassium target in ACS</a> · <a class="src" href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/post-resuscitation-care-guidelines" target="_blank" rel="noopener">UK post-arrest guideline 2025</a></p>
+    <p class="muted">Most were read as abstracts or extracts. Open the paper before quoting a figure. The pattern tables and order of checks are clinical reasoning.</p>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">9</span> Teaching case — the numbers disagree</h3>
+    <div class="note"><b>Invented case.</b> The patient, story and numbers are made up for teaching. They match “Load example” in §1.</div>
+    <p><b>The start.</b> Day 1 after an infarct with cardiac arrest. MAP 68 on noradrenaline and adrenaline. Lactate 6.5 and rising. SvO₂ 78%. The catheter reads 8.0 L/min.</p>
+    <details class="qa"><summary>1. Is the output good?</summary><p><b>You cannot tell yet.</b> The catheter index is 3.8. LVOT VTI is 13 cm with a 2.1 cm diameter at 95 beats a minute, which gives 4.3 L/min and an index of 2.0. They cannot both be right.</p></details>
+    <details class="qa"><summary>2. Which single problem would explain a high catheter output, a high SvO₂ and a low echo output?</summary><p><b>A left-to-right shunt.</b> Thermodilution reads lung flow and SvO₂ is raised by arterial blood. Echo reads body flow. Look for a septal rupture. Remember that a wrong LVOT diameter can do the same.</p></details>
+    <details class="qa"><summary>3. The CO₂ gap is 1.2 kPa. Does that fit a large shunt?</summary><p><b>Not well.</b> A large shunt should narrow it. A wide gap points to slow or uneven flow, so take low output and gut ischaemia seriously, and repeat both samples together.</p></details>
+    <details class="qa"><summary>4. Potassium is 3.0 and glucose 14. Why, and what first?</summary><p><b>Adrenaline can cause both,</b> and part of the lactate. Replace potassium and magnesium now, before insulin. It does not end the search for a cause.</p></details>
+    <details class="qa"><summary>5. The repeat LVOT diameter is 2.4 cm and VTI 17 cm. Now what?</summary><p>Echo output is now 7.3 L/min, index 3.5, close to the catheter. With SVR near 660 this is <b>vasodilated shock.</b> A pump would not help. Vasopressors, cultures, antibiotics, and a CT that includes the gut.</p></details>
+    <div class="subhead">Take away</div>
+    <ul>
+      <li><b>Check contradicting numbers before treating either.</b></li>
+      <li><b>One shunt can fool both the catheter and SvO₂.</b></li>
+      <li><b>Square the diameter, square the error.</b></li>
+      <li><b>Low output needs a pump. Low resistance needs a cause.</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="module" id="m-index">
+  <div class="eyebrow">Module 25 · find it fast</div>
+  <h2>All calculators and drawings</h2>
+  <p class="lead">Tap a module number to go straight there.</p>
+  <div class="panel sec">
+    <h3><span class="secnum">1</span> Calculators and scores (15)</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Question and tool</th><th>Where</th></tr>
+      <tr><td><b>Is this low output, and what next?</b><br>Low cardiac output tool, after cardiac surgery</td><td>Module 01</td></tr>
+      <tr><td><b>What kind of shock is it?</b><br>Shock profile: index, SVR, CO₂ gap, extraction, tidal volume, catheter v echo</td><td>Module 24 §1</td></tr>
+      <tr><td><b>Output without a PA catheter</b><br>From an ABG and neck-line gas, or from echo</td><td>Module 21 §1</td></tr>
+      <tr><td><b>Every derived value</b><br>Index, SVR, PVR, CPO, PAPi, oxygen delivery and more, 23 in all</td><td>Module 16</td></tr>
+      <tr><td><b>Better or worse?</b><br>SvO₂ and lactate trend after a STEMI</td><td>Module 22 §2</td></tr>
+      <tr><td><b>Is there a shunt?</b><br>Qp:Qs from echo, or saturation step-up from a PA catheter</td><td>Module 22 §3</td></tr>
+      <tr><td><b>Rupture or refractory shock?</b><br>Bedside tick-list after a STEMI</td><td>Module 23 §1</td></tr>
+      <tr><td><b>Read a gas</b><br>ABG interpreter with anion gap and expected compensation</td><td>Module 14</td></tr>
+      <tr><td><b>Set a pump</b><br>Rate to dose, and dose to rate</td><td>Module 15</td></tr>
+      <tr><td><b>How much vasopressor?</b><br>Noradrenaline equivalent and VIS</td><td>Module 15</td></tr>
+      <tr><td><b>Support over time</b><br>VIS and lactate trend</td><td>Module 17</td></tr>
+      <tr><td><b>Change the ECMO circuit?</b><br>Circuit decision aid</td><td>Module 07 §4</td></tr>
+      <tr><td><b>Impella candidate after a STEMI?</b><br>DanGer-based score and trial criteria</td><td>Module 19 §17</td></tr>
+      <tr><td><b>Risk of death in cardiogenic shock</b><br>CardShock score</td><td>Module 19 §18</td></tr>
+      <tr><td><b>Brain outcome after an arrest</b><br>MIRACLE₂ score</td><td>Module 20 §1</td></tr>
+    </table></div>
+    <p class="muted">Calculators support a decision. They do not make it. Check units before you rely on a result.</p>
+  </div>
+  <div class="panel sec">
+    <h3><span class="secnum">2</span> Drawings and charts (58)</h3>
+    <p class="muted">All are drawings. None is a patient image.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Drawing</th><th>Where</th></tr>
+      <tr><td>Arrest after cardiac surgery</td><td>Module 00 §1</td></tr>
+      <tr><td>Shock map by output and resistance</td><td>Module 02 §3</td></tr>
+      <tr><td>Filling curves, normal and failing heart</td><td>Module 03 §2</td></tr>
+      <tr><td>Oxygen delivery and use</td><td>Module 03 §9</td></tr>
+      <tr><td>Afterload: right v left ventricle</td><td>Module 04 §1</td></tr>
+      <tr><td>Pressure–volume loops in LV failure</td><td>Module 04 §2</td></tr>
+      <tr><td>Flattened septum in RV overload</td><td>Module 04 §3</td></tr>
+      <tr><td>Vasoplegia ladder</td><td>Module 05 §1</td></tr>
+      <tr><td>Lactate after adrenaline: drug or shock</td><td>Module 05 §2</td></tr>
+      <tr><td>ECMO weaning steps</td><td>Module 06 §7</td></tr>
+      <tr><td>Venting: pressure–volume loops</td><td>Module 06 §10</td></tr>
+      <tr><td>Harlequin: mixing in the aorta</td><td>Module 06 §11</td></tr>
+      <tr><td>ECMO with an Impella vent</td><td>Module 06 §15</td></tr>
+      <tr><td>Trends in a failing oxygenator</td><td>Module 07 §3</td></tr>
+      <tr><td>AAI, VVI and DDD strips</td><td>Module 08 §C</td></tr>
+      <tr><td>Atrial wire in flutter</td><td>Module 08 §F</td></tr>
+      <tr><td>AF with the arterial line</td><td>Module 09 §2</td></tr>
+      <tr><td>VT storm cycle</td><td>Module 09 §4</td></tr>
+      <tr><td>Heart block strips</td><td>Module 09 §5</td></tr>
+      <tr><td>SAM in long axis</td><td>Module 10 §1</td></tr>
+      <tr><td>Doppler: dagger v rounded</td><td>Module 10 §2</td></tr>
+      <tr><td>Pericardial pressure curve</td><td>Module 11 §1</td></tr>
+      <tr><td>Drain output patterns</td><td>Module 11 §4</td></tr>
+      <tr><td>Clot traces</td><td>Module 11 §5</td></tr>
+      <tr><td>Order of weaning drugs</td><td>Module 12 §2</td></tr>
+      <tr><td>Balloon pump trace</td><td>Module 12 §3</td></tr>
+      <tr><td>Lung volume and lung resistance</td><td>Module 13 §1</td></tr>
+      <tr><td>Volume v pressure control</td><td>Module 13 §3</td></tr>
+      <tr><td>Gas trapping</td><td>Module 13 §5</td></tr>
+      <tr><td>Inhaled v intravenous vasodilators</td><td>Module 13 §8</td></tr>
+      <tr><td>Capnogram shapes, with shark fin</td><td>Module 13 §9</td></tr>
+      <tr><td>Expected CO₂ in metabolic acidosis</td><td>Module 14 §2</td></tr>
+      <tr><td>Splitting the base excess</td><td>Module 14 §4</td></tr>
+      <tr><td>Where each derived number is measured</td><td>Module 16</td></tr>
+      <tr><td>VIS and lactate patterns</td><td>Module 17 §1</td></tr>
+      <tr><td>Drug map: tone v squeeze</td><td>Module 18 §2</td></tr>
+      <tr><td>Choosing a device</td><td>Module 19 §1</td></tr>
+      <tr><td>Impella position</td><td>Module 19 §3</td></tr>
+      <tr><td>Console signals</td><td>Module 19 §4</td></tr>
+      <tr><td>Pulsatility on support</td><td>Module 19 §8</td></tr>
+      <tr><td>Impella CP waveforms</td><td>Module 19 §14</td></tr>
+      <tr><td>SvO₂ falling on support</td><td>Module 19 §15</td></tr>
+      <tr><td>REMEMBER score deaths</td><td>Module 19 §16</td></tr>
+      <tr><td>DanGer score deaths</td><td>Module 19 §17</td></tr>
+      <tr><td>MIRACLE₂ outcomes</td><td>Module 20 §2</td></tr>
+      <tr><td>Output from gases or echo</td><td>Module 21 §3</td></tr>
+      <tr><td>SCAI D pathway</td><td>Module 22 §1</td></tr>
+      <tr><td>Saturations in a septal rupture</td><td>Module 22 §3</td></tr>
+      <tr><td>Apical VSD on echo</td><td>Module 23 §4</td></tr>
+      <tr><td>TTE v TOE view of the apex</td><td>Module 23 §4</td></tr>
+      <tr><td>X-ray: septal rupture v acute MR</td><td>Module 23 §5</td></tr>
+      <tr><td>Apical VSD pathway</td><td>Module 23 §6</td></tr>
+      <tr><td>Two repair operations</td><td>Module 23 §6</td></tr>
+      <tr><td>High SvO₂: three tissue beds</td><td>Module 24 §3</td></tr>
+      <tr><td>ABG v VBG: the CO₂ gap</td><td>Module 24 §3</td></tr>
+      <tr><td>One leak fools two tests</td><td>Module 24 §4</td></tr>
+      <tr><td>Lactate by sample site</td><td>Module 24 §5</td></tr>
+      <tr><td>Arterial traces</td><td>Module 24 §6</td></tr>
+    </table></div>
   </div>
 </section>
 
@@ -4550,6 +4814,60 @@ document.addEventListener('click',function(e){
   const b=e.target&&e.target.closest&&e.target.closest('[data-vsd-act]'); if(!b)return;
   const X=b.getAttribute('data-vsd-act')==='ex'?['drugs2','lacup','lac8','svo2','jet','hb','cvp','team','echo']:[];
   [].forEach.call(document.querySelectorAll('[data-vsd]'),function(x){x.checked=X.indexOf(x.getAttribute('data-vsd'))>=0;}); vsdSync();
+});
+/* Module 24: shock profile */
+function profCalc(v){
+  const bad=[], N=function(q,a,b,t){return stmNum(v,q,a,b,t,bad);}, ok=function(){return [].every.call(arguments,function(x){return !isNaN(x);});};
+  const wt=N('wt',30,250,'weight (needs kg)'), ht=N('ht',120,220,'height (needs cm)'), hr=N('hr',20,250,'heart rate'), map=N('map',20,180,'MAP'), cvp=N('cvp',-10,45,'CVP'), co=N('co',0.8,20,'catheter output (needs L/min)'), vti=N('vti',2,45,'LVOT VTI (needs cm)'), d=N('d',1.4,3,'LVOT diameter (needs cm)'), hb=N('hb',30,220,'Hb (needs g/L)'), sa=N('sa',50,100,'SaO\u2082'), sv=N('sv',10,100,'venous saturation'), pa=N('pa',1.5,15,'arterial pCO\u2082 (needs kPa)'), pv=N('pv',1.5,18,'venous pCO\u2082 (needs kPa)'), lac=N('lac',0.1,30,'lactate'), tv=N('tv',100,1200,'tidal volume (needs mL)');
+  const r={bad:bad,rows:[],notes:[],head:null}, add=function(){r.rows.push([].slice.call(arguments));}, f=function(x,n){return x.toFixed(n);}, say=function(t,x){r.notes.push('<b>'+t+'</b> '+x);};
+  const bsa=ok(wt,ht)?0.007184*Math.pow(wt,0.425)*Math.pow(ht,0.725):NaN, sve=ok(vti,d)?Math.PI/4*d*d*vti:NaN, coe=ok(sve,hr)?sve*hr/1000:NaN;
+  const c1=co/bsa, c2=coe/bsa, band=function(x){return x<=2.2?'lo':x>4?'hi':'ok';};
+  const both=ok(co,coe), split=both&&Math.abs(co-coe)/((co+coe)/2)>0.3, Q=ok(co)?co:coe, CI=Q/bsa, src=ok(co)?'catheter':'echo';
+  if(ok(c1))add('Cardiac index, catheter',f(c1,1),'L/min/m\u00b2',band(c1),'usual 2.5\u20134.0');
+  if(ok(c2))add('Cardiac index, echo',f(c2,1),'L/min/m\u00b2',band(c2),'usual 2.5\u20134.0');
+  else if(ok(coe))add('Output, echo',f(coe,1),'L/min',coe<4?'lo':'ok','add height and weight for the index');
+  else if(ok(sve))add('Stroke volume, echo',f(sve,0),'mL',sve<50?'lo':'ok','add heart rate for the output');
+  if(both)add('Catheter \u00f7 echo',f(co/coe,1),'ratio',split?'hi':'ok',split?'they disagree':'they agree');
+  const S=function(q){return (map-cvp)/q*80;};
+  if(ok(map,cvp)&&map<=cvp)bad.push('MAP or CVP (MAP must be higher than CVP)');
+  const pok=ok(map,cvp)&&map>cvp;
+  if(pok&&ok(co))add('SVR, catheter',f(S(co),0),'dyn\u00b7s\u00b7cm\u207b\u2075',S(co)<800?'lo':S(co)>1200?'hi':'ok','usual 800\u20131,200');
+  if(pok&&ok(coe))add('SVR, echo',f(S(coe),0),'dyn\u00b7s\u00b7cm\u207b\u2075',S(coe)<800?'lo':S(coe)>1200?'hi':'ok','usual 800\u20131,200');
+  if(pok&&ok(CI))add('SVR index',f(S(CI),0),'dyn\u00b7s\u00b7cm\u207b\u2075\u00b7m\u00b2',S(CI)<1970?'lo':S(CI)>2390?'hi':'ok','from '+src+'; usual 1,970\u20132,390');
+  if(ok(Q,hr,bsa))add('Stroke volume index',f(Q/hr*1000/bsa,0),'mL/m\u00b2',Q/hr*1000/bsa<33?'lo':'ok','from '+src+'; usual 33\u201347');
+  if(ok(Q,map))add('Cardiac power',f(Q*map/451,2),'W',Q*map/451<0.6?'lo':'ok','from '+src+'; under 0.6 is a warning');
+  const ext=ok(sa,sv)?(sa-sv)/sa*100:NaN; if(ok(sa,sv)&&sv>=sa){bad.push('SaO\u2082 or venous saturation (arterial must be higher)');}
+  const eok=ok(ext)&&sv<sa; if(eok)add('Oxygen extraction',f(ext,0),'%',ext<20?'lo':ext>30?'hi':'ok','usual 20\u201330');
+  if(ok(sv,pv)&&ok(pa)&&pv<pa-0.3)bad.push('pCO\u2082 values (venous is lower than arterial: check the labels)');
+  const gap=pv-pa, gok=ok(gap)&&gap>=-0.3; if(gok)add('CO\u2082 gap',f(gap,1),'kPa',gap>0.8?'hi':'ok','raised above 0.8');
+  const dO=eok&&ok(hb)?1.34*hb/10*(sa-sv)/100:NaN; if(gok&&gap>0&&ok(dO)&&dO>0.3)add('CO\u2082 gap \u00f7 O\u2082 difference',f(gap*7.5/dO,1),'mmHg per mL/dL',gap*7.5/dO>1.7?'hi':'ok','high above about 1.7');
+  if(ok(CI,hb,sa))add('Oxygen delivery index',f(CI*1.34*hb*sa/100,0),'mL/min/m\u00b2',CI*1.34*hb*sa/100<400?'lo':'ok','from '+src+'; usual 500\u2013600');
+  if(ok(ht)&&(v.sex==='m'||v.sex==='f')){const ib=(v.sex==='m'?50:45.5)+0.91*(ht-152.4); if(ib>25){add('Ideal weight',f(ib,0),'kg','','for tidal volume only'); add('Tidal volume, 6\u20138 mL/kg',Math.round(ib*6/10)*10+'\u2013'+Math.round(ib*8/10)*10,'mL','',ok(tv)?'set volume is '+f(tv/ib,1)+' mL/kg':'by ideal weight'); if(ok(tv)&&tv/ib>8)say('Tidal volume is '+f(tv/ib,1)+' mL/kg of ideal weight.','To clear CO\u2082, raise the rate rather than the volume. Check the height entered on the ventilator.');}}
+  const hiL=ok(lac)&&lac>2, hiS=eok&&sv>=75, low=ok(CI)&&CI<=2.2, sr=pok&&ok(Q)?S(Q):NaN;
+  if(split)r.head=['alarm','Catheter and echo disagree','Do not choose treatment from either yet. Repeat both together, re-measure the LVOT, and look for a shunt (\u00a74).'];
+  else if(!ok(CI))r.head=['','Add height, weight and an output','Use the catheter output, or LVOT VTI with diameter and heart rate.'];
+  else if(low&&sr<800)r.head=['alarm','Low output and vasodilated: mixed shock','Support the heart and the vessels. Look for infection or inflammation on top of the infarct (\u00a72).'];
+  else if(low)r.head=['alarm','Low output','Treat the cause and support the pump: Module 22 \u00a71. Exclude tamponade and rupture first.'];
+  else if(sr<800)r.head=['warn','Output adequate, vessels dilated','A pump will not fix this pattern. Look for sepsis, gut ischaemia, post-arrest inflammation and drugs (\u00a72).'];
+  else if(hiL)r.head=['warn','Output looks adequate, but lactate is raised','Look for a regional cause, a drug effect or a wrong number (\u00a73, \u00a75).'];
+  else r.head=['','No shock pattern in these numbers','Check them against the patient.'];
+  if(hiS&&hiL)say('High venous saturation with a raised lactate.','This is not recovery. Exclude a septal rupture, then gut or leg ischaemia, sepsis and a wedged sample (\u00a73).');
+  if(gok&&gap>0.8&&ok(CI)&&!split)say('Wide CO\u2082 gap.',low?'It fits the low output.':'It does not fit a good output. Repeat the arterial and venous samples together, and recheck the output.');
+  if(eok&&ext>30)say('High oxygen extraction.','Delivery is short. Check output, haemoglobin and saturation.');
+  if(ok(cvp)&&cvp<=2)say('CVP is very low.','Level and zero the line first. If it is real, think low filling or dilated veins.');
+  if(ok(map)&&map<65)say('MAP is under 65.','Check it against a cuff (\u00a76), then treat.');
+  return r;
+}
+function profSync(){
+  const o=document.getElementById('prof-out'); if(!o)return; const v={}; let any=false;
+  [].forEach.call(document.querySelectorAll('[data-prof]'),function(e){v[e.getAttribute('data-prof')]=e.value; if(e.value!=='')any=true;});
+  o.innerHTML=any?stmHTML(profCalc(v)):'<p class="muted">Results appear here as you type.</p>'; linkRefs(o);
+}
+['input','change'].forEach(function(n){document.addEventListener(n,function(e){if(e.target&&e.target.getAttribute&&e.target.getAttribute('data-prof'))profSync();});});
+document.addEventListener('click',function(e){
+  const b=e.target&&e.target.closest&&e.target.closest('[data-prof-act]'); if(!b)return;
+  const X=b.getAttribute('data-prof-act')==='ex'?{wt:'88',ht:'182',sex:'m',hr:'95',map:'68',cvp:'8',co:'8.0',vti:'13',d:'2.1',hb:'120',sa:'97',sv:'78',pa:'5.0',pv:'6.2',lac:'6.5',tv:'520'}:{};
+  [].forEach.call(document.querySelectorAll('[data-prof]'),function(x){x.value=X[x.getAttribute('data-prof')]||'';}); profSync();
 });
 /*UI2-END*/
 function lcosVal(k){const e=document.getElementById(k); return e?e.value:'';}
