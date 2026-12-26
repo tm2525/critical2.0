@@ -640,6 +640,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <div class="panel">
       <h3>Haemodynamics &amp; perfusion <span class="tag">enter what you have</span></h3>
       <div class="field" style="margin-bottom:10px"><label>Operation <span class="unit">weights the differential</span></label><select id="proc"><option value="">Not specified</option><option value="cabg">CABG</option><option value="avr">AVR / aortic valve</option><option value="mv">Mitral repair / replacement</option><option value="tv">Tricuspid ± mitral</option><option value="cabgv">CABG + valve</option><option value="root">Aortic root / arch (Bentall, hemiarch)</option><option value="myect">Septal myectomy</option><option value="tx">Heart transplant</option><option value="lvad">LVAD implant</option><option value="redo">Redo sternotomy</option><option value="other">Other / non-cardiac</option></select></div>
+      <div class="field" style="margin-bottom:10px"><label>Mechanical support now <span class="unit">changes how the numbers read</span></label><select id="mcs"><option value="">None</option><option value="iabp">Balloon pump</option><option value="ecmo">VA-ECMO</option><option value="ecmoi">VA-ECMO + balloon pump</option><option value="imp">Impella</option></select></div>
       <div class="fieldgrid">
         <div class="field"><label>MAP <span class="unit">mmHg</span></label><input id="map" inputmode="decimal" placeholder="—"></div>
         <div class="field"><label>SBP / DBP</label><input id="sbpdbp" placeholder="110/60"></div>
@@ -1340,7 +1341,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <!--FIG:pvecmo--><figure class="fig"><svg viewBox="0 0 360 220" role="img" aria-label="Left ventricular pressure–volume loops in cardiogenic shock, on peripheral VA-ECMO and after venting"><line x1="44.0" y1="186.0" x2="346.0" y2="186.0" class="ax"/><line x1="44.0" y1="14.0" x2="44.0" y2="186.0" class="ax"/><text transform="translate(16 100) rotate(-90)" text-anchor="middle">LV pressure</text><text x="195.0" y="204.0" text-anchor="middle">LV volume →</text><path d="M67.1 181.4 L70.0 181.4 L72.9 181.3 L75.8 181.2 L78.7 181.2 L81.6 181.1 L84.5 181.1 L87.4 181.0 L90.3 180.9 L93.2 180.9 L96.2 180.8 L99.1 180.7 L102.0 180.6 L104.9 180.5 L107.8 180.5 L110.7 180.4 L113.6 180.3 L116.5 180.2 L119.4 180.0 L122.4 179.9 L125.3 179.8 L128.2 179.7 L131.1 179.5 L134.0 179.4 L136.9 179.2 L139.8 179.1 L142.7 178.9 L145.6 178.7 L148.5 178.5 L151.5 178.4 L154.4 178.1 L157.3 177.9 L160.2 177.7 L163.1 177.5 L166.0 177.2 L168.9 176.9 L171.8 176.7 L174.7 176.4 L177.7 176.1 L180.6 175.7 L183.5 175.4 L186.4 175.0 L189.3 174.7 L192.2 174.3 L195.1 173.9 L198.0 173.4 L200.9 173.0 L203.8 172.5 L206.8 172.0 L209.7 171.4 L212.6 170.9 L215.5 170.3 L218.4 169.7 L221.3 169.0 L224.2 168.3 L227.1 167.6 L230.0 166.8 L233.0 166.0 L235.9 165.2 L238.8 164.3 L241.7 163.3 L244.6 162.4 L247.5 161.3 L250.4 160.2 L253.3 159.1 L256.2 157.9 L259.1 156.6 L262.1 155.3 L265.0 153.9 L267.9 152.4 L270.8 150.9 L273.7 149.3 L276.6 147.5 L279.5 145.7 L282.4 143.9 L285.3 141.9 L288.3 139.8 L291.2 137.6 L294.1 135.2 L297.0 132.8 L299.9 130.2" class="ln g da th"/><line x1="90.1" y1="186.0" x2="303.4" y2="25.1" class="ln g da th"/><path d="M216.9 170.0 L219.2 169.5 L221.5 168.9 L223.8 168.4 L226.1 167.8 L228.4 167.2 L230.7 166.6 L233.0 166.0 L235.3 165.3 L237.6 164.6 L240.0 163.9 L242.3 163.2 L244.6 162.4 L246.9 161.6 L249.2 160.7 L251.5 159.8 L253.8 158.9 L256.1 158.0 L258.4 157.0 L260.7 155.9 L263.0 154.9 L263.0 112.3 Q246.9 66.6 216.9 90.2 Z" class="ln k"/><path d="M263.0 154.9 L264.4 154.2 L265.8 153.5 L267.2 152.8 L268.5 152.1 L269.9 151.4 L271.3 150.6 L272.7 149.8 L274.1 149.0 L275.5 148.2 L276.8 147.4 L278.2 146.6 L279.6 145.7 L281.0 144.8 L282.4 143.9 L283.8 143.0 L285.1 142.0 L286.5 141.0 L287.9 140.0 L289.3 139.0 L290.7 137.9 L290.7 73.0 Q281.0 42.5 263.0 58.2 Z" class="ln r"/><path d="M173.1 176.5 L174.7 176.4 L176.3 176.2 L177.9 176.0 L179.6 175.9 L181.2 175.7 L182.8 175.5 L184.4 175.3 L186.0 175.1 L187.6 174.9 L189.2 174.7 L190.9 174.5 L192.5 174.2 L194.1 174.0 L195.7 173.8 L197.3 173.5 L198.9 173.3 L200.5 173.0 L202.1 172.8 L203.8 172.5 L205.4 172.2 L205.4 136.9 Q194.1 92.6 173.1 112.3 Z" class="ln b"/><text x="226.1" y="41.0" class="ti" text-anchor="middle">Shock</text><text x="290.7" y="21.4" class="ti" text-anchor="middle">on VA-ECMO</text><text x="180.0" y="65.6" class="ti" text-anchor="middle">Vented</text><text x="297.6" y="107.4" class="sm">LVEDP ↑</text></svg><figcaption>Peripheral VA-ECMO raises aortic pressure, so the failing LV has to generate more to open the valve: the loop moves right, narrows and climbs the filling curve — a high LVEDP and pulmonary oedema. Venting (Impella, IABP, septostomy) moves it back left and down.</figcaption></figure><!--/FIG:pvecmo-->
     <div class="tbl-wrap"><table>
       <tr><th>Distension signals</th><th>Vent options (least → most invasive)</th></tr>
-      <tr><td>Loss of arterial pulsatility (PP &lt;10–15), no aortic-valve opening on echo, rising PADP/PAOP, pulmonary oedema, LV smoke/stasis, worsening oxygenation</td><td>Reduce ECMO flow if tolerated · <b>IABP</b> · <b>Impella</b> (ECPELLA) · percutaneous <b>atrial septostomy</b> / trans-septal or pigtail LV vent · surgical LV/LA vent</td></tr>
+      <tr><td>Loss of arterial pulsatility (PP &lt;10–15), no aortic-valve opening on echo, rising PADP/PAOP, pulmonary oedema, LV smoke/stasis, worsening oxygenation</td><td>Reduce ECMO flow if tolerated · <b>IABP</b> (§16) · <b>Impella</b> (ECPELLA) · percutaneous <b>atrial septostomy</b> / trans-septal or pigtail LV vent · surgical LV/LA vent</td></tr>
     </table></div>
     <div class="note warn"><b>Unload early, not late.</b> The 2025 EACTS/STS/AATS guideline advises that timely active LV unloading should be considered on VA-ECLS (Class IIa) — the benefit falls the longer the ventricle sits distended. Aim for at least intermittent aortic-valve opening; do not wait for pulmonary oedema to make the decision. Running an Impella alongside the circuit, as a vent or as support: §15.</div>
   </div>
@@ -1559,6 +1560,42 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <div class="subhead">What the evidence says</div>
     <div class="note"><b>Guideline:</b> the 2025 EACTS/STS/AATS guideline advises that timely active LV unloading should be considered on VA-ECLS (Class IIa). <b>Trials:</b> the randomised comparison of Impella plus VA-ECMO against VA-ECMO alone (UNLOAD-ECMO) had not reported by December 2026. EARLY-UNLOAD, which tested routine early transseptal left-atrial decompression, found no reduction in 30-day mortality. Observational data point both ways: no survival benefit from early unloading in a 2026 two-centre analysis, and a large ELSO registry analysis in which balloon-pump unloading had the best survival and safety profile.</div>
     <div class="note alarm"><b>The rule:</b> unload early the ventricle that needs it — a closed valve, a dilating cavity, flooding lungs — and choose the device by what the patient can tolerate. A second large arterial access and a second source of haemolysis are a real price; pay it for a distended LV, not by default.</div>
+  </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">16</span> Balloon pump with VA-ECMO</h3>
+    <p><b>ECMO pushes blood backwards towards the LV. The balloon gives a weak heart a slightly easier beat.</b> It does not empty the LV by itself.</p>
+    <figure class="fig"><svg viewBox="0 0 360 154" role="img" aria-label="Arterial traces on VA-ECMO. Alone and with no heartbeat it is almost flat. With a balloon there is one hump per beat, made by the balloon, with the valve still shut. When the heart recovers there are two humps, the heartbeat and then the balloon."><rect x="2" y="22" width="116" height="80" rx="7" class="fg"/><text x="60" y="15" text-anchor="middle" class="ti sm">ECMO alone</text><path d="M6 84 L14 82 L20 84 L41 84 L49 82 L55 84 L76 84 L84 82 L90 84 L111 84 " class="ln r"/><text x="60" y="118" text-anchor="middle" class="sm">almost flat</text><text x="60" y="131" text-anchor="middle" class="sm">no pulse</text><text x="60" y="147" text-anchor="middle" class="ti sm">valve shut</text><rect x="122" y="22" width="116" height="80" rx="7" class="fg"/><text x="180" y="15" text-anchor="middle" class="ti sm">ECMO + balloon</text><path d="M126 84 L138 84 C141 50 146 44 150 58 C153 70 156 92 161 84 L173 84 C176 50 181 44 185 58 C188 70 191 92 196 84 L208 84 C211 50 216 44 220 58 C223 70 226 92 231 84 " class="ln r"/><text x="180" y="118" text-anchor="middle" class="sm">one hump a beat</text><text x="180" y="131" text-anchor="middle" class="sm">balloon only</text><text x="180" y="147" text-anchor="middle" class="ti sm">valve shut</text><rect x="242" y="22" width="116" height="80" rx="7" class="fg"/><text x="300" y="15" text-anchor="middle" class="ti sm">Heart recovering</text><path d="M246 84 L250 58 C253 50 256 56 259 66 L262 44 C267 40 271 60 276 92 L281 84 L285 58 C288 50 291 56 294 66 L297 44 C302 40 306 60 311 92 L316 84 L320 58 C323 50 326 56 329 66 L332 44 C337 40 341 60 346 92 L351 84 " class="ln b"/><text x="300" y="118" text-anchor="middle" class="sm">two humps a beat</text><text x="300" y="131" text-anchor="middle" class="sm">heart, then balloon</text><text x="300" y="147" text-anchor="middle" class="ti sm">valve opens</text></svg><figcaption>Drawn traces. The middle one looks reassuring and is not: the heart is not ejecting. Only echo proves the valve opens.</figcaption></figure>
+    <div class="note alarm"><b>A pulse on the monitor is not proof that the heart is ejecting.</b> The balloon makes its own. Check that the aortic valve opens on echo.</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Question</th><th>Answer</th></tr>
+      <tr><td><b>What does it do?</b></td><td>Lowers systolic load, raises coronary pressure and restores some pulse. In 26 patients LVOT VTI rose from 9.9 to 10.7 cm, with no change in LV size</td></tr>
+      <tr><td><b>When is it enough?</b></td><td>The valve opens most beats, the LV is not growing and the lungs are clear</td></tr>
+      <tr><td><b>When is it not?</b></td><td>Valve shut, LV distending, smoke or clot, wedge rising, pulmonary oedema. Change to an active vent (§10, §15)</td></tr>
+      <tr><td><b>Does it fix Harlequin?</b></td><td>No (§11). Keep the right-hand SaO₂ in view</td></tr>
+      <tr><td><b>Brain flow?</b></td><td>In 12 patients after bypass grafting, brain flow <i>fell</i> with the balloon when pulse pressure was under 10 mmHg, and rose when it was over 10. Watch cerebral oximetry if the heart is stunned</td></tr>
+      <tr><td><b>Weaning readings?</b></td><td>Record the balloon ratio with every LVOT VTI. Compare like with like (§7)</td></tr>
+    </table></div>
+    <div class="subhead">Running both</div>
+    <ul>
+      <li><b>Trigger on the ECG.</b> With little pulse, a pressure trigger fails. Pacing may need the pacer setting.</li>
+      <li><b>Never leave the balloon still.</b> A motionless balloon forms clot. Keep any pause for echo short.</li>
+      <li><b>Two femoral arteries are in use.</b> Check both feet every hour, and the reperfusion line.</li>
+      <li><b>Do not use it</b> with significant aortic regurgitation or dissection.</li>
+      <li><b>Coming off:</b> usually ECMO first, with the balloon covering the LV, then the balloon (Module 12 §3).</li>
+    </ul>
+    <div class="subhead">Balloon or Impella as the vent?</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Study</th><th>Finding</th></tr>
+      <tr><td><b>Any unloading v ECMO alone,</b> pooled 2025</td><td>Fewer deaths (risk ratio 0.89). Also seen in the balloon studies</td></tr>
+      <tr><td><b>Balloon v none in infarct shock,</b> pooled 2024</td><td>Fewer early deaths (adjusted risk ratio 0.64), but the studies varied widely</td></tr>
+      <tr><td><b>Impella v balloon, Japan,</b> 2026</td><td>18,906 patients. Deaths 57.3% v 67.2%, adjusted odds ratio 0.86</td></tr>
+      <tr><td><b>Impella v balloon, pooled,</b> 2026 abstract</td><td>No clear difference in deaths (risk ratio 0.92, 0.81–1.05)</td></tr>
+      <tr><td><b>Impella v balloon, pooled,</b> 2022</td><td>Same deaths. With Impella, bleeding about double and haemolysis more than four times</td></tr>
+    </table></div>
+    <div class="note"><b>In short:</b> the balloon is the gentler, weaker vent. Impella empties the LV better but bleeds more. All of this is observational: sicker patients and better centres skew the results. No randomised comparison was found.</div>
+    <p class="more">Sources: <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12156822/" target="_blank" rel="noopener">Echo effects on ECMO, 2025</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4006449" target="_blank" rel="noopener">Brain flow, 2014</a> · <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/39194234/" target="_blank" rel="noopener">Unloading, pooled 2025</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12042668/" target="_blank" rel="noopener">Balloon with ECMO in infarct shock</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13889086" target="_blank" rel="noopener">Impella v balloon, Japan 2026</a> · <a class="src" href="https://academic.oup.com/eurjhf/article/28/Supplement_2/xuag193.1070/8721134" target="_blank" rel="noopener">Pooled 2026 (abstract)</a> · <a class="src" href="https://academic.oup.com/eurheartj/article/43/Supplement_2/ehac544.1106/6744866" target="_blank" rel="noopener">Pooled 2022 (abstract)</a></p>
+    <p class="muted">Read as abstracts or extracts. The “Running both” list is usual practice. Follow your ECMO team’s protocol.</p>
   </div>
 </section>
 
@@ -2324,6 +2361,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><td><b>3 · Remove</b></td><td>Heparin off 2–4 h (ACT / APTT normal), platelets &gt; 50; deflate fully; remove with the sheath, allowing a brief <b>back-bleed</b> to flush proximal thrombus; firm manual pressure proximal and distal for 30–45 min then a pressure dressing</td><td>Distal pulses and limb perfusion before and after; bleeding; retroperitoneal haematoma; the leg stays straight and the patient flat for 6 h</td></tr>
     </table></div>
     <div class="note warn"><b>Do not remove the balloon</b> to free the bed, to make the patient ward-ready, or because the inotropes are at a dose you can live with. A balloon that comes out of a heart that still needs it goes back in through a femoral artery that has just been compressed. If in doubt, 1:2 for another 12 h costs little.</div>
+    <p class="more">What the balloon does to MAP, CPO, VTI and the calculators: Module 19 §19 · with VA-ECMO: Module 06 §16</p>
   </div>
 
   <div class="panel sec">
@@ -2619,7 +2657,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
 <section class="module" id="m-deriv">
   <div class="eyebrow">Module 16 · bedside calculator</div>
   <h2>Derived haemodynamic values</h2>
-  <p class="lead">Enter what you have — the calculator derives everything it can (SVR / SVRI, PVR, indices, stroke work, cardiac power, PA gradients, oxygen delivery) and colour-codes each against its normal range. Give CO <i>or</i> CI plus weight &amp; height and it fills the other.</p>
+  <p class="lead">Enter what you have — the calculator derives everything it can (SVR / SVRI, PVR, indices, stroke work, cardiac power, PA gradients, oxygen delivery) and colour-codes each against its normal range. Give CO <i>or</i> CI plus weight &amp; height and it fills the other. <b>On a balloon pump,</b> enter the monitor mean as MAP, not a sum from SBP and DBP (Module 19 §19).</p>
   <div class="grid g2">
     <div class="panel">
       <h3>Inputs <span class="tag">leave blanks for what you don't have</span></h3>
@@ -2761,7 +2799,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><td><b>Rising VIS, rising lactate</b></td><td>Deteriorating on support — SCAI D. The support is not treating the cause</td><td>Stop titrating and re-examine: tamponade (Module 11), LVOTO (Module 10), ischaemia, vasoplegia (Module 05 §1), RV failure. Mechanical support conversation now</td></tr>
       <tr><td><b>Rising VIS, stable lactate, stable MAP</b></td><td>Escalating to hold the line — early D, or a vasoplegic drift</td><td>Same differential; consider a non-catecholamine pressor before the next catecholamine increment</td></tr>
       <tr><td><b>Plateau at high VIS</b></td><td>Stable but dependent; not recovering</td><td>Define the exit plan: what reverses this, and what is the MCS / destination plan if nothing does (Module 12 §6)</td></tr>
-      <tr><td><b>Falling VIS, clearing lactate</b></td><td>Recovering</td><td>Wean to the patient (Module 12)</td></tr>
+      <tr><td><b>Falling VIS, clearing lactate</b></td><td>Recovering, unless a balloon pump, Impella or ECMO has just gone in: VIS counts drugs only (Module 19 §19)</td><td>Wean to the patient (Module 12)</td></tr>
       <tr><td><b>Falling VIS, rising lactate</b></td><td>Weaning too fast — or a type-B lactate from adrenaline that is now clearing as the drug comes off</td><td>Check SvO₂ and the CO₂ gap before reversing the wean (Module 14 §5)</td></tr>
       <tr><td><b>Low VIS, hypotensive, hypoperfused</b></td><td>Under-supported, or a mechanical problem that drugs cannot fix</td><td>Volume status, tamponade, rhythm, obstruction — then escalate deliberately</td></tr>
     </table></div>
@@ -3258,6 +3296,40 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     </ul>
     <p class="more">Sources: <a class="src" href="https://iris.uniroma1.it/bitstream/11573/910722/1/Harjola_Clinical-picture_2015.pdf" target="_blank" rel="noopener">CardShock, Eur J Heart Fail 2015</a> · <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/32004078/" target="_blank" rel="noopener">Outside check, Red-Shock (abstract)</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8006692" target="_blank" rel="noopener">CardShock in older patients</a></p>
   </div>
+
+  <div class="panel sec">
+    <h3><span class="secnum">19</span> Balloon pump — what it changes in the numbers</h3>
+    <p><b>A balloon pump helps the heart a little and changes the pressures a lot.</b> Every calculator then reads the heart <i>plus</i> the balloon. Tell the LCOS tool it is in (Module 01) and the advice changes.</p>
+    <figure class="fig"><svg viewBox="0 0 360 204" role="img" aria-label="Pressures with the balloon pump off and on in infarct shock. Systolic 105 falls to 93. Diastolic 79 rises to 86."><line x1="44" y1="150" x2="350" y2="150" class="ax"/><text x="38" y="154" text-anchor="end" class="sm">60</text><line x1="44" y1="150" x2="350" y2="150" class="ax" opacity=".35"/><text x="38" y="108" text-anchor="end" class="sm">80</text><line x1="44" y1="104" x2="350" y2="104" class="ax" opacity=".35"/><text x="38" y="62" text-anchor="end" class="sm">100</text><line x1="44" y1="58" x2="350" y2="58" class="ax" opacity=".35"/><rect x="66" y="46.5" width="48" height="103.5" rx="4" class="fg ln g"/><text x="90" y="40.5" text-anchor="middle" class="ti sm">105</text><text x="90" y="165" text-anchor="middle" class="sm">off</text><rect x="124" y="74.1" width="48" height="75.9" rx="4" class="fR"/><text x="148" y="68.1" text-anchor="middle" class="ti sm">93</text><text x="148" y="165" text-anchor="middle" class="sm">on</text><text x="119" y="183" text-anchor="middle" class="ti sm">Systolic</text><text x="119" y="197" text-anchor="middle" class="sm">LV ejects against less</text><rect x="214" y="106.3" width="48" height="43.7" rx="4" class="fg ln g"/><text x="238" y="100.3" text-anchor="middle" class="ti sm">79</text><text x="238" y="165" text-anchor="middle" class="sm">off</text><rect x="272" y="90.2" width="48" height="59.8" rx="4" class="fB"/><text x="296" y="84.2" text-anchor="middle" class="ti sm">86</text><text x="296" y="165" text-anchor="middle" class="sm">on</text><text x="267" y="183" text-anchor="middle" class="ti sm">Diastolic</text><text x="267" y="197" text-anchor="middle" class="sm">more coronary pressure</text><text x="4" y="14" text-anchor="start" class="sm">mmHg</text></svg><figcaption>Measured in infarct shock (JACC Imaging 2017). The axis starts at 60. The mean did not change clearly, so MAP alone will not show the effect.</figcaption></figure>
+    <div class="tbl-wrap"><table>
+      <tr><th>Number</th><th>With the balloon on</th><th>How to read it</th></tr>
+      <tr><td><b>MAP</b></td><td>Unchanged or higher</td><td>Use the monitor mean. The SBP and DBP sum is wrong</td></tr>
+      <tr><td><b>Systolic</b></td><td>Lower: the LV ejects against less</td><td>A small fall is the effect you want. The highest peak may be the balloon</td></tr>
+      <tr><td><b>Diastolic, coronary perfusion</b></td><td>Higher</td><td>Use the augmented diastolic pressure</td></tr>
+      <tr><td><b>Cardiac index</b></td><td>Slightly higher, usually by under 1 L/min of output</td><td>If it is still 2.2 or less, the balloon is not enough</td></tr>
+      <tr><td><b>LVOT VTI</b></td><td>A little higher</td><td>Compare at the same ratio only</td></tr>
+      <tr><td><b>CPO, SVRI, LV stroke work</b></td><td>Include balloon work</td><td>Follow the trend. They do not prove recovery</td></tr>
+      <tr><td><b>Wedge pressure</b></td><td>Often lower</td><td>No fall, or a rise: check AR, timing and the mitral valve</td></tr>
+      <tr><td><b>PAPi, CVP</b></td><td>No direct effect</td><td>Still valid for the right heart</td></tr>
+      <tr><td><b>VIS, noradrenaline equivalent</b></td><td>Count drugs only</td><td>A lower score after insertion means supported, not better</td></tr>
+      <tr><td><b>SvO₂, lactate, urine</b></td><td>Should improve within hours</td><td>The best test of whether it is working</td></tr>
+    </table></div>
+    <div class="subhead">After cardiac surgery</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Fits</th><th>Does not fit</th></tr>
+      <tr><td>LV failure with a heart that still ejects. Trouble coming off bypass. Ischaemia while a graft problem is being fixed. Acute MR or septal rupture as a bridge</td><td>Significant aortic regurgitation. Aortic dissection. SAM (Module 10 §6). Low tone as the main problem. Severe aortic or leg artery disease. RV failure alone gains little</td></tr>
+    </table></div>
+    <p><b>Set a time limit.</b> Recheck lactate, SvO₂ and output within 1–2 hours. No clear gain means step up, not wait.</p>
+    <div class="subhead">Evidence</div>
+    <ul>
+      <li><b>Infarct shock:</b> ESC 2023 and ACC/AHA 2025 advise against <i>routine</i> use (Class III). ESC still says to consider it for mechanical complications.</li>
+      <li><b>Heart failure shock (Altshock-2, 2025):</b> stopped early, no better than standard care.</li>
+      <li><b>Before high-risk bypass grafting:</b> pooled trials found less low output syndrome (risk ratio 0.61). This is planned use before surgery, not rescue.</li>
+      <li><b>Pressures in infarct shock:</b> with the balloon on, systolic fell from 105 to 93 and diastolic rose from 79 to 86. The mean did not change clearly.</li>
+    </ul>
+    <p class="more">Sources: <a class="src" href="https://www.jacc.org/doi/10.1016/j.jcmg.2017.05.019" target="_blank" rel="noopener">Balloon on and off, JACC Imaging 2017</a> · <a class="src" href="https://link.springer.com/article/10.1007/s11897-020-00480-0" target="_blank" rel="noopener">Balloon pump physiology, review 2020</a> · <a class="src" href="https://www.acc.org/latest-in-cardiology/articles/2026/08/03/15/28/cardiogenic-shock-and-mechanical-circulatory-support" target="_blank" rel="noopener">ACC review of 2025 guidance</a> · <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13301945/" target="_blank" rel="noopener">ESC and AHA classes compared, 2026</a> · <a class="src" href="https://www.jacc.org/doi/10.1016/j.jacc.2025.03.003" target="_blank" rel="noopener">Altshock-2</a> · <a class="src" href="https://cardiothoracicsurgery.biomedcentral.com/articles/10.1186/s13019-024-02961-y" target="_blank" rel="noopener">Balloon before CABG, pooled trials 2024</a></p>
+    <p class="muted">The “under 1 L/min” figure, the 1–2 hour check and the “fits” table are usual teaching and clinical reasoning, not one guideline. Weaning steps: Module 12 §3. With ECMO: Module 06 §16.</p>
+  </div>
 </section>
 
 <section class="module" id="m-mir">
@@ -3573,7 +3645,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <div class="field"><label for="nop-hr">Heart rate <span class="unit">/min</span></label><input id="nop-hr" data-nop="hr" type="text" inputmode="decimal" autocomplete="off"></div>
       <div class="field"><label for="nop-map">MAP <span class="unit">mmHg</span></label><input id="nop-map" data-nop="map" type="text" inputmode="decimal" autocomplete="off"></div>
       <div class="field"><label for="nop-cvp">CVP <span class="unit">mmHg</span></label><input id="nop-cvp" data-nop="cvp" type="text" inputmode="decimal" autocomplete="off"></div>
-      <div class="field"><label for="nop-dev">Support now</label><select id="nop-dev" data-nop="dev"><option value="">None or IABP</option><option value="imp">Impella</option><option value="ecmo">VA-ECMO</option></select></div>
+      <div class="field"><label for="nop-dev">Support now</label><select id="nop-dev" data-nop="dev"><option value="">None</option><option value="iabp">Balloon pump</option><option value="imp">Impella</option><option value="ecmo">VA-ECMO</option></select></div>
     </div>
     <div class="subhead">Gases, taken together</div>
     <div class="fieldgrid">
@@ -4026,7 +4098,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <div class="subhead">Patient</div>
     <div class="fieldgrid"><div class="field"><label for="prof-ht">Height <span class="unit">cm</span></label><input id="prof-ht" data-prof="ht" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-wt">Actual weight <span class="unit">kg</span></label><input id="prof-wt" data-prof="wt" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-sex">Sex, for ideal weight</label><select id="prof-sex" data-prof="sex"><option value="">Not entered</option><option value="m">Male</option><option value="f">Female</option></select></div><div class="field"><label for="prof-tv">Tidal volume <span class="unit">mL, optional</span></label><input id="prof-tv" data-prof="tv" type="text" inputmode="decimal" autocomplete="off"></div></div>
     <div class="subhead">Pressure and output</div>
-    <div class="fieldgrid"><div class="field"><label for="prof-hr">Heart rate <span class="unit">/min</span></label><input id="prof-hr" data-prof="hr" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-map">MAP <span class="unit">mmHg</span></label><input id="prof-map" data-prof="map" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-cvp">CVP <span class="unit">mmHg</span></label><input id="prof-cvp" data-prof="cvp" type="text" inputmode="text" autocomplete="off"></div><div class="field"><label for="prof-co">Catheter output <span class="unit">L/min</span></label><input id="prof-co" data-prof="co" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-vti">LVOT VTI <span class="unit">cm</span></label><input id="prof-vti" data-prof="vti" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-d">LVOT diameter <span class="unit">cm</span></label><input id="prof-d" data-prof="d" type="text" inputmode="decimal" autocomplete="off"></div></div>
+    <div class="fieldgrid"><div class="field"><label for="prof-mcs">Mechanical support</label><select id="prof-mcs" data-prof="mcs"><option value="">None</option><option value="iabp">Balloon pump</option><option value="ecmo">VA-ECMO</option><option value="ecmoi">VA-ECMO + balloon pump</option><option value="imp">Impella</option></select></div><div class="field"><label for="prof-hr">Heart rate <span class="unit">/min</span></label><input id="prof-hr" data-prof="hr" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-map">MAP <span class="unit">mmHg</span></label><input id="prof-map" data-prof="map" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-cvp">CVP <span class="unit">mmHg</span></label><input id="prof-cvp" data-prof="cvp" type="text" inputmode="text" autocomplete="off"></div><div class="field"><label for="prof-co">Catheter output <span class="unit">L/min</span></label><input id="prof-co" data-prof="co" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-vti">LVOT VTI <span class="unit">cm</span></label><input id="prof-vti" data-prof="vti" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-d">LVOT diameter <span class="unit">cm</span></label><input id="prof-d" data-prof="d" type="text" inputmode="decimal" autocomplete="off"></div></div>
     <div class="subhead">Gases, taken together</div>
     <div class="fieldgrid"><div class="field"><label for="prof-hb">Hb <span class="unit">g/L</span></label><input id="prof-hb" data-prof="hb" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-sa">SaO₂ <span class="unit">%</span></label><input id="prof-sa" data-prof="sa" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-sv">SvO₂ or ScvO₂ <span class="unit">%</span></label><input id="prof-sv" data-prof="sv" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-pa">Arterial pCO₂ <span class="unit">kPa</span></label><input id="prof-pa" data-prof="pa" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-pv">Venous pCO₂ <span class="unit">kPa</span></label><input id="prof-pv" data-prof="pv" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="prof-lac">Lactate, arterial <span class="unit">mmol/L</span></label><input id="prof-lac" data-prof="lac" type="text" inputmode="decimal" autocomplete="off"></div></div>
     
@@ -4181,7 +4253,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <h3><span class="secnum">1</span> Calculators and scores (15)</h3>
     <div class="tbl-wrap"><table>
       <tr><th>Question and tool</th><th>Where</th></tr>
-      <tr><td><b>Is this low output, and what next?</b><br>Low cardiac output tool, after cardiac surgery</td><td>Module 01</td></tr>
+      <tr><td><b>Is this low output, and what next?</b><br>Low cardiac output tool, after cardiac surgery. Allows for a balloon pump, Impella or ECMO</td><td>Module 01</td></tr>
       <tr><td><b>What kind of shock is it?</b><br>Shock profile: index, SVR, CO₂ gap, extraction, tidal volume, catheter v echo</td><td>Module 24 §1</td></tr>
       <tr><td><b>Output without a PA catheter</b><br>From an ABG and neck-line gas, or from echo</td><td>Module 21 §1</td></tr>
       <tr><td><b>Every derived value</b><br>Index, SVR, PVR, CPO, PAPi, oxygen delivery and more, 23 in all</td><td>Module 16</td></tr>
@@ -4200,7 +4272,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
     <p class="muted">Calculators support a decision. They do not make it. Check units before you rely on a result.</p>
   </div>
   <div class="panel sec">
-    <h3><span class="secnum">2</span> Drawings and charts (58)</h3>
+    <h3><span class="secnum">2</span> Drawings and charts (60)</h3>
     <p class="muted">All are drawings. None is a patient image.</p>
     <div class="tbl-wrap"><table>
       <tr><th>Drawing</th><th>Where</th></tr>
@@ -4217,6 +4289,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><td>Venting: pressure–volume loops</td><td>Module 06 §10</td></tr>
       <tr><td>Harlequin: mixing in the aorta</td><td>Module 06 §11</td></tr>
       <tr><td>ECMO with an Impella vent</td><td>Module 06 §15</td></tr>
+      <tr><td>Heartbeat or balloon? Traces on ECMO</td><td>Module 06 §16</td></tr>
       <tr><td>Trends in a failing oxygenator</td><td>Module 07 §3</td></tr>
       <tr><td>AAI, VVI and DDD strips</td><td>Module 08 §C</td></tr>
       <tr><td>Atrial wire in flutter</td><td>Module 08 §F</td></tr>
@@ -4248,6 +4321,7 @@ ol.steps li::before{content:counter(st); position:absolute; left:0; top:9px; wid
       <tr><td>SvO₂ falling on support</td><td>Module 19 §15</td></tr>
       <tr><td>REMEMBER score deaths</td><td>Module 19 §16</td></tr>
       <tr><td>DanGer score deaths</td><td>Module 19 §17</td></tr>
+      <tr><td>Balloon pump off and on: pressures</td><td>Module 19 §19</td></tr>
       <tr><td>MIRACLE₂ outcomes</td><td>Module 20 §2</td></tr>
       <tr><td>Output from gases or echo</td><td>Module 21 §3</td></tr>
       <tr><td>SCAI D pathway</td><td>Module 22 §1</td></tr>
@@ -4532,6 +4606,7 @@ function noPac(v){
   if(v.src==='fem'&&ok(fick))r.notes.push('<b>Femoral VBG:</b> less reliable than an SVC sample. Treat the gas output as rough.');
   if(ecmo)r.notes.push('<b>On VA-ECMO:</b> output cannot be worked out from gases, and echo only shows what the native heart ejects. Use pump flow plus the weaning echo in Module 12.');
   if(imp)r.notes.push('<b>On Impella:</b> the LVOT reading misses pump flow, so only the gas method is used. It gives total output, heart plus pump.');
+  if(v.dev==='iabp')r.notes.push('<b>On a balloon pump:</b> these results are heart plus balloon. Use the monitor mean for MAP, and measure VTI at the same ratio each time (Module 19 \u00a719).');
   const co=ok(echo)?echo:fick, src=ok(echo)?'echo':'gases';
   const lo=ok(echo)?co:co*0.75, hi=ok(echo)?co:co*1.25;
   const svr=function(c){return ok(x.map,x.cvp,c)&&x.map>x.cvp?(x.map-x.cvp)*80/c:NaN;}, cpo=function(c){return x.map*c/451;}, ci=function(c){return c/bsa;};
@@ -4629,7 +4704,8 @@ document.addEventListener('click',function(e){
   if(k==='lcos'){
     let n=0; const M={wt:'wt',ht:'ht',hr:'hr',map:'map',cvp:'cvp',hb:'hb',sa:'sao2',sv:'svo2',lac:'lac'};
     Object.keys(M).forEach(function(q){const z=String(lcosVal(M[q])||'').trim(); if(z!==''){s[q]=z; n++;}});
-    const p=String(lcosVal('sbpdbp')||'').split('/').map(parseFloat); if(!s.map&&p[0]>0&&p[1]>0){s.map=String(Math.round(p[1]+(p[0]-p[1])/3)); n++;}
+    const mc=String(lcosVal('mcs')||''); if(mc)s.dev=mc.replace('ecmoi','ecmo');
+    const p=String(lcosVal('sbpdbp')||'').split('/').map(parseFloat); if(!s.map&&!/^(iabp|ecmoi)$/.test(mc)&&p[0]>0&&p[1]>0){s.map=String(Math.round(p[1]+(p[0]-p[1])/3)); n++;}
     if(!n){m.textContent='Tab 1 has no numbers to copy.'; return;}
     t='Copied '+n+(n===1?' value':' values')+' from tab 1, replacing what was here. Check it is the same patient and add the echo.';
   }
@@ -4818,19 +4894,21 @@ document.addEventListener('click',function(e){
 /* Module 24: shock profile */
 function profCalc(v){
   const bad=[], N=function(q,a,b,t){return stmNum(v,q,a,b,t,bad);}, ok=function(){return [].every.call(arguments,function(x){return !isNaN(x);});};
-  const wt=N('wt',30,250,'weight (needs kg)'), ht=N('ht',120,220,'height (needs cm)'), hr=N('hr',20,250,'heart rate'), map=N('map',20,180,'MAP'), cvp=N('cvp',-10,45,'CVP'), co=N('co',0.8,20,'catheter output (needs L/min)'), vti=N('vti',2,45,'LVOT VTI (needs cm)'), d=N('d',1.4,3,'LVOT diameter (needs cm)'), hb=N('hb',30,220,'Hb (needs g/L)'), sa=N('sa',50,100,'SaO\u2082'), sv=N('sv',10,100,'venous saturation'), pa=N('pa',1.5,15,'arterial pCO\u2082 (needs kPa)'), pv=N('pv',1.5,18,'venous pCO\u2082 (needs kPa)'), lac=N('lac',0.1,30,'lactate'), tv=N('tv',100,1200,'tidal volume (needs mL)');
+  const M=v.mcs||'', ec=/^ecmo/.test(M), bal=M==='iabp'||M==='ecmoi';
+  const wt=N('wt',30,250,'weight (needs kg)'), ht=N('ht',120,220,'height (needs cm)'), hr=N('hr',20,250,'heart rate'), map=N('map',20,180,'MAP'), cvp=N('cvp',-10,45,'CVP'), co=ec?NaN:N('co',0.8,20,'catheter output (needs L/min)'), vti=M==='imp'?NaN:N('vti',1,45,'LVOT VTI (needs cm)'), d=N('d',1.4,3,'LVOT diameter (needs cm)'), hb=N('hb',30,220,'Hb (needs g/L)'), sa=N('sa',50,100,'SaO\u2082'), sv=ec?NaN:N('sv',10,100,'venous saturation'), pa=N('pa',1.5,15,'arterial pCO\u2082 (needs kPa)'), pv=ec?NaN:N('pv',1.5,18,'venous pCO\u2082 (needs kPa)'), lac=N('lac',0.1,30,'lactate'), tv=N('tv',100,1200,'tidal volume (needs mL)');
   const r={bad:bad,rows:[],notes:[],head:null}, add=function(){r.rows.push([].slice.call(arguments));}, f=function(x,n){return x.toFixed(n);}, say=function(t,x){r.notes.push('<b>'+t+'</b> '+x);};
   const bsa=ok(wt,ht)?0.007184*Math.pow(wt,0.425)*Math.pow(ht,0.725):NaN, sve=ok(vti,d)?Math.PI/4*d*d*vti:NaN, coe=ok(sve,hr)?sve*hr/1000:NaN;
   const c1=co/bsa, c2=coe/bsa, band=function(x){return x<=2.2?'lo':x>4?'hi':'ok';};
-  const both=ok(co,coe), split=both&&Math.abs(co-coe)/((co+coe)/2)>0.3, Q=ok(co)?co:coe, CI=Q/bsa, src=ok(co)?'catheter':'echo';
+  const both=ok(co,coe), split=both&&Math.abs(co-coe)/((co+coe)/2)>0.3, Q=ec?NaN:ok(co)?co:coe, CI=Q/bsa, src=ok(co)?'catheter':'echo';
   if(ok(c1))add('Cardiac index, catheter',f(c1,1),'L/min/m\u00b2',band(c1),'usual 2.5\u20134.0');
-  if(ok(c2))add('Cardiac index, echo',f(c2,1),'L/min/m\u00b2',band(c2),'usual 2.5\u20134.0');
+  if(ec&&ok(coe))add('Native heart output, echo',f(coe,1),'L/min','','what the heart ejects, not total flow');
+  else if(ok(c2))add('Cardiac index, echo',f(c2,1),'L/min/m\u00b2',band(c2),'usual 2.5\u20134.0');
   else if(ok(coe))add('Output, echo',f(coe,1),'L/min',coe<4?'lo':'ok','add height and weight for the index');
   else if(ok(sve))add('Stroke volume, echo',f(sve,0),'mL',sve<50?'lo':'ok','add heart rate for the output');
   if(both)add('Catheter \u00f7 echo',f(co/coe,1),'ratio',split?'hi':'ok',split?'they disagree':'they agree');
   const S=function(q){return (map-cvp)/q*80;};
   if(ok(map,cvp)&&map<=cvp)bad.push('MAP or CVP (MAP must be higher than CVP)');
-  const pok=ok(map,cvp)&&map>cvp;
+  const pok=ok(map,cvp)&&map>cvp&&!ec;
   if(pok&&ok(co))add('SVR, catheter',f(S(co),0),'dyn\u00b7s\u00b7cm\u207b\u2075',S(co)<800?'lo':S(co)>1200?'hi':'ok','usual 800\u20131,200');
   if(pok&&ok(coe))add('SVR, echo',f(S(coe),0),'dyn\u00b7s\u00b7cm\u207b\u2075',S(coe)<800?'lo':S(coe)>1200?'hi':'ok','usual 800\u20131,200');
   if(pok&&ok(CI))add('SVR index',f(S(CI),0),'dyn\u00b7s\u00b7cm\u207b\u2075\u00b7m\u00b2',S(CI)<1970?'lo':S(CI)>2390?'hi':'ok','from '+src+'; usual 1,970\u20132,390');
@@ -4844,13 +4922,17 @@ function profCalc(v){
   if(ok(CI,hb,sa))add('Oxygen delivery index',f(CI*1.34*hb*sa/100,0),'mL/min/m\u00b2',CI*1.34*hb*sa/100<400?'lo':'ok','from '+src+'; usual 500\u2013600');
   if(ok(ht)&&(v.sex==='m'||v.sex==='f')){const ib=(v.sex==='m'?50:45.5)+0.91*(ht-152.4); if(ib>25){add('Ideal weight',f(ib,0),'kg','','for tidal volume only'); add('Tidal volume, 6\u20138 mL/kg',Math.round(ib*6/10)*10+'\u2013'+Math.round(ib*8/10)*10,'mL','',ok(tv)?'set volume is '+f(tv/ib,1)+' mL/kg':'by ideal weight'); if(ok(tv)&&tv/ib>8)say('Tidal volume is '+f(tv/ib,1)+' mL/kg of ideal weight.','To clear CO\u2082, raise the rate rather than the volume. Check the height entered on the ventilator.');}}
   const hiL=ok(lac)&&lac>2, hiS=eok&&sv>=75, low=ok(CI)&&CI<=2.2, sr=pok&&ok(Q)?S(Q):NaN;
-  if(split)r.head=['alarm','Catheter and echo disagree','Do not choose treatment from either yet. Repeat both together, re-measure the LVOT, and look for a shunt (\u00a74).'];
+  if(ec)r.head=['alarm','On VA-ECMO: catheter output and SvO\u2082 do not apply','They are left out here. Judge flow by the pump, lactate, urine and limbs. LVOT VTI shows only what the heart ejects (Module 06 \u00a716).'];
+  else if(split)r.head=['alarm','Catheter and echo disagree','Do not choose treatment from either yet. Repeat both together, re-measure the LVOT, and look for a shunt (\u00a74).'];
   else if(!ok(CI))r.head=['','Add height, weight and an output','Use the catheter output, or LVOT VTI with diameter and heart rate.'];
   else if(low&&sr<800)r.head=['alarm','Low output and vasodilated: mixed shock','Support the heart and the vessels. Look for infection or inflammation on top of the infarct (\u00a72).'];
   else if(low)r.head=['alarm','Low output','Treat the cause and support the pump: Module 22 \u00a71. Exclude tamponade and rupture first.'];
   else if(sr<800)r.head=['warn','Output adequate, vessels dilated','A pump will not fix this pattern. Look for sepsis, gut ischaemia, post-arrest inflammation and drugs (\u00a72).'];
   else if(hiL)r.head=['warn','Output looks adequate, but lactate is raised','Look for a regional cause, a drug effect or a wrong number (\u00a73, \u00a75).'];
   else r.head=['','No shock pattern in these numbers','Check them against the patient.'];
+  if(bal)say('Balloon pump on.','MAP and cardiac power include the balloon. Use the monitor mean, and repeat VTI at the same ratio (Module 19 \u00a719).');
+  if(M==='ecmoi')say('Pulse on ECMO with a balloon.','It may be the balloon alone. Check the aortic valve on echo.');
+  if(M==='imp')say('Impella on.','LVOT VTI is left out because it misses the pump flow.');
   if(hiS&&hiL)say('High venous saturation with a raised lactate.','This is not recovery. Exclude a septal rupture, then gut or leg ischaemia, sepsis and a wedged sample (\u00a73).');
   if(gok&&gap>0.8&&ok(CI)&&!split)say('Wide CO\u2082 gap.',low?'It fits the low output.':'It does not fit a good output. Repeat the arterial and venous samples together, and recheck the output.');
   if(eok&&ext>30)say('High oxygen extraction.','Delivery is short. Check output, haemoglobin and saturation.');
@@ -4994,7 +5076,7 @@ const DVDEFS=[
 function dvFromLcos(g){
   const v={}; let n=0; ['wt','ht','map','hr','cvp','ci','pasp','padp','paop','hb','sao2','svo2'].forEach(function(k){const x=String(g(k)||'').trim(); if(x!==''){v[k]=x; n++;}});
   const p=String(g('sbpdbp')||'').split('/').map(parseFloat);
-  if(p.length===2&&p[0]>0&&p[1]>0){v.dbp=String(p[1]); n++; if(!v.map){v.map=String(Math.round(p[1]+(p[0]-p[1])/3)); n++;}}
+  if(p.length===2&&p[0]>0&&p[1]>0){v.dbp=String(p[1]); n++; if(!v.map&&!/^(iabp|ecmoi)$/.test(String(g('mcs')||''))){v.map=String(Math.round(p[1]+(p[0]-p[1])/3)); n++;}}
   return {v:v,n:n,msg:n?'Copied '+n+(n===1?' value':' values')+' from tab 1, replacing what was here. Check it is the same patient.':'Tab 1 has no numbers to copy.'};
 }
 function dvNeeds(v){
@@ -5078,11 +5160,11 @@ function chk(id){const el=document.getElementById(id);return el?el.checked:false
 function readState(){
   let map=num('map'), sbp=NaN, dbp=NaN;
   const sd=document.getElementById('sbpdbp').value.trim();
-  if(sd.includes('/')){const p=sd.split('/').map(parseFloat);if(!isNaN(p[0]))sbp=p[0];if(!isNaN(p[1]))dbp=p[1];if(isNaN(map)&&!isNaN(sbp)&&!isNaN(dbp))map=dbp+(sbp-dbp)/3;}
+  if(sd.includes('/')){const p=sd.split('/').map(parseFloat);if(!isNaN(p[0]))sbp=p[0];if(!isNaN(p[1]))dbp=p[1];if(isNaN(map)&&!isNaN(sbp)&&!isNaN(dbp)&&!/^(iabp|ecmoi)$/.test(document.getElementById('mcs').value))map=dbp+(sbp-dbp)/3;}
   const inf={};INF.forEach(d=>inf[d.id]={on:chk('on-'+d.id),dose:num('dose-'+d.id)});
   const fund={};FUND.forEach(f=>fund[f[0]]=chk(f[0]));
   return {
-    proc:document.getElementById('proc').value, map, sbp, dbp, hr:num('hr'), lac:num('lac'), lactTrend:document.getElementById('lactrend').value, glu:num('glu'),
+    proc:document.getElementById('proc').value, mcs:document.getElementById('mcs').value, map, sbp, dbp, hr:num('hr'), lac:num('lac'), lactTrend:document.getElementById('lactrend').value, glu:num('glu'),
     prevlac:num('prevlac'), dth:num('dth'), svo2:num('svo2'), sao2:num('sao2'), hb:num('hb'),
     uo:num('uo'), svv:num('svv'), ci:num('ci'), svri:num('svri'), cvp:num('cvp'), cvpTrend:document.getElementById('cvptrend').value,
     paop:num('paop'), pasp:num('pasp'), padp:num('padp'), wt:num('wt')||70, ht:num('ht'),
@@ -5179,6 +5261,7 @@ function startOrder(s,d,ph,L){
   const stOf=k=>{const r=L.rungs.find(x=>x.key===k);return r?r.state:'off';};
   const n=ph.name;
   let order=[], why={}, deferred=false, note='';
+  if(/^ecmo/.test(s.mcs||'')&&!ph.mech)return {order:['vaso','adr','dobut','milrin'], next:null, nextState:'off', deferred:true, note:'On VA-ECMO the ladder is not driven by CI or SvO\u2082. Hold MAP with a vasopressor, and use low-dose inotrope only if it helps the aortic valve open (Module 06 \u00a710).', why:{}};
   if(ph.mech){
     deferred=true;
     if(n==='TAMPONADE'){ note='Mechanical \u2014 surgical drainage / re-exploration first. Pressors only as a holding measure; the inotrope ladder is deferred until the tamponade is relieved. Recognition and the re-opening decision: Module 11.'; }
@@ -5372,6 +5455,43 @@ function procRec(s,d,ph,st){
   return {c:c,t:t,w:w,i:i};
 }
 
+/* mechanical support entered in the LCOS tool */
+function mcsRecs(s,d,ph){
+  const m=s.mcs||''; if(!m)return [];
+  const out=[], R=function(c,t,w,i){out.push({c:c,t:t,w:w,i:i||[]});};
+  const bal=m==='iabp'||m==='ecmoi', ec=m==='ecmo'||m==='ecmoi', pp=(!isNaN(s.sbp)&&!isNaN(s.dbp))?s.sbp-s.dbp:NaN;
+  const hypo=!isNaN(s.map)&&s.map<65;
+  const low=(!isNaN(s.lac)&&s.lac>2)||(!ec&&((!isNaN(s.ci)&&s.ci<2.2)||(!isNaN(s.svo2)&&s.svo2<60)||(!isNaN(d.cpo)&&d.cpo<0.6)||(!isNaN(d.o2er)&&d.o2er>0.4)));
+  const seen=!isNaN(s.lac)||(!ec&&(!isNaN(s.ci)||!isNaN(s.svo2)));
+  if((bal||m==='imp')&&s.flags.sam)R('alarm',(m==='imp'?'Impella':'Balloon pump')+' with SAM: the device can worsen the obstruction','It drops the pressure the LV ejects against, so the outflow tract narrows further.',['Senior review and echo now: watch the gradient as support is turned down','Fill, slow the rate and use a pure vasoconstrictor (Module 10)']);
+  if(bal)R('info','Balloon pump on: read these numbers as heart plus balloon','MAP, CPO, SVRI and LV stroke work all include the balloon. Good numbers mean supported, not recovered (Module 19 \u00a719).',[
+    (isNaN(s.map)&&!isNaN(pp)?'MAP was left blank: SBP and DBP cannot give it on a balloon. Enter the mean from the monitor':'Use the mean from the monitor. The SBP and DBP sum does not work on a balloon'),
+    'The highest peak is often the balloon in diastole, not the heartbeat',
+    'Coronary perfusion: use the augmented diastolic pressure',
+    'Compare readings at the same ratio, 1:1 with 1:1']);
+  if(m==='iabp'&&!ph.mech){
+    if(low||hypo)R('warn','Low output despite the balloon pump','It adds little flow, usually under 1 L/min, and only helps a heart that is still ejecting.',[
+      'Check the pump: ratio 1:1, timing, trigger, full augmentation, tip position on X-ray. Fast AF spoils it',
+      'Check the patient by echo: tamponade, graft problem, significant AR, SAM',
+      (ph.name==='VASOPLEGIA'?'Low tone is the problem here. A balloon does not treat it: Module 05 \u00a71':ph.name==='RV FAILURE'?'The RV is failing. A balloon helps it only through coronary pressure: Module 04 \u00a74':ph.name==='MIXED / BIVENT'?'Both ventricles are failing: discuss VA-ECMO with an LV vent plan (Module 06 \u00a716)':'If the LV is still failing, discuss Impella or VA-ECMO now rather than adding more drugs (Module 19 \u00a71)')]);
+    else if(seen)R('go','Supported on the balloon pump','Wean the drugs first and the balloon last, one step at a time.',['Balloon weaning steps: Module 12 \u00a73']);
+  }
+  if(ec){
+    R('warn','On VA-ECMO: some of this tool does not apply','The circuit changes output, SvO\u2082 and CVP. CI, SVRI, CPO and PAPi no longer describe the heart.',[
+      'Leave CI, SVRI and SvO\u2082 blank. Judge flow by pump flow, lactate, urine and limbs','Do not climb the drug ladder below on these numbers. Use Module 06','Check the right-hand SaO\u2082 (Module 06 \u00a711)']);
+    if(m==='ecmo'&&pp<15)R('alarm','Pulse pressure '+pp.toFixed(0)+': is the LV emptying?','Under about 10\u201315 mmHg suggests the aortic valve is barely opening.',['Echo now: valve opening, LV size, smoke or clot','Vent options, including a balloon pump: Module 06 \u00a710 and \u00a716']);
+    if(m==='ecmoi')R('warn','The pulse may be the balloon, not the heart','A balloon makes a pulsatile trace even when the aortic valve stays shut.',['Look with echo: does the valve open, and is LVOT VTI rising?','Drop briefly to 1:3 and watch the trace. Do not leave it there','Valve shut, LV distending or lungs flooding: the balloon is not enough. Discuss Impella or another vent (Module 06 \u00a716)']);
+  }
+  if(m==='imp')R('info','Impella on: read MAP and CPO as heart plus pump','LVOT VTI misses the pump flow. CPO on support does not show recovery.',['SvO\u2082 falling on an Impella: Module 19 \u00a715']);
+  return out;
+}
+function mcsNext(s,ph,dev){
+  if(s.mcs==='iabp')return 'step up from the balloon pump. '+dev.replace('; IABP only in selected patients (Module 19 \u00a719)','');
+  if(s.mcs==='ecmo'||s.mcs==='ecmoi')return 'already on VA-ECMO. Check flow, LV venting and the cause (Module 06 \u00a710 and \u00a716)';
+  if(s.mcs==='imp')return 'already on an Impella. Check position and the right heart, then discuss a larger pump or VA-ECMO (Module 19 \u00a715)';
+  return dev;
+}
+
 function computeRecs(s,d,sc,ph,st,L){
   const recs=[];
   const hypo=!isNaN(s.map)&&s.map<65;
@@ -5382,6 +5502,7 @@ function computeRecs(s,d,sc,ph,st,L){
       w:'Do not wait to complete the drug ladder. Activate the MCS/ECMO pathway and continue resuscitation simultaneously.',
       i:['VA-ECMO for arrest / refractory mixed shock','Call surgeon + perfusion','Maintain coronary perfusion pressure while cannulating']});
   }
+  mcsRecs(s,d,ph).forEach(function(r){recs.push(r);});
   const fundOn=FUND.filter(x=>s.fund[x[0]]);
   if(fundOn.length){
     recs.push({c:'warn',t:'Correct reversible contributors first',
@@ -5444,7 +5565,7 @@ function computeRecs(s,d,sc,ph,st,L){
     }
     if(ph.name==='LV FAILURE'){
       if(hypo&&!s.inf.norad.on) recs.push({c:'warn',t:'Restore perfusion pressure',w:'Defend MAP before/with inotropy — protect coronary perfusion (CPP = DBP − PAOP'+(!isNaN(d.cpp)?' = '+d.cpp.toFixed(0)+' mmHg':'')+').',i:['Noradrenaline to MAP ≥ 65']});
-      if(!s.inf.dobut.on&&!s.inf.milrin.on) recs.push({c:'go',t:'Start an inotrope',w:'Cold, high-afterload LV needs contractility'+(!isNaN(d.lvswi)?' (LVSWI '+d.lvswi.toFixed(0)+' g·m/m² — low = poor LV work)':'')+'.',i:['Dobutamine, OR','Milrinone (inodilator) if not markedly hypotensive and RV not the problem — also lowers PVR & PAOP']});
+      if(!s.inf.dobut.on&&!s.inf.milrin.on&&!/^ecmo/.test(s.mcs||'')) recs.push({c:'go',t:'Start an inotrope',w:'Cold, high-afterload LV needs contractility'+(!isNaN(d.lvswi)?' (LVSWI '+d.lvswi.toFixed(0)+' g·m/m² — low = poor LV work)':'')+'.',i:['Dobutamine, OR','Milrinone (inodilator) if not markedly hypotensive and RV not the problem — also lowers PVR & PAOP']});
     }
     if(ph.name==='RV FAILURE'){
       recs.push({c:'info',t:'Protect the RV',w:'RV afterload is PVR, not SVR. Drop PVR while defending aortic root pressure for RV coronary perfusion.'+(!isNaN(d.pvr)?' PVR '+d.pvr.toFixed(0)+(!isNaN(d.dpg)?', DPG '+d.dpg.toFixed(0)+' (>7 = precapillary component)':'')+'.':''),
@@ -5454,10 +5575,10 @@ function computeRecs(s,d,sc,ph,st,L){
     }
     if(ph.name==='MIXED / BIVENT'){
       if(!s.inf.norad.on) recs.push({c:'warn',t:'Noradrenaline for pressure',w:'',i:['Titrate to MAP ≥ 65']});
-      if(!s.inf.dobut.on&&!s.inf.milrin.on) recs.push({c:'go',t:'Add an inotrope',w:'Biventricular impairment — support contractility on both fronts.',i:['Dobutamine or milrinone']});
+      if(!s.inf.dobut.on&&!s.inf.milrin.on&&!/^ecmo/.test(s.mcs||'')) recs.push({c:'go',t:'Add an inotrope',w:'Biventricular impairment — support contractility on both fronts.',i:['Dobutamine or milrinone']});
       if(!s.inf.vaso.on&&hypo) recs.push({c:'info',t:'Consider vasopressin',w:'Second pressor mechanism if catecholamine load is climbing.',i:[]});
     }
-    if(ph.name==='INDETERMINATE'){
+    if(ph.name==='INDETERMINATE'&&!/^ecmo/.test(s.mcs||'')){
       recs.push({c:'info',t:'Get the numbers',w:'Phenotype is firmest with CI + SVRI. Enter both, or an echo flag, to direct agent choice.',i:['CI + SVRI → distinguishes pump vs tone','PASP/PADP + CVP → PAPi (RV) · height → CPO/DO₂i','Echo → RV, LV, SAM, tamponade']});
     }
 
@@ -5484,18 +5605,18 @@ function computeRecs(s,d,sc,ph,st,L){
     }
 
     // four-agent escalation gate
-    if(persistLow && (ph.name==='LV FAILURE'||ph.name==='RV FAILURE'||ph.name==='MIXED / BIVENT')){
+    if(persistLow && !/^ecmo/.test(s.mcs||'') && (ph.name==='LV FAILURE'||ph.name==='RV FAILURE'||ph.name==='MIXED / BIVENT')){
       const ctx=[];
       if(!isNaN(d.cpo)) ctx.push('CPO '+d.cpo.toFixed(2)+' W'+(d.cpo<0.6?' (<0.6 severe)':''));
       if(!isNaN(d.papi)) ctx.push('PAPi '+d.papi.toFixed(1)+(d.papi<1.0?' (<1.0 high RV-failure risk)':''));
       if(L.complete){
         let dev, ecmo=false;
         if(ph.name==='RV FAILURE'||(!isNaN(d.papi)&&d.papi<1.0)){dev='RVAD / ProtekDuo (± oxygenator); VA-ECMO if biventricular'; if(ph.name==='MIXED / BIVENT')ecmo=true;}
-        else if(ph.name==='LV FAILURE') dev=((!isNaN(d.cpo)&&d.cpo<0.6)?'Full-support microaxial pump (Impella) or VA-ECMO \u2014 escalate early':'Microaxial pump (Impella); IABP only in selected patients')+' \u2014 echo for SAM / a dynamic gradient FIRST: a balloon pump or an Impella makes obstruction worse (Module 10 \u00a76)';
+        else if(ph.name==='LV FAILURE') dev=((!isNaN(d.cpo)&&d.cpo<0.6)?'Full-support microaxial pump (Impella) or VA-ECMO \u2014 escalate early':'Microaxial pump (Impella); IABP only in selected patients (Module 19 \u00a719)')+' \u2014 echo for SAM / a dynamic gradient FIRST: a balloon pump or an Impella makes obstruction worse (Module 10 \u00a76)';
         else {dev='VA-ECMO (± LV vent)'; ecmo=true;}
         recs.push({c:'alarm',t:'Four-agent ladder complete — escalate',
           w:'Vasopressin + adrenaline + dobutamine + milrinone all at therapeutic dose with persistent hypoperfusion.'+(ctx.length?' '+ctx.join(' · ')+'.':''),
-          i:['Levosimendan as rescue adjunct — 0.1 µg/kg/min, usually no bolus if borderline BP; effect via active metabolite OR-1896 persists days (LEVO-CTS: ↓LCOS, no survival benefit)','Device by phenotype: '+dev,'Involve surgery + perfusion now']});
+          i:['Levosimendan as rescue adjunct — 0.1 µg/kg/min, usually no bolus if borderline BP; effect via active metabolite OR-1896 persists days (LEVO-CTS: ↓LCOS, no survival benefit)','Device by phenotype: '+mcsNext(s,ph,dev),'Involve surgery + perfusion now']});
         if(ecmo||ph.name==='MIXED / BIVENT'){
           recs.push({c:'warn',t:'On VA-ECMO — pre-empt LV distension',w:'Retrograde flow raises LV afterload; an unloaded, non-ejecting LV distends, drives pulmonary oedema and stasis thrombus.',
             i:['Watch: loss of arterial pulsatility (PP <10–15), rising PADP/PAOP, pulmonary oedema, no aortic-valve opening, LV smoke on echo','Vent early: IABP, Impella (ECPELLA), pigtail/atrial septostomy, or surgical vent']});
@@ -5503,7 +5624,7 @@ function computeRecs(s,d,sc,ph,st,L){
       } else {
         const miss=L.rungs.filter(r=>r.state!=='done').map(r=>r.name+(r.state==='sub'?' (uptitrate)':' (start)'));
         const mcsNow=!isNaN(sc.vis)&&(sc.vis>30||(sc.vis>20&&!isNaN(s.ci)&&s.ci<=2.2));
-        recs.push({c:mcsNow?'alarm':'warn',t:mcsNow?'Mechanical support now \u2014 do not wait to finish the drug ladder':'Next rungs of the ladder \u2014 and plan mechanical support in parallel',
+        recs.push({c:mcsNow?'alarm':'warn',t:mcsNow?(s.mcs?'Step up mechanical support now':'Mechanical support now')+' \u2014 do not wait to finish the drug ladder':'Next rungs of the ladder \u2014 and plan mechanical support in parallel',
           w:(mcsNow?'VIS '+sc.vis.toFixed(0)+' with persistent hypoperfusion meets the EACTS 2025 trigger (above 30, or above 20 with CI 2.2 or less). Call the shock team rather than add another agent.':'Levosimendan waits for the ladder; mechanical support does not. Refer early if VIS passes 30, or 20 with CI 2.2 or less.')+(ctx.length?' '+ctx.join(' · ')+'.':''),
           i:['Outstanding: '+miss.join(', ')]});
       }
@@ -5566,7 +5687,7 @@ function engine(){
   const d=deriv(s);
   const sc=scores(s);
   const ph=phenotype(s,d);
-  const anySupport=INF.some(x=>s.inf[x.id].on)||s.flags.arrest;
+  const anySupport=INF.some(x=>s.inf[x.id].on)||s.flags.arrest||!!s.mcs;
   const st=scai(s,d,anySupport);
   const L=ladderState(s);
   const recs=computeRecs(s,d,sc,ph,st,L);
